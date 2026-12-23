@@ -6,6 +6,7 @@ import { Face, blinkOf } from "../../suhuf-bakteri/shorts/characters";
 import { Scale3D, panSpot, scalePose } from "../../suhuf-bakteri/shorts/scale3d";
 import { SoftShadow, Stage3D, wx, wy } from "../../suhuf-bakteri/shorts/toy3d";
 import { setStageSize } from "../../suhuf-bakteri/shorts/stage";
+import { SuhufLogo } from "../../brand/SuhufLogo";
 import { toon } from "../../suhuf-bakteri/theme";
 import { FlagArt, FlagG, INK, RED, WOOD, WOOD_DARK } from "../shorts/kit2d";
 import { Island3D, Question3D } from "../shorts/scene3d";
@@ -260,13 +261,15 @@ export const LongVoice: React.FC<{ readonly sceneId: string }> = ({ sceneId }) =
   );
 };
 
-// Watermark pojok kanan atas: tinta pekat (bukan abu-abu), di dalam margin aman.
+// Watermark pojok kanan atas: lencana atom resmi + wordmark tinta pekat, di dalam margin aman
+// (baris label y 92-140; logo 48 px mengisi tepat baris itu).
 export const LongWatermark: React.FC<{ readonly hideAfter: number }> = ({ hideAfter }) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [0, 15], [0, 1], clamp01) * interpolate(frame, [hideAfter, hideAfter + 15], [1, 0], clamp01);
   return (
-    <div style={{ position: "absolute", right: M, top: 98, opacity: o, fontFamily: toonFont(), fontWeight: 700, fontSize: 28, letterSpacing: 6, color: INK, textShadow: "0 0 8px #FFF4DE, 0 0 3px #FFF4DE", whiteSpace: "nowrap" }}>
-      SUHUF PENGETAHUAN
+    <div style={{ position: "absolute", right: M, top: 92, height: 48, display: "flex", alignItems: "center", gap: 14, opacity: o, fontFamily: toonFont(), fontWeight: 700, fontSize: 28, letterSpacing: 6, color: INK, textShadow: "0 0 8px #FFF4DE, 0 0 3px #FFF4DE", whiteSpace: "nowrap" }}>
+      <SuhufLogo size={48} style={{ filter: "drop-shadow(0 2px 4px rgba(43,45,66,0.35))" }} />
+      <span>SUHUF PENGETAHUAN</span>
     </div>
   );
 };
