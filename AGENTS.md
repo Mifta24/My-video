@@ -20,6 +20,7 @@ npx remotion render src/index.ts <ID-Komposisi> out/<folder>/<file>.mp4 \
 - Di Mac mini jalur Chromium dan LD_LIBRARY_PATH berbeda/tidak perlu; jangan salin perintah ini mentah-mentah.
 
 ## Aturan
+- Sebelum mulai kerja: `git pull --rebase origin main` (repo ini juga dikerjakan dari mesin lain; VPS pernah tertinggal 4 commit).
 - Jangan menimpa hasil final di `out/suhuf-*`; render uji ke folder lain (mis. `out/_test-*`).
 - Skill Remotion bawaan ada di `.agents/skills` (dari remotion-dev/skills); jangan diedit karena tertimpa saat `remotion upgrade`. Catatan khusus repo ditulis di file ini.
 - Skill dari luar wajib discan dengan SkillSpector sebelum dipasang.
