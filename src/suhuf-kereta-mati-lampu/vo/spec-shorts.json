@@ -1,0 +1,124 @@
+{
+ "voice": "id-ID-ArdiNeural",
+ "rate": "-2%",
+ "scenes": [
+  {
+   "id": "s01",
+   "clips": [
+    {
+     "id": "s01_01",
+     "text": "Menjelang malam, 3 Januari 1946."
+    },
+    {
+     "id": "s01_02",
+     "text": "Presiden Soekarno naik kereta dari belakang rumahnya.",
+     "say": "Presiden Sukarno naik kereta dari belakang rumahnya."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "clips": []
+  },
+  {
+   "id": "s03",
+   "clips": [
+    {
+     "id": "s03_01",
+     "text": "Jakarta sedang tidak aman."
+    },
+    {
+     "id": "s03_02",
+     "text": "Diam-diam, pekerja kereta api menyiapkan kereta istimewa."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "clips": [
+    {
+     "id": "s04_01",
+     "text": "Wakil Presiden Hatta ikut naik, menuju Yogyakarta."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "clips": [
+    {
+     "id": "s05_01",
+     "text": "Lampu kereta dimatikan saat meninggalkan Jakarta, supaya tidak ketahuan."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "clips": [
+    {
+     "id": "s06_01",
+     "text": "Esok harinya, 4 Januari, mereka tiba di Yogyakarta."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "clips": [
+    {
+     "id": "s07_01",
+     "text": "Coba tebak: kereta ini punya pendingin."
+    },
+    {
+     "id": "s07_02",
+     "text": "Dari mana dinginnya?"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "clips": [
+    {
+     "id": "s08_01",
+     "text": "Dari balok es!"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "clips": [
+    {
+     "id": "s09_01",
+     "text": "Mirip kipas angin yang meniup lewat sebaskom es."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "clips": [
+    {
+     "id": "s10_01",
+     "text": "Gerbong bekas Gubernur Jenderal Hindia Belanda ini kini dipajang di Museum Transportasi TMII.",
+     "say": "Gerbong bekas Gubernur Jenderal Hindia Belanda ini kini dipajang di Museum Transportasi Te Em I I."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "clips": [
+    {
+     "id": "s11_01",
+     "text": "Perjalanan diam-diam itu jadi awal Yogyakarta menjadi ibu kota Republik."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "clips": [
+    {
+     "id": "s12_01",
+     "text": "Ikuti @suhufpengetahuan.",
+     "say": "Ikuti Suhuf Pengetahuan."
+    }
+   ]
+  }
+ ]
+}

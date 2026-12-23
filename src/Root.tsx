@@ -33,6 +33,9 @@ import { ShortsVideo as PulauRunShorts } from "./suhuf-pulau-run/shorts/ShortsVi
 import { sceneFrames as pulauRunSceneFrames, shortsTotalFrames as pulauRunShortsFrames } from "./suhuf-pulau-run/timing";
 import { LongScene as PulauRunLongScene, LongVideo as PulauRunLong } from "./suhuf-pulau-run/long/LongVideo";
 import { sceneFrames as pulauRunLongSceneFrames, longTotalFrames as pulauRunLongFrames } from "./suhuf-pulau-run/long/timing"; 
+import { KeretaScene } from "./suhuf-kereta-mati-lampu/shorts/scenes";
+import { ShortsVideo as KeretaShorts } from "./suhuf-kereta-mati-lampu/shorts/ShortsVideo";
+import { sceneFrames as keretaSceneFrames, shortsTotalFrames as keretaShortsFrames } from "./suhuf-kereta-mati-lampu/timing";
 import { ShortsTeaser } from "./suhuf-tambora/ShortsTeaser";
 import { shortsTotalFrames } from "./suhuf-tambora/timing";
 import { SpinningCube } from "./three-demo/SpinningCube";
@@ -128,6 +131,28 @@ export const RemotionRoot: React.FC = () => {
             width={1080}
             height={1920}
             defaultProps={{ sceneId: "s01" }}
+          />
+        </Folder>
+      </Folder>
+      <Folder name="Suhuf-Pengetahuan-04-Kereta-Mati-Lampu">
+        <Composition
+          id="KeretaMatiLampu-Shorts"
+          component={KeretaShorts}
+          durationInFrames={keretaShortsFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Folder name="KeretaMatiLampu-Adegan-Shorts">
+          <Composition
+            id="KeretaMatiLampu-Shorts-Adegan"
+            component={KeretaScene}
+            durationInFrames={keretaSceneFrames("s01")}
+            fps={30}
+            width={1080}
+            height={1920}
+            defaultProps={{ sceneId: "s01" }}
+            calculateMetadata={({ props }) => ({ durationInFrames: keretaSceneFrames(props.sceneId) })}
           />
         </Folder>
       </Folder>
