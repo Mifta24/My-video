@@ -1,6 +1,6 @@
 # V1 RAMAH PEMULA - SHORTS (9:16, 1080x1920)
 
-ID: 14-S | VERSI: V1 | STATUS: DISETUJUI Miftah (GERBANG 1 lewat, 23 Des 2026) dengan potongan S-08. Narator: suara AI id-ID-ArdiNeural.
+ID: 14-S | VERSI: V1 | STATUS: DISETUJUI Miftah (GERBANG 1 lewat, 23 Des 2026) dengan potongan S-08. Narator: suara AI id-ID-ArdiNeural. GERBANG 2: Shorts draf 3 DISETUJUI Miftah (24 Des 2026), file out/suhuf-kereta-mati-lampu/suhuf-04-kereta-mati-lampu-shorts-draf3.mp4.
 Suhuf Pengetahuan | Kereta Mati Lampu dari Belakang Rumah Presiden (KLB 3 Januari 1946) | Penulis: Don | Bahasa Indonesia
 DURASI: 45,0 dtk (jumlah durasi adegan) | JUMLAH KATA VO: 99 kata (dihitung otomatis dari baris NARASI)
 REVISI DRAF 2 (23 Des 2026, review Miftah): tempo diperlambat (TTS -8%, jeda antarkalimat dan ekor adegan lebih panjang), kartu logo S-02 dihapus (merek tetap di watermark dan S-12), teks hook di layar "KERETA RAHASIA", label nama Soekarno/Hatta, judul S-05 "LAMPU DIPADAMKAN", label S-08 "ILUSTRASI SKEMA", label dobel S-10 dihapus, judul S-11 "YOGYAKARTA JADI IBU KOTA". Narasi dan daftar fakta tidak berubah.
