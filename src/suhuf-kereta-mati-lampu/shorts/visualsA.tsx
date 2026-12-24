@@ -2,13 +2,14 @@ import type React from "react";
 import { AbsoluteFill, Easing, interpolate, interpolateColors } from "remotion";
 import { appear, BigWord, pop, Sh, slide, Sparkle, toonFont } from "../../suhuf-bakteri/elements/ToonKit";
 import { toon } from "../../suhuf-bakteri/theme";
+import { SuhufLogo } from "../../brand/SuhufLogo";
 import type { Cue } from "../elements/Sound";
 import { clipStart, cue, sceneSeconds } from "../timing";
 import { DOLL_H, DOLL_W, PegDoll, Rag, walkBob, walkRot } from "./characters";
 import { arrive, Cloud, Coach, COACH_W, DateCalendar, House, INK, Moon, Rails, Sign, Stars, tint, Train, Warn } from "./kit";
 
 // Shorts #04 (Kereta Mati Lampu), kanvas 1080x1920.
-// Zona aman: watermark y 258-318, label "Ilustrasi AI" y 340; teks besar mulai y ~400;
+// Zona aman: watermark y 258-318, teks besar mulai y ~400;
 // gambar utama y 560-1340; caption y ~1347-1450; >= 470 px kosong di bawah (UI Shorts 380 px).
 
 export type V = { readonly t: number };
@@ -157,6 +158,45 @@ const S01: React.FC<V> = ({ t }) => {
           );
         }}
       </Sh>
+    </>
+  );
+};
+
+// ---------------- S-02 Satu lembar, satu cerita (dibacakan narator, draf 3) ----------------
+const S02: React.FC<V> = ({ t }) => {
+  const p = slide(t, 0.02, 0.6);
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 170,
+          top: 520,
+          width: 740,
+          height: 760,
+          background: "#FFFDF6",
+          border: `8px solid ${INK}`,
+          borderRadius: 48,
+          boxShadow: `0 14px 0 ${INK}`,
+          transformOrigin: "50% 100%",
+          transform: `perspective(1600px) rotateX(${(1 - p) * -80}deg) translateY(${(1 - p) * 160}px)`,
+          opacity: appear(t, 0, 0.12),
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 22,
+        }}
+      >
+        <div style={{ opacity: appear(t, 0.1, 0.2), transform: `scale(${pop(t, 0.1, 0.5)}) rotate(${(1 - slide(t, 0.1, 0.9)) * -40}deg)` }}>
+          <SuhufLogo size={300} />
+        </div>
+        <div style={{ opacity: appear(t, 0.2, 0.25), fontFamily: toonFont(), fontWeight: 700, fontSize: 52, letterSpacing: 5, color: INK }}>SUHUF PENGETAHUAN</div>
+        <div style={{ opacity: appear(t, 0.35, 0.25), fontFamily: toonFont(), fontWeight: 600, fontSize: 54, color: toon.orangeDark }}>Satu lembar, satu cerita.</div>
+      </div>
+      <Sparkle x={140} y={560} t={t} size={70} />
+      <Sparkle x={880} y={500} t={t} size={56} phase={3} />
+      <Sparkle x={860} y={1250} t={t} size={60} phase={5} />
     </>
   );
 };
@@ -503,7 +543,7 @@ const S06: React.FC<V> = ({ t }) => {
   );
 };
 
-export const PART_A: Record<string, React.FC<V>> = { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06 };
+export const PART_A: Record<string, React.FC<V>> = { s01: S01, s02: S02, s03: S03, s04: S04, s05: S05, s06: S06 };
 
 const s01Cut = clipStart("s01", "s01_02") - 0.08;
 const s03Cut = clipStart("s03", "s03_02") - 0.06;
@@ -515,6 +555,10 @@ export const SFX_A: Record<string, readonly Cue[]> = {
     [0.45, "paper", 0.5],
     [s01Cut + 0.15, "whistle-far", 0.55],
     [s01Cut + 0.2, "clack", 0.35, 1.7],
+  ],
+  s02: [
+    [0.02, "paper", 0.7],
+    [0.15, "chime", 0.55],
   ],
   s03: [
     [0.05, "rumble", 0.7],

@@ -96,7 +96,7 @@ const S07: React.FC<V> = ({ t }) => {
       <div style={{ position: "absolute", left: 790, top: 650, transform: `scale(${pop(t, 0.2, 0.6) * blink}) rotate(${8 + Math.sin(t * 3) * 5}deg)`, transformOrigin: "50% 60%" }}>
         <div style={{ fontFamily: toonFont(), fontWeight: 700, fontSize: 300, lineHeight: 1, color: toon.blue, WebkitTextStroke: `20px ${INK}`, paintOrder: "stroke fill", textShadow: `0 16px 0 ${INK}` }}>?</div>
       </div>
-      {t < q2 ? <BigWord text="COBA TEBAK!" t={t} at={0.1} y={415} size={124} color={toon.yellow} width={1040} /> : null}
+      {t < q2 ? <BigWord text="PUNYA PENDINGIN!" t={t} at={0.1} y={415} size={104} color={toon.yellow} width={1040} /> : null}
       <BigWord text={"DINGINNYA\nDARI MANA?"} t={t} at={q2} y={396} size={100} color={toon.blue} width={1040} pulse={clipEnd("s07", "s07_02") + 0.05} />
     </>
   );
@@ -251,7 +251,7 @@ const PhotoFrame: React.FC<{ readonly t: number }> = ({ t }) => (
 );
 
 const S10: React.FC<V> = ({ t }) => {
-  const cut = cue("s10", "ini kini dipajang") - 0.12;
+  const cut = clipStart("s10", "s10_02") - 0.12;
   return (
     <>
       <Sh t={t} to={cut}>
@@ -390,7 +390,7 @@ const S11: React.FC<V> = ({ t }) => {
         <Sign text="Yogyakarta" size={38} color="#FFFFFF" textColor={INK} pad="2px 18px 6px" />
       </div>
       <div style={{ position: "absolute", left: 740, top: 1176, width: 210, textAlign: "center", opacity: appear(t, 0.2, 0.3), fontFamily: toonFont(), fontWeight: 700, fontSize: 34, color: "#1F4E7A" }}>Pulau Jawa</div>
-      <BigWord text={"YOGYAKARTA\nJADI IBU KOTA"} t={t} at={cue("s11", "jadi awal") - 0.1} y={402} size={96} color={toon.orange} width={1040} pulse={starAt} />
+      <BigWord text={"YOGYAKARTA\nJADI IBU KOTA"} t={t} at={cue("s11", "Yogyakarta jadi") - 0.1} y={402} size={96} color={toon.orange} width={1040} pulse={starAt} />
     </>
   );
 };
@@ -419,7 +419,7 @@ const S12: React.FC<V> = ({ t }) => {
 
 export const PART_B: Record<string, React.FC<V>> = { s07: S07, s08: S08, s09: S09, s10: S10, s11: S11, s12: S12 };
 
-const s10Cut = cue("s10", "ini kini dipajang") - 0.12;
+const s10Cut = clipStart("s10", "s10_02") - 0.12;
 export const SFX_B: Record<string, readonly Cue[]> = {
   s07: [
     [0.15, "pop", 0.4],

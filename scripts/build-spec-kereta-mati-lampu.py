@@ -11,8 +11,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 md = (root / "src/suhuf-kereta-mati-lampu/Suhuf-Pengetahuan-04-Kereta-Mati-Lampu-shorts-script.md").read_text()
-# Pelafalan saja: handle dibaca nama kanal, singkatan TMII dieja per huruf, ejaan lama "oe" dibaca "u".
-SAY = [("@suhufpengetahuan", "Suhuf Pengetahuan"), ("TMII", "Te Em I I"), ("Soekarno", "Sukarno")]
+# Pelafalan saja: handle dibaca nama kanal, "Suhuff" supaya f terdengar (edge-tts membaca "Suhuf" seperti "suhu"), singkatan TMII dieja per huruf, ejaan lama "oe" dibaca "u".
+SAY = [("@suhufpengetahuan", "Suhuf Pengetahuan"), ("Suhuf", "Suhuff"), ("TMII", "Te Em I I"), ("Soekarno", "Sukarno")]
 
 
 def sentences(t):

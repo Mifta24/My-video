@@ -7,12 +7,22 @@
    "clips": [
     {
      "id": "s01_01",
-     "text": "Menjelang malam, 3 Januari 1946."
+     "text": "Malam 3 Januari 1946, Presiden Soekarno harus pergi diam-diam.",
+     "say": "Malam 3 Januari 1946, Presiden Sukarno harus pergi diam-diam."
     },
     {
      "id": "s01_02",
-     "text": "Presiden Soekarno naik kereta dari belakang rumahnya.",
-     "say": "Presiden Sukarno naik kereta dari belakang rumahnya."
+     "text": "Keretanya menjemput tepat di belakang rumahnya."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "clips": [
+    {
+     "id": "s02_01",
+     "text": "Suhuf Pengetahuan: satu lembar, satu cerita.",
+     "say": "Suhuff Pengetahuan: satu lembar, satu cerita."
     }
    ]
   },
@@ -21,11 +31,11 @@
    "clips": [
     {
      "id": "s03_01",
-     "text": "Jakarta sedang tidak aman."
+     "text": "Jakarta lagi nggak aman buat para pemimpin Republik."
     },
     {
      "id": "s03_02",
-     "text": "Diam-diam, pekerja kereta api menyiapkan kereta istimewa."
+     "text": "Jadi, pegawai kereta api diam-diam menyiapkan kereta khusus."
     }
    ]
   },
@@ -34,7 +44,7 @@
    "clips": [
     {
      "id": "s04_01",
-     "text": "Wakil Presiden Hatta ikut naik, menuju Yogyakarta."
+     "text": "Wakil Presiden Hatta juga ikut, tujuannya Yogyakarta."
     }
    ]
   },
@@ -43,7 +53,7 @@
    "clips": [
     {
      "id": "s05_01",
-     "text": "Lampu kereta dimatikan saat meninggalkan Jakarta, supaya tidak ketahuan."
+     "text": "Lampunya sengaja dimatikan saat meninggalkan Jakarta, biar nggak ketahuan."
     }
    ]
   },
@@ -52,7 +62,7 @@
    "clips": [
     {
      "id": "s06_01",
-     "text": "Esok harinya, 4 Januari, mereka tiba di Yogyakarta."
+     "text": "Besoknya, 4 Januari, mereka sampai di Yogyakarta."
     }
    ]
   },
@@ -61,11 +71,11 @@
    "clips": [
     {
      "id": "s07_01",
-     "text": "Coba tebak: kereta ini punya pendingin."
+     "text": "Uniknya, kereta ini sudah punya pendingin ruangan."
     },
     {
      "id": "s07_02",
-     "text": "Dari mana dinginnya?"
+     "text": "Coba tebak, dinginnya dari mana?"
     }
    ]
   },
@@ -74,7 +84,7 @@
    "clips": [
     {
      "id": "s08_01",
-     "text": "Dari balok es!"
+     "text": "Ternyata dari balok es!"
     }
    ]
   },
@@ -83,7 +93,7 @@
    "clips": [
     {
      "id": "s09_01",
-     "text": "Mirip kipas angin yang meniup lewat sebaskom es."
+     "text": "Kayak kipas angin yang ditaruh di depan sebaskom es."
     }
    ]
   },
@@ -92,8 +102,11 @@
    "clips": [
     {
      "id": "s10_01",
-     "text": "Gerbong bekas Gubernur Jenderal Hindia Belanda ini kini dipajang di Museum Transportasi TMII.",
-     "say": "Gerbong bekas Gubernur Jenderal Hindia Belanda ini kini dipajang di Museum Transportasi Te Em I I."
+     "text": "Gerbong ini dulunya dibuat untuk Gubernur Jenderal Hindia Belanda."
+    },
+    {
+     "id": "s10_02",
+     "text": "Sekarang, kamu bisa lihat langsung di Museum Transportasi Taman Mini."
     }
    ]
   },
@@ -102,7 +115,7 @@
    "clips": [
     {
      "id": "s11_01",
-     "text": "Perjalanan diam-diam itu jadi awal Yogyakarta menjadi ibu kota Republik."
+     "text": "Sejak perjalanan rahasia itu, Yogyakarta jadi ibu kota Republik."
     }
    ]
   },
@@ -112,7 +125,7 @@
     {
      "id": "s12_01",
      "text": "Ikuti @suhufpengetahuan.",
-     "say": "Ikuti Suhuf Pengetahuan."
+     "say": "Ikuti Suhuff Pengetahuan."
     }
    ]
   }

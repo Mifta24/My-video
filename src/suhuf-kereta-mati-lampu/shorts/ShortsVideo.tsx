@@ -25,6 +25,7 @@ const xfade = (f: number) => interpolate(f, [sceneFrom("s06") - 6, sceneFrom("s0
 
 const NAMES: Record<string, string> = {
   s01: "S-01 Dari belakang rumah",
+  s02: "S-02 Satu lembar",
   s03: "S-03 Tidak aman, diam-diam",
   s04: "S-04 Hatta ikut naik",
   s05: "S-05 Lampu dipadamkan",
@@ -37,7 +38,10 @@ const NAMES: Record<string, string> = {
   s12: "S-12 Penutup",
 };
 
-const hidden = [[sceneFrom("s12"), shortsTotalFrames + 30]] as const;
+const hidden = [
+  [sceneFrom("s02"), sceneFrom("s02") + sceneFrames("s02")],
+  [sceneFrom("s12"), shortsTotalFrames + 30],
+] as const;
 
 export const ShortsVideo = () => (
   <AbsoluteFill style={{ backgroundColor: toon.bg }}>

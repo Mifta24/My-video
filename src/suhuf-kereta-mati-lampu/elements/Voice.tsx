@@ -4,6 +4,9 @@ import { Sequence, staticFile, useVideoConfig } from "remotion";
 import { Caption } from "./Caption";
 import { clipDuration, clipStart, getScene } from "../timing";
 
+// S-02: kartu merek sudah memuat teksnya, jadi tanpa caption (hindari teks dobel).
+const NO_CAPTION = new Set(["s02_01"]);
+
 // Narasi satu adegan: satu <Audio> per kalimat + caption. Posisi dari durasi audio nyata (timing.ts).
 export const Voice: React.FC<{ readonly sceneId: string }> = ({ sceneId }) => {
   const { fps } = useVideoConfig();
@@ -19,7 +22,7 @@ export const Voice: React.FC<{ readonly sceneId: string }> = ({ sceneId }) => {
           name={`VO · ${clip.id}`}
         >
           <Audio src={staticFile(`suhuf-kereta-mati-lampu/vo/${clip.id}.mp3`)} />
-          <Caption clipId={clip.id} text={clip.text} durationSec={clipDuration(clip.id)} />
+          {NO_CAPTION.has(clip.id) ? null : <Caption clipId={clip.id} text={clip.text} durationSec={clipDuration(clip.id)} />}
         </Sequence>
       ))}
     </>

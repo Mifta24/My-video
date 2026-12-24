@@ -3,7 +3,7 @@ import specShorts from "./vo/spec-shorts.json";
 
 // Timing Shorts Suhuf #04 (Kereta Mati Lampu, 14-S) dari DURASI AUDIO NYATA (vo/durations-shorts.json).
 // Durasi adegan = lead + klip + jeda antarklip + ekor.
-// Draf 2: tempo lebih lega (review Miftah "terlalu cepat"): jeda dan ekor diperpanjang, TTS -8%.
+// Draf 3: narasi santai baru, TTS -8% (atempo), jeda lega. Durasi boleh > 60 dtk (Miftah: "kepanjangan gpp asal bagus").
 // S-07: ekor 1,3 dtk = jeda tebakan tanpa narasi (naskah).
 export const FPS = 30;
 
@@ -24,8 +24,10 @@ const GAP = 0.38;
 const LEAD = 0.2;
 // Adegan tanpa narasi: durasi tetap (detik).
 const FIXED: Record<string, number> = {};
+// Draf 3: S-02 kembali (kartu merek, kini dibacakan).
 const TAIL: Record<string, number> = {
   s01: 0.6,
+  s02: 0.5,
   s03: 0.6,
   s04: 0.6,
   s05: 0.8,
