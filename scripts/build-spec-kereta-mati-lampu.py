@@ -36,7 +36,7 @@ for m in re.finditer(r"^S-(\d+) \| .*?\nNARASI: (.*?)\n", md, re.M):
             clips.append(c)
     scenes.append({"id": sid, "clips": clips})
 
-out = {"voice": "id-ID-ArdiNeural", "rate": "-2%", "scenes": scenes}
+out = {"voice": "id-ID-ArdiNeural", "rate": "-8%", "scenes": scenes}
 (root / "src/suhuf-kereta-mati-lampu/vo/spec-shorts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 words = sum(len(c["text"].split()) for s in scenes for c in s["clips"])
 print(len(scenes), "scenes", sum(len(s["clips"]) for s in scenes), "clips", words, "words")

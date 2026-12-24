@@ -1,6 +1,6 @@
 {
  "voice": "id-ID-ArdiNeural",
- "rate": "-2%",
+ "rate": "-8%",
  "scenes": [
   {
    "id": "s01",
@@ -15,10 +15,6 @@
      "say": "Presiden Sukarno naik kereta dari belakang rumahnya."
     }
    ]
-  },
-  {
-   "id": "s02",
-   "clips": []
   },
   {
    "id": "s03",

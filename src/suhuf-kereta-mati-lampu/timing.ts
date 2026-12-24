@@ -2,8 +2,9 @@ import durShorts from "./vo/durations-shorts.json";
 import specShorts from "./vo/spec-shorts.json";
 
 // Timing Shorts Suhuf #04 (Kereta Mati Lampu, 14-S) dari DURASI AUDIO NYATA (vo/durations-shorts.json).
-// Durasi adegan = lead + klip + jeda antarklip + ekor. S-02 tanpa narasi (durasi tetap 1,5 dtk).
-// S-07: ekor 1,0 dtk = jeda tebakan 1 dtk tanpa narasi (naskah).
+// Durasi adegan = lead + klip + jeda antarklip + ekor.
+// Draf 2: tempo lebih lega (review Miftah "terlalu cepat"): jeda dan ekor diperpanjang, TTS -8%.
+// S-07: ekor 1,3 dtk = jeda tebakan tanpa narasi (naskah).
 export const FPS = 30;
 
 export type Clip = { id: string; text: string; say?: string };
@@ -19,24 +20,24 @@ export const clipDuration = (id: string) => {
   return d;
 };
 
-const GAP = 0.16;
-const LEAD = 0.12;
+const GAP = 0.38;
+const LEAD = 0.2;
 // Adegan tanpa narasi: durasi tetap (detik).
-const FIXED: Record<string, number> = { s02: 1.5 };
+const FIXED: Record<string, number> = {};
 const TAIL: Record<string, number> = {
-  s01: 0.35,
-  s03: 0.3,
-  s04: 0.35,
-  s05: 0.35,
-  s06: 0.35,
-  s07: 1.0,
-  s08: 0.85,
-  s09: 0.35,
-  s10: 0.35,
-  s11: 0.5,
-  s12: 0.8,
+  s01: 0.6,
+  s03: 0.6,
+  s04: 0.6,
+  s05: 0.8,
+  s06: 0.65,
+  s07: 1.3,
+  s08: 1.1,
+  s09: 0.65,
+  s10: 0.7,
+  s11: 0.9,
+  s12: 1.2,
 };
-const DEFAULT_TAIL = 0.4;
+const DEFAULT_TAIL = 0.6;
 
 export const scenesShorts = specShorts.scenes as SceneSpec[];
 

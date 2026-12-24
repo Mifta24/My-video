@@ -259,11 +259,6 @@ const S10: React.FC<V> = ({ t }) => {
           <>
             <Sky top="#E9D4A9" bottom="#F5E6C6" />
             <PhotoFrame t={lt} />
-            <div style={{ position: "absolute", left: 0, right: 0, top: 1216, display: "flex", justifyContent: "center", opacity: appear(lt, 0.45, 0.25) }}>
-              <div style={{ fontFamily: toonFont(), fontWeight: 600, fontSize: 34, color: INK, background: "#FFFDF6", border: `4px solid ${INK}`, borderRadius: 20, padding: "6px 24px 8px", boxShadow: `0 5px 0 ${INK}`, whiteSpace: "nowrap" }}>
-                Dulu: kereta Gubernur Jenderal Hindia Belanda
-              </div>
-            </div>
             <BigWord text="DULU" t={lt} at={0.15} y={420} size={128} color={toon.orangeLight} width={1040} />
           </>
         )}
@@ -395,7 +390,7 @@ const S11: React.FC<V> = ({ t }) => {
         <Sign text="Yogyakarta" size={38} color="#FFFFFF" textColor={INK} pad="2px 18px 6px" />
       </div>
       <div style={{ position: "absolute", left: 740, top: 1176, width: 210, textAlign: "center", opacity: appear(t, 0.2, 0.3), fontFamily: toonFont(), fontWeight: 700, fontSize: 34, color: "#1F4E7A" }}>Pulau Jawa</div>
-      <BigWord text={"AWAL IBU KOTA\nDI YOGYAKARTA"} t={t} at={cue("s11", "jadi awal") - 0.1} y={402} size={96} color={toon.orange} width={1040} pulse={starAt} />
+      <BigWord text={"YOGYAKARTA\nJADI IBU KOTA"} t={t} at={cue("s11", "jadi awal") - 0.1} y={402} size={96} color={toon.orange} width={1040} pulse={starAt} />
     </>
   );
 };

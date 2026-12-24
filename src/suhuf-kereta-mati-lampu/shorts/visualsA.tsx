@@ -2,7 +2,6 @@ import type React from "react";
 import { AbsoluteFill, Easing, interpolate, interpolateColors } from "remotion";
 import { appear, BigWord, pop, Sh, slide, Sparkle, toonFont } from "../../suhuf-bakteri/elements/ToonKit";
 import { toon } from "../../suhuf-bakteri/theme";
-import { SuhufLogo } from "../../brand/SuhufLogo";
 import type { Cue } from "../elements/Sound";
 import { clipStart, cue, sceneSeconds } from "../timing";
 import { DOLL_H, DOLL_W, PegDoll, Rag, walkBob, walkRot } from "./characters";
@@ -32,6 +31,20 @@ export const DollG: React.FC<{ readonly x: number; readonly y: number; readonly 
     {children}
   </g>
 );
+
+// Label nama kecil di atas kepala tokoh (koordinat <svg>; x = tengah, y = tepi bawah label).
+export const NameTag: React.FC<{ readonly x: number; readonly y: number; readonly text: string; readonly op?: number; readonly dark?: boolean }> = ({ x, y, text, op = 1, dark = false }) => {
+  const size = 30;
+  const w = text.length * size * 0.6 + 36;
+  return (
+    <g transform={`translate(${x} ${y})`} opacity={op}>
+      <rect x={-w / 2} y={-size - 16} width={w} height={size + 16} rx={(size + 16) / 2} fill={dark ? "rgba(20,24,56,0.82)" : "#FFFDF6"} stroke={dark ? "#FFFFFF" : INK} strokeWidth={3.5} />
+      <text x={0} y={-12} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={size} fill={dark ? "#FFFFFF" : INK}>
+        {text}
+      </text>
+    </g>
+  );
+};
 
 const Note: React.FC<{ readonly text: string; readonly y: number; readonly t: number; readonly at: number; readonly size?: number; readonly w?: number }> = ({ text, y, t, at, size = 32, w = 940 }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", opacity: appear(t, at, 0.25), translate: `0px ${(1 - slide(t, at, 0.4)) * 16}px` }}>
@@ -86,6 +99,7 @@ const S01: React.FC<V> = ({ t }) => {
               </div>
               <Sparkle x={250} y={560} t={lt} size={56} />
               <Sparkle x={800} y={1000} t={lt} size={50} phase={2} />
+              <BigWord text="KERETA RAHASIA" t={lt} at={0.1} y={405} size={108} color={toon.yellow} width={1040} />
             </>
           );
         }}
@@ -125,6 +139,7 @@ const S01: React.FC<V> = ({ t }) => {
                   <g transform="translate(20 818) scale(0.9)">
                     <House shade={1} glow={1} />
                   </g>
+                  <NameTag x={dollX} y={958 - step * 18} text="Soekarno" dark op={appear(lt, walkFrom - 0.2, 0.2) * gone} />
                   {/* rumput depan */}
                   <rect x={-40} y={1240} width={1160} height={700} fill={tint("#79B86F", 1)} />
                   <path d="M-40,1242 L1120,1242" stroke={INK} strokeWidth={6} />
@@ -142,45 +157,6 @@ const S01: React.FC<V> = ({ t }) => {
           );
         }}
       </Sh>
-    </>
-  );
-};
-
-// ---------------- S-02 Satu lembar, satu cerita (tanpa narasi) ----------------
-const S02: React.FC<V> = ({ t }) => {
-  const p = slide(t, 0.02, 0.6);
-  return (
-    <>
-      <div
-        style={{
-          position: "absolute",
-          left: 170,
-          top: 520,
-          width: 740,
-          height: 760,
-          background: "#FFFDF6",
-          border: `8px solid ${INK}`,
-          borderRadius: 48,
-          boxShadow: `0 14px 0 ${INK}`,
-          transformOrigin: "50% 100%",
-          transform: `perspective(1600px) rotateX(${(1 - p) * -80}deg) translateY(${(1 - p) * 160}px)`,
-          opacity: appear(t, 0, 0.12),
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 22,
-        }}
-      >
-        <div style={{ opacity: appear(t, 0.1, 0.2), transform: `scale(${pop(t, 0.1, 0.5)}) rotate(${(1 - slide(t, 0.1, 0.9)) * -40}deg)` }}>
-          <SuhufLogo size={300} />
-        </div>
-        <div style={{ opacity: appear(t, 0.2, 0.25), fontFamily: toonFont(), fontWeight: 700, fontSize: 52, letterSpacing: 5, color: INK }}>SUHUF PENGETAHUAN</div>
-        <div style={{ opacity: appear(t, 0.35, 0.25), fontFamily: toonFont(), fontWeight: 600, fontSize: 54, color: toon.orangeDark }}>Satu lembar, satu cerita.</div>
-      </div>
-      <Sparkle x={140} y={560} t={t} size={70} />
-      <Sparkle x={880} y={500} t={t} size={56} phase={3} />
-      <Sparkle x={860} y={1250} t={t} size={60} phase={5} />
     </>
   );
 };
@@ -367,6 +343,7 @@ const S04: React.FC<V> = ({ t }) => {
             <PegDoll t={t} hat="peci" glasses coat="#DCE4F2" pants="#C7CFDF" armL={moving ? 10 + 14 * Math.sin(t * 9) : 8} armR={up > 0 ? 150 : moving ? 10 - 14 * Math.sin(t * 9) : 8} mood="smile" shade={0.45} />
           </g>
         </DollG>
+        <NameTag x={hx} y={1000 - up * 18} text="Hatta" dark op={inside * appear(t, 0.35, 0.2)} />
         {/* tiang papan di peron depan (berdiri di tanah, di depan kereta) */}
         <rect x={699} y={660} width={22} height={640} fill={tint("#9A6338", 1)} stroke={INK} strokeWidth={5} />
         <ellipse cx={710} cy={1300} rx={40} ry={10} fill={tint("#8C7C66", 1)} stroke={INK} strokeWidth={4} />
@@ -465,7 +442,7 @@ const S05: React.FC<V> = ({ t }) => {
                 <Rails y={1160} shade={1} />
                 <Train x={x} railY={1160} k={0.52} t={lt} lamp={0} shade={1} dist={speed * lt} speed={speed} labels={["", ""]} />
               </Canvas>
-              <BigWord text="LAMPU MATI" t={lt} at={0.05} y={415} size={130} color={toon.yellow} width={1040} />
+              <BigWord text="LAMPU DIPADAMKAN" t={lt} at={0.05} y={420} size={96} color={toon.yellow} width={1040} />
             </>
           );
         }}
@@ -511,6 +488,9 @@ const S06: React.FC<V> = ({ t }) => {
             <PegDoll t={t} hat="peci" glasses={i === 1} coat={i === 0 ? "#F1EBDD" : "#DCE4F2"} pants={i === 0 ? "#E2D8C3" : "#C7CFDF"} armL={i === 0 ? wave(2) : 10} armR={10} mood="smile" phase={1.7 + i} />
           </DollG>
         ))}
+        {[0, 1].map((i) => (
+          <NameTag key={`n${i}`} x={i === 0 ? 690 : 860} y={1016} text={i === 0 ? "Soekarno" : "Hatta"} op={appear(t, welcomeAt + 0.1 + i * 0.12, 0.2)} />
+        ))}
       </Canvas>
       <div style={{ position: "absolute", left: 290, top: 600, width: 500, display: "flex", justifyContent: "center", transform: `scale(${pop(t, 0.2, 0.5)})` }}>
         <Sign text="STASIUN TUGU" size={54} color={toon.blue} />
@@ -518,12 +498,12 @@ const S06: React.FC<V> = ({ t }) => {
       <div style={{ position: "absolute", left: 830, top: 410, transform: `rotate(4deg) scale(${pop(t, 0.05, 0.5)})`, transformOrigin: "50% 50%" }}>
         <DateCalendar w={190} t={t} flipAt={0.4} day="4" month="JANUARI" prev={{ day: "3", month: "JANUARI" }} />
       </div>
-      <Note text={"Disambut Sri Sultan Hamengku Buwono IX\ndan Paku Alam VIII"} y={1222} t={t} at={welcomeAt + 0.35} size={32} w={960} />
+      <Note text={"Disambut Sri Sultan Hamengku Buwono IX\ndan Paku Alam VIII"} y={1218} t={t} at={welcomeAt + 0.35} size={40} w={980} />
     </>
   );
 };
 
-export const PART_A: Record<string, React.FC<V>> = { s01: S01, s02: S02, s03: S03, s04: S04, s05: S05, s06: S06 };
+export const PART_A: Record<string, React.FC<V>> = { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06 };
 
 const s01Cut = clipStart("s01", "s01_02") - 0.08;
 const s03Cut = clipStart("s03", "s03_02") - 0.06;
@@ -535,10 +515,6 @@ export const SFX_A: Record<string, readonly Cue[]> = {
     [0.45, "paper", 0.5],
     [s01Cut + 0.15, "whistle-far", 0.55],
     [s01Cut + 0.2, "clack", 0.35, 1.7],
-  ],
-  s02: [
-    [0.02, "paper", 0.7],
-    [0.15, "chime", 0.55],
   ],
   s03: [
     [0.05, "rumble", 0.7],

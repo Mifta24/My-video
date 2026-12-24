@@ -8,8 +8,8 @@ import { PART_B, SFX_B } from "./visualsB";
 export const VISUALS = { ...PART_A, ...PART_B };
 export const SFX = { ...SFX_A, ...SFX_B };
 
-// Label "Ilustrasi AI" di semua adegan bergambar (bukan kartu logo S-02/S-12). Versi gelap untuk adegan malam.
-const NO_AI_LABEL = new Set(["s02", "s12"]);
+// Label "Ilustrasi AI" di semua adegan bergambar (bukan kartu logo S-12). Versi gelap untuk adegan malam.
+const NO_AI_LABEL = new Set(["s12"]);
 const DARK = new Set(["s01", "s04", "s05"]);
 
 const SceneInner = ({ sceneId }: { readonly sceneId: string }) => {
@@ -31,7 +31,7 @@ const SceneInner = ({ sceneId }: { readonly sceneId: string }) => {
         {Visual ? <Visual t={t} /> : null}
       </div>
       {NO_AI_LABEL.has(sceneId) ? null : <AiLabel dark={DARK.has(sceneId)} />}
-      {sceneId === "s08" ? <SceneTag text="SKEMA" kind="skema" t={t} /> : null}
+      {sceneId === "s08" ? <SceneTag text="ILUSTRASI SKEMA" kind="skema" t={t} /> : null}
       {sceneId === "s09" ? <SceneTag text="PERUMPAMAAN - bukan data" kind="analogi" t={t} /> : null}
       <Voice sceneId={sceneId} />
       <SfxList cues={SFX[sceneId] ?? []} />
@@ -43,6 +43,6 @@ export const KeretaScene = Interactive.create({
   Component: SceneInner,
   layout: "absolute-fill",
   schema: {
-    sceneId: { type: "string", default: "s01", description: "ID adegan (s01..s12)" },
+    sceneId: { type: "string", default: "s01", description: "ID adegan (s01, s03..s12; S-02 dihapus di draf 2)" },
   },
 });

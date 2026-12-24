@@ -3,6 +3,7 @@
 ID: 14-S | VERSI: V1 | STATUS: DISETUJUI Miftah (GERBANG 1 lewat, 23 Des 2026) dengan potongan S-08. Narator: suara AI id-ID-ArdiNeural.
 Suhuf Pengetahuan | Kereta Mati Lampu dari Belakang Rumah Presiden (KLB 3 Januari 1946) | Penulis: Don | Bahasa Indonesia
 DURASI: 45,0 dtk (jumlah durasi adegan) | JUMLAH KATA VO: 99 kata (dihitung otomatis dari baris NARASI)
+REVISI DRAF 2 (23 Des 2026, review Miftah): tempo diperlambat (TTS -8%, jeda antarkalimat dan ekor adegan lebih panjang), kartu logo S-02 dihapus (merek tetap di watermark dan S-12), teks hook di layar "KERETA RAHASIA", label nama Soekarno/Hatta, judul S-05 "LAMPU DIPADAMKAN", label S-08 "ILUSTRASI SKEMA", label dobel S-10 dihapus, judul S-11 "YOGYAKARTA JADI IBU KOTA". Narasi dan daftar fakta tidak berubah.
 TAYANG RENCANA: Minggu 3 Jan 2027, sekitar 17.30 WIB (cadangan Senin 4 Jan pagi). Label: Momen 3-4 Jan, gugur setelah 5 Jan 2027.
 Sumber fakta: daftar F01-F11 di bawah, diambil dari laporan ide-mingguan-2026-12-23.md (SLOT 2) dan dibaca ulang dari artikel aslinya [21][22][23] pada 23 Des 2026. Tidak ada klaim di luar daftar itu.
 
@@ -27,13 +28,6 @@ VISUAL 9:16: Label "Ilustrasi AI". (0-2,5 dtk) Langit sore jingga berubah ke bir
 16:9: Rumah di kiri, rel dan kereta melintang di kanan; kalender di pojok kiri atas.
 AUDIO: Bunyi jangkrik dan peluit kereta jauh yang lembut. Musik misteri-ceria masuk pelan.
 FAKTA: F04 F05
-
-S-02 | 1,5 dtk
-NARASI: -
-VISUAL 9:16: Selembar kertas hangat terbuka dari bawah, logo Suhuf Pengetahuan muncul. Teks "Satu lembar, satu cerita." (tanpa suara narator)
-16:9: Sama, logo di tengah.
-AUDIO: Bunyi kertas dibuka, nada logo pendek.
-FAKTA: -
 
 S-03 | 4,5 dtk
 NARASI: Jakarta sedang tidak aman. Diam-diam, pekerja kereta api menyiapkan kereta istimewa.

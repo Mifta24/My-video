@@ -1,6 +1,6 @@
 """Generate VO Suhuf #04 (Kereta Mati Lampu, Shorts 14-S) dari src/suhuf-kereta-mati-lampu/vo/spec-shorts.json (edge-tts).
 
-Sama dengan scripts/gen-vo-pulau-run.py (id-ID-ArdiNeural, rate -2%, trim hening, loudnorm -16 LUFS).
+id-ID-ArdiNeural; tempo dari spec["rate"] diterapkan lewat ffmpeg atempo (edge-tts menolak rate negatif), trim hening, loudnorm -16 LUFS.
 Hanya klip yang teksnya berubah (hash di manifest.json) yang dibuat ulang.
 Menulis public/suhuf-kereta-mati-lampu/vo/<id>.mp3 dan src/suhuf-kereta-mati-lampu/vo/durations-shorts.json.
 Run (VPS): FFMPEG=~/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg FFPROBE=.../ffprobe \
@@ -33,15 +33,18 @@ async def synth(spec, clip, sem):
     async with sem:
         path = OUT / f"{clip['id']}.mp3"
         raw = OUT / f"{clip['id']}.raw.mp3"
-        for attempt in range(4):
+        for attempt in range(10):
             try:
-                await edge_tts.Communicate(clip.get("say", clip["text"]), spec["voice"], rate=spec["rate"]).save(str(raw))
+                # edge-tts sering menolak rate negatif (NoAudioReceived): minta +0%, lalu perlambat di ffmpeg (atempo, pitch tetap).
+                await edge_tts.Communicate(clip.get("say", clip["text"]), spec["voice"], rate="+0%").save(str(raw))
                 break
             except Exception:  # noqa: BLE001
-                if attempt == 3:
+                if attempt == 9:
                     raise
-                await asyncio.sleep(2 * (attempt + 1))
+                await asyncio.sleep(1.5 + attempt)
+        tempo = 1 + float(spec["rate"].rstrip("%")) / 100
         subprocess.run([FFMPEG, "-y", "-v", "error", "-i", str(raw), "-af",
+                        f"atempo={tempo:.3f},"
                         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
                         "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,"
                         "loudnorm=I=-16:TP=-1.5:LRA=11",
@@ -59,7 +62,7 @@ async def run():
     todo = [] if "--measure-only" in sys.argv else [
         c for c in clips if manifest.get(c["id"]) != h(c) or not (OUT / f"{c['id']}.mp3").exists()]
     print(len(todo), "of", len(clips), "clips to generate")
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(2)
     await asyncio.gather(*(synth(spec, c, sem) for c in todo))
     for c in todo:
         manifest[c["id"]] = h(c)
