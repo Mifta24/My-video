@@ -27,7 +27,7 @@ export type V = { readonly t: number };
 
 // Label "Ilustrasi AI" di semua ilustrasi (naskah V3). Satu sakelar bila Miftah ingin label ini disembunyikan
 // (Shorts 14-S draf 3 menghapusnya atas permintaan Miftah; naskah Long V3 memintanya).
-export const SHOW_AI_LABEL = true;
+export const SHOW_AI_LABEL = false; // draf 2: dihapus atas permintaan Miftah (26 Des 2026)
 
 // Zona aman: isi gambar diperkecil SAFE_K di sekitar poros (CX, SAFE_PY): kaki tokoh (y dunia ~900) naik ke ~858,
 // di atas kotak subtitle (tepi atas ~890), dan puncak set (atap/jendela y ~230) turun ke ~296, di bawah kata besar.
