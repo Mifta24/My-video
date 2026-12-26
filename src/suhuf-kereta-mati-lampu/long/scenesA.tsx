@@ -56,7 +56,7 @@ export const JavaMap: React.FC<{ readonly t: number; readonly children?: React.R
       {dim > 0 ? <rect x={MAPL.x0} y={MAPL.y0} width={MAPL.x1 - MAPL.x0} height={MAPL.y1 - MAPL.y0} fill="#fff" opacity={dim} /> : null}
     </g>
     <rect x={MAPL.x0} y={MAPL.y0} width={MAPL.x1 - MAPL.x0} height={MAPL.y1 - MAPL.y0} rx={44} fill="none" stroke={INK} strokeWidth={8} />
-    <text x={MAPL.x1 - 40} y={MAPL.y1 - 30} textAnchor="end" fontFamily={toonFont()} fontWeight={700} fontSize={34} fill="#1F4E7A">
+    <text x={MAPL.x1 - 40} y={MAPL.y1 - 30} textAnchor="end" fontFamily={toonFont()} fontWeight={700} fontSize={44} fill="#1F4E7A">
       Pulau Jawa
     </text>
     {children}
@@ -67,7 +67,7 @@ export const CityDot: React.FC<{ readonly p: readonly [number, number]; readonly
   if (op <= 0) {
     return null;
   }
-  const size = big ? 40 : 34;
+  const size = big ? 48 : 42;
   const w = label.length * size * 0.56 + 40;
   const ly = below ? p[1] + 34 : p[1] - 34 - size - 14;
   return (
@@ -187,7 +187,7 @@ export const Timeline: React.FC<{ readonly t: number }> = ({ t }) => {
           <text x={x} y={474} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={48} fill={INK}>
             {i === 0 ? "17 Agustus 1945" : "3 Januari 1946"}
           </text>
-          <text x={x} y={650} textAnchor="middle" fontFamily={toonFont()} fontWeight={600} fontSize={36} fill={toon.inkSoft}>
+          <text x={x} y={650} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={42} fill={toon.inkSoft}>
             {i === 0 ? "Proklamasi" : "malam keberangkatan"}
           </text>
         </g>
@@ -797,7 +797,7 @@ const K05: React.FC<V> = ({ t }) => {
                 {[0, 1, 2, 3].map((i) => (
                   <Fig key={i} t={lt} x={[440, 620, 1300, 1480][i]} y={860} s={0.7} hat={(["peci", "hair", "kidLong", "pet"] as const)[i]} coat="#000" silhouette="#7D6E94" phase={i} />
                 ))}
-                <NameTag x={960} y={470} text="Bung Karno" size={30} op={appear(lt, 0.3, 0.2)} />
+                <NameTag x={960} y={500} text="Bung Karno" size={30} op={appear(lt, 0.3, 0.2)} />
               </LivingRoom>
             </Canvas>
             <Big text="PESAN UNTUK ROMBONGAN" t={lt} at={0.3} size={80} color={toon.orange} />
@@ -840,6 +840,7 @@ const K05: React.FC<V> = ({ t }) => {
           <>
             <Sky top={NIGHT_TOP} bottom={NIGHT_BOTTOM} />
             <Canvas>
+              <Cam s={1.28 + 0.01 * lt} x={1240} y={700}>
               <BackYard
                 t={lt}
                 train={{ x: 120, lamp: 1, cars: 2, k: 0.8 }}
@@ -848,6 +849,7 @@ const K05: React.FC<V> = ({ t }) => {
                 behind={<Crowd t={lt} p={ease(lt, 0.2, 4)} doorX={120 + (COACH_W + 14 + 48) * 0.8} y={RY + 70} s={0.42} n={5} from={1800} spacing={-130} />}
                 front={<Suitcase x={1640} y={RY + 200} s={0.6} />}
               />
+              </Cam>
             </Canvas>
             <Big text="YANG PENTING: ORANGNYA" t={lt} at={cue(id, "Yang harus") - cut(id, 8)} size={80} color={toon.yellow} />
           </>
@@ -989,9 +991,9 @@ const K07: React.FC<V> = ({ t }) => {
           <>
             <Sky top="#EBD7AE" bottom="#EBD7AE" />
             <Canvas>
-              <Workshop t={lt} cars={1} trainX={640} k={0.9}>
-                <Worker t={lt} x={520} y={880} s={0.6} coat="#5B8BD0" tool="hammer" />
-                <Worker t={lt} x={1420} y={880} s={0.6} coat="#E98A54" tool="rag" phase={1} flip />
+              <Workshop t={lt} cars={2} trainX={500} k={0.66}>
+                <Worker t={lt} x={380} y={880} s={0.6} coat="#5B8BD0" tool="hammer" />
+                <Worker t={lt} x={1560} y={880} s={0.6} coat="#E98A54" tool="rag" phase={1} flip />
               </Workshop>
             </Canvas>
             <Chip text="Bengkel di Bandung" t={lt} at={0.3} cx={960} y={300} size={44} color={toon.blue} />
@@ -1071,14 +1073,14 @@ const Pointer: React.FC<{ readonly x: number; readonly y: number; readonly lx: n
     return null;
   }
   const o = appear(t, at, 0.2);
-  const w = text.length * 36 * 0.56 + 40;
+  const w = text.length * 52 * 0.56 + 44;
   return (
     <g opacity={o}>
       <path d={`M${x},${y} L${lx},${ly}`} stroke={INK} strokeWidth={5} strokeDasharray="10 8" />
       <circle cx={x} cy={y} r={10} fill={toon.orange} stroke={INK} strokeWidth={4} />
       <g transform={`translate(${lx} ${ly}) scale(${pop(t, at, 0.4)})`}>
-        <rect x={-w / 2} y={-30} width={w} height={56} rx={28} fill="#fff" stroke={toon.orange} strokeWidth={5} />
-        <text y={10} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={36} fill={INK}>
+        <rect x={-w / 2} y={-38} width={w} height={72} rx={36} fill="#fff" stroke={toon.orange} strokeWidth={5} />
+        <text y={16} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={52} fill={INK}>
           {text}
         </text>
       </g>
@@ -1136,7 +1138,9 @@ const K08: React.FC<V> = ({ t }) => {
           <>
             <Sky top={NIGHT_TOP} bottom={NIGHT_BOTTOM} />
             <Canvas>
-              <BackYard t={lt} house={false} train={{ x: -320 - lt * 20, lamp: 0, cars: 4, k: 0.62 }} seed="k08d" />
+              <Cam s={1.45 - 0.02 * lt} x={760} y={640}>
+                <BackYard t={lt} house={false} train={{ x: -320 - lt * 20, lamp: 0, cars: 4, k: 0.62 }} seed="k08d" />
+              </Cam>
             </Canvas>
             <Big text="BUKAN SOAL MEWAH" t={lt} at={0.2} color={toon.yellow} />
           </>

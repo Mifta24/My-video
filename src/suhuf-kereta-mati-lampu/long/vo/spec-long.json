@@ -1,6 +1,6 @@
 {
  "voice": "id-ID-ArdiNeural",
- "rate": "-2%",
+ "rate": "-5%",
  "scenes": [
   {
    "id": "k01",
@@ -11,29 +11,29 @@
    "clips": [
     {
      "id": "k01_01",
-     "text": "Menjelang malam, 3 Januari 1946."
+     "text": "Malam 3 Januari 1946, sebuah kereta berhenti diam-diam."
     },
     {
      "id": "k01_02",
-     "text": "Sebuah kereta berhenti, tapi bukan di stasiun."
+     "text": "Anehnya, bukan di stasiun."
     },
     {
      "id": "k01_03",
-     "text": "Kereta itu berhenti di belakang rumah Presiden Soekarno.",
-     "say": "Kereta itu berhenti di belakang rumah Presiden Sukarno."
+     "text": "Kereta itu berhenti tepat di belakang rumah Presiden Soekarno.",
+     "say": "Kereta itu berhenti tepat di belakang rumah Presiden Sukarno."
     },
     {
      "id": "k01_04",
-     "text": "Presiden, Wakil Presiden, dan rombongan mereka naik ke dalamnya.",
+     "text": "Presiden, Wakil Presiden, dan rombongan mereka pun naik.",
      "para": true
     },
     {
      "id": "k01_05",
-     "text": "Pintu dan jendela ditutup."
+     "text": "Pintu dan jendela ditutup rapat."
     },
     {
      "id": "k01_06",
-     "text": "Lampu dipadamkan."
+     "text": "Lampunya dipadamkan."
     },
     {
      "id": "k01_07",
@@ -41,7 +41,7 @@
     },
     {
      "id": "k01_08",
-     "text": "Kereta itu sendiri peninggalan pemerintah kolonial Belanda.",
+     "text": "Uniknya, kereta ini peninggalan pemerintah kolonial Belanda.",
      "para": true
     },
     {
@@ -56,16 +56,16 @@
     },
     {
      "id": "k01_11",
-     "text": "Kita jawab nanti.",
+     "text": "Nanti kita bahas.",
      "para": true
     },
     {
      "id": "k01_12",
-     "text": "Sebelum itu, ada pertanyaan yang lebih penting."
+     "text": "Tapi sebelum itu, ada pertanyaan yang lebih penting."
     },
     {
      "id": "k01_13",
-     "text": "Kenapa seorang presiden sampai harus meninggalkan ibu kotanya sendiri, diam-diam, dalam gelap?",
+     "text": "Kenapa seorang presiden sampai harus pergi dari ibu kotanya sendiri, diam-diam, dalam gelap?",
      "post": 0.9
     }
    ]
@@ -79,7 +79,7 @@
    "clips": [
     {
      "id": "k02_01",
-     "text": "Peristiwa ini dikenal sebagai perjalanan Kereta Api Luar Biasa."
+     "text": "Peristiwa ini dikenal dengan nama perjalanan Kereta Api Luar Biasa."
     },
     {
      "id": "k02_02",
@@ -101,30 +101,30 @@
    "clips": [
     {
      "id": "k03_01",
-     "text": "Waktu itu, Indonesia belum genap lima bulan merdeka."
+     "text": "Waktu itu, Indonesia bahkan belum lima bulan merdeka."
     },
     {
      "id": "k03_02",
-     "text": "Pemerintahan Republik masih berjalan dari Jakarta."
+     "text": "Pemerintah Republik masih bekerja dari Jakarta."
     },
     {
      "id": "k03_03",
-     "text": "Tapi proklamasi tidak otomatis membuat keadaan jadi tenang."
+     "text": "Tapi, proklamasi nggak otomatis bikin keadaan jadi tenang."
     },
     {
      "id": "k03_04",
-     "text": "Tentara Sekutu datang, dan bersama mereka ikut NICA, pemerintahan sipil Hindia Belanda.",
-     "say": "Tentara Sekutu datang, dan bersama mereka ikut ni-ka, pemerintahan sipil Hindia Belanda.",
+     "text": "Tentara Sekutu datang, dan bersama mereka ikut NICA, yaitu pemerintahan sipil Hindia Belanda.",
+     "say": "Tentara Sekutu datang, dan bersama mereka ikut ni-ka, yaitu pemerintahan sipil Hindia Belanda.",
      "para": true
     },
     {
      "id": "k03_05",
-     "text": "NICA ingin mengembalikan kekuasaan Belanda di Indonesia.",
-     "say": "ni-ka ingin mengembalikan kekuasaan Belanda di Indonesia."
+     "text": "NICA ingin Belanda berkuasa lagi di Indonesia.",
+     "say": "ni-ka ingin Belanda berkuasa lagi di Indonesia."
     },
     {
      "id": "k03_06",
-     "text": "Bagi pemerintah Republik, Jakarta jadi tempat yang makin sulit."
+     "text": "Buat pemerintah Republik, Jakarta jadi tempat yang makin sulit."
     }
    ]
   },
@@ -137,24 +137,24 @@
    "clips": [
     {
      "id": "k04_01",
-     "text": "Dalam memoarnya, Bung Hatta menulis bahwa Jakarta sudah mulai tidak aman."
+     "text": "Bung Hatta sendiri menulis di memoarnya, Jakarta sudah mulai tidak aman."
     },
     {
      "id": "k04_02",
-     "text": "Dan yang dipertaruhkan saat itu lebih dari keselamatan para pemimpin."
+     "text": "Dan yang dipertaruhkan bukan cuma keselamatan para pemimpin."
     },
     {
      "id": "k04_03",
-     "text": "Republik yang masih muda ini juga butuh pemerintahan yang tetap bisa bekerja."
+     "text": "Republik yang masih muda ini juga butuh pemerintahan yang tetap bisa jalan."
     },
     {
      "id": "k04_04",
-     "text": "Akhirnya diambil keputusan.",
+     "text": "Akhirnya, keputusan pun diambil.",
      "para": true
     },
     {
      "id": "k04_05",
-     "text": "Pusat pemerintahan dipindahkan ke Yogyakarta."
+     "text": "Pusat pemerintahan dipindah ke Yogyakarta."
     }
    ]
   },
@@ -167,28 +167,28 @@
    "clips": [
     {
      "id": "k05_01",
-     "text": "Keputusan itu dibahas dalam perundingan di rumah Presiden."
+     "text": "Hal ini dibahas lewat perundingan di rumah Presiden."
     },
     {
      "id": "k05_02",
-     "text": "Ada beberapa pilihan kendaraan, dan kereta api dinilai lebih aman dibanding yang lain."
+     "text": "Ada beberapa pilihan kendaraan, dan kereta api dinilai paling aman."
     },
     {
      "id": "k05_03",
-     "text": "Pimpinan kereta api lalu dipanggil."
+     "text": "Pimpinan kereta api pun dipanggil."
     },
     {
      "id": "k05_04",
-     "text": "Pesannya jelas: semua persiapan harus dirahasiakan."
+     "text": "Pesannya jelas: semua persiapan harus rahasia."
     },
     {
      "id": "k05_05",
-     "text": "Bung Karno juga punya pesan untuk rombongannya.",
+     "text": "Bung Karno juga punya pesan buat rombongannya.",
      "para": true
     },
     {
      "id": "k05_06",
-     "text": "Seperti yang ia ceritakan kepada penulis Cindy Adams, \"Tidak ada seorang pun dari saudara boleh membawa harta benda."
+     "text": "Kepada penulis Cindy Adams, ia bercerita, \"Tidak ada seorang pun dari saudara boleh membawa harta benda."
     },
     {
      "id": "k05_07",
@@ -198,12 +198,12 @@
     },
     {
      "id": "k05_08",
-     "text": "Jadi ini jelas bukan pindahan biasa.",
+     "text": "Jadi jelas, ini bukan pindahan biasa.",
      "para": true
     },
     {
      "id": "k05_09",
-     "text": "Yang harus sampai dengan selamat adalah orang-orangnya."
+     "text": "Yang harus sampai dengan selamat itu orang-orangnya."
     }
    ]
   },
@@ -216,11 +216,11 @@
    "clips": [
     {
      "id": "k06_01",
-     "text": "Rencana sebesar ini butuh orang yang mengerjakannya."
+     "text": "Nah, rencana sebesar ini jelas butuh orang yang mengerjakannya."
     },
     {
      "id": "k06_02",
-     "text": "Dan dalam kisah ini, mereka adalah para pekerja kereta api."
+     "text": "Dan di kisah ini, mereka adalah para pekerja kereta api."
     },
     {
      "id": "k06_03",
@@ -229,7 +229,7 @@
     },
     {
      "id": "k06_04",
-     "text": "Menurut beberapa catatan, rangkaian itu terdiri dari delapan gerbong."
+     "text": "Menurut beberapa catatan, rangkaiannya ada delapan gerbong."
     }
    ]
   },
@@ -246,26 +246,26 @@
     },
     {
      "id": "k07_02",
-     "text": "Keduanya kereta inspeksi buatan bengkel di Bandung, yang dulu dibuat untuk Gubernur Jenderal Hindia Belanda."
+     "text": "Dua-duanya kereta inspeksi buatan bengkel di Bandung, yang dulu dibuat untuk Gubernur Jenderal Hindia Belanda."
     },
     {
      "id": "k07_03",
-     "text": "Gerbong berkode IL-8 disiapkan untuk Presiden.",
-     "say": "Gerbong berkode i-el delapan disiapkan untuk Presiden."
+     "text": "Gerbong berkode IL-8 disiapkan buat Presiden.",
+     "say": "Gerbong berkode i-el delapan disiapkan buat Presiden."
     },
     {
      "id": "k07_04",
-     "text": "IL-7 untuk Wakil Presiden.",
-     "say": "i-el tujuh untuk Wakil Presiden."
+     "text": "Dan IL-7 buat Wakil Presiden.",
+     "say": "Dan i-el tujuh buat Wakil Presiden."
     },
     {
      "id": "k07_05",
-     "text": "Coba pikirkan ironinya.",
+     "text": "Coba pikirin ironinya.",
      "para": true
     },
     {
      "id": "k07_06",
-     "text": "Kereta yang dibuat untuk penguasa kolonial, sekarang dipakai untuk membawa pemimpin negara yang baru saja merdeka dari kekuasaan itu."
+     "text": "Kereta yang dibuat untuk penguasa kolonial, sekarang dipakai membawa pemimpin negara yang baru saja merdeka dari kekuasaan itu."
     }
    ]
   },
@@ -278,7 +278,7 @@
    "clips": [
     {
      "id": "k08_01",
-     "text": "Isinya juga tidak main-main."
+     "text": "Isinya juga nggak main-main."
     },
     {
      "id": "k08_02",
@@ -286,17 +286,17 @@
     },
     {
      "id": "k08_03",
-     "text": "Bahkan ada pendingin ruangan, walaupun cara kerjanya jauh berbeda dengan AC yang kita kenal sekarang.",
-     "say": "Bahkan ada pendingin ruangan, walaupun cara kerjanya jauh berbeda dengan a-se yang kita kenal sekarang."
+     "text": "Bahkan ada pendingin ruangan, walaupun cara kerjanya beda jauh dengan AC zaman sekarang.",
+     "say": "Bahkan ada pendingin ruangan, walaupun cara kerjanya beda jauh dengan a-se zaman sekarang."
     },
     {
      "id": "k08_04",
-     "text": "Tapi kemewahan bukan urusan utama malam itu.",
+     "text": "Tapi malam itu, kemewahan bukan urusan utama.",
      "para": true
     },
     {
      "id": "k08_05",
-     "text": "Masalah terbesarnya, bagaimana membawa kereta sepanjang itu keluar dari Jakarta tanpa ada yang curiga?"
+     "text": "Masalah terbesarnya: gimana caranya membawa kereta sepanjang itu keluar dari Jakarta, tanpa ada yang curiga?"
     }
    ]
   },
@@ -309,15 +309,15 @@
    "clips": [
     {
      "id": "k09_01",
-     "text": "Masalahnya, kereta tidak bisa bersembunyi."
+     "text": "Masalahnya, kereta itu nggak bisa sembunyi."
     },
     {
      "id": "k09_02",
-     "text": "Ia tidak bisa tiba-tiba belok ke gang kecil seperti mobil."
+     "text": "Kereta nggak bisa tiba-tiba belok ke gang kecil kayak mobil."
     },
     {
      "id": "k09_03",
-     "text": "Ia hanya bisa bergerak di atas rel."
+     "text": "Ia cuma bisa jalan di atas rel."
     },
     {
      "id": "k09_04",
@@ -334,7 +334,7 @@
     },
     {
      "id": "k09_07",
-     "text": "Gerbong yang lewat di jalur itu bukan pemandangan aneh."
+     "text": "Jadi, gerbong yang lewat jalur itu bukan pemandangan aneh."
     }
    ]
   },
@@ -351,16 +351,16 @@
     },
     {
      "id": "k10_02",
-     "text": "Beberapa gerbong kosong sengaja ditempatkan untuk menghalangi pandangan, supaya persiapan keberangkatan tidak terlihat oleh tentara Belanda."
+     "text": "Beberapa gerbong kosong sengaja ditaruh untuk menghalangi pandangan, supaya persiapan keberangkatan nggak kelihatan oleh tentara Belanda."
     },
     {
      "id": "k10_03",
-     "text": "Dari luar, mungkin semuanya tampak seperti hari kerja biasa di rel.",
+     "text": "Dari luar, mungkin semuanya kelihatan seperti hari kerja biasa.",
      "para": true
     },
     {
      "id": "k10_04",
-     "text": "Padahal hari itu, pekerjaan rutin mereka sedang membantu pemerintah Republik pindah ke tempat yang lebih aman."
+     "text": "Padahal hari itu, kerja rutin mereka sedang membantu pemerintah Republik pindah ke tempat yang lebih aman."
     }
    ]
   },
@@ -377,7 +377,7 @@
     },
     {
      "id": "k11_02",
-     "text": "Rumah itu memang hanya beberapa meter dari rel kereta."
+     "text": "Rumah itu memang cuma beberapa meter dari rel."
     },
     {
      "id": "k11_03",
@@ -386,7 +386,7 @@
     },
     {
      "id": "k11_04",
-     "text": "Persiapannya sudah selesai."
+     "text": "Persiapan sudah beres."
     },
     {
      "id": "k11_05",
@@ -403,7 +403,7 @@
    "clips": [
     {
      "id": "k12_01",
-     "text": "Untuk sampai ke kereta, rombongan harus melewati pagar kawat di belakang rumah."
+     "text": "Untuk sampai ke kereta, rombongan harus lewat pagar kawat di belakang rumah."
     },
     {
      "id": "k12_02",
@@ -411,17 +411,17 @@
     },
     {
      "id": "k12_03",
-     "text": "Keluarga mereka ikut."
+     "text": "Keluarga mereka juga ikut."
     },
     {
      "id": "k12_04",
-     "text": "Salah satu catatan menyebut, seorang pelayan kereta bernama Sapi'ie menuntun Ibu Fatmawati, yang sedang menggendong Guntur kecil, menuju kereta.",
-     "say": "Salah satu catatan menyebut, seorang pelayan kereta bernama sa-pi-i-e menuntun Ibu Fatmawati, yang sedang menggendong Guntur kecil, menuju kereta.",
+     "text": "Menurut salah satu catatan, seorang pelayan kereta bernama Sapi'ie menuntun Ibu Fatmawati, yang sedang menggendong Guntur kecil, menuju kereta.",
+     "say": "Menurut salah satu catatan, seorang pelayan kereta bernama sa-pi-i menuntun Ibu Fatmawati, yang sedang menggendong Guntur kecil, menuju kereta.",
      "para": true
     },
     {
      "id": "k12_05",
-     "text": "Malam itu, rombongannya terdiri dari Presiden, Wakil Presiden, keluarga mereka, para menteri, staf, dan polisi pengawal.",
+     "text": "Jadi malam itu, rombongannya ada Presiden, Wakil Presiden, keluarga mereka, para menteri, staf, dan polisi pengawal.",
      "para": true
     }
    ]
@@ -452,8 +452,8 @@
     },
     {
      "id": "k13_05",
-     "text": "Bung Karno kemudian mengenang, orang-orang NICA mengira gerbong itu kosong.",
-     "say": "Bung Karno kemudian mengenang, orang-orang ni-ka mengira gerbong itu kosong.",
+     "text": "Belakangan Bung Karno mengenang, orang-orang NICA mengira gerbong itu kosong.",
+     "say": "Belakangan Bung Karno mengenang, orang-orang ni-ka mengira gerbong itu kosong.",
      "para": true
     },
     {
@@ -467,7 +467,7 @@
     },
     {
      "id": "k13_08",
-     "text": "Perjalanan ke Yogyakarta dimulai."
+     "text": "Perjalanan ke Yogyakarta pun dimulai."
     }
    ]
   },
@@ -480,7 +480,7 @@
    "clips": [
     {
      "id": "k14_01",
-     "text": "Setelah cukup jauh dari kota, kereta mulai dipacu lebih cepat."
+     "text": "Setelah cukup jauh dari kota, kereta mulai dipacu lebih kencang."
     },
     {
      "id": "k14_02",
@@ -492,12 +492,12 @@
     },
     {
      "id": "k14_04",
-     "text": "Sementara itu, di dua gerbong istimewa, balok-balok es tadi ikut menempuh perjalanan panjang ini.",
+     "text": "Sementara itu, di dua gerbong istimewa tadi, balok-balok es ikut menempuh perjalanan panjang ini.",
      "para": true
     },
     {
      "id": "k14_05",
-     "text": "Soal fungsinya, sebentar lagi kita bahas."
+     "text": "Soal fungsinya, sebentar lagi kita bahas, ya."
     }
    ]
   },
@@ -510,15 +510,15 @@
    "clips": [
     {
      "id": "k15_01",
-     "text": "Keesokan harinya, 4 Januari 1946, kereta tiba di Stasiun Tugu, Yogyakarta."
+     "text": "Besoknya, 4 Januari 1946, kereta tiba di Stasiun Tugu, Yogyakarta."
     },
     {
      "id": "k15_02",
-     "text": "Soal jamnya, sumber-sumber berbeda."
+     "text": "Soal jamnya, sumbernya beda-beda."
     },
     {
      "id": "k15_03",
-     "text": "Ada yang menulis menjelang subuh, ada yang menulis pagi hari."
+     "text": "Ada yang bilang menjelang subuh, ada juga yang bilang pagi hari."
     },
     {
      "id": "k15_04",
@@ -526,12 +526,12 @@
     },
     {
      "id": "k15_05",
-     "text": "Di stasiun, Sri Sultan Hamengku Buwono Kesembilan dan Sri Paku Alam Kedelapan menyambut rombongan.",
+     "text": "Di stasiun, rombongan disambut Sri Sultan Hamengku Buwono Kesembilan dan Sri Paku Alam Kedelapan.",
      "para": true
     },
     {
      "id": "k15_06",
-     "text": "Setelah perjalanan semalaman, kereta rahasia itu sampai di tujuan."
+     "text": "Setelah semalaman di perjalanan, kereta rahasia itu akhirnya sampai di tujuan."
     }
    ]
   },
@@ -544,7 +544,7 @@
    "clips": [
     {
      "id": "k16_01",
-     "text": "Yogyakarta pun menjadi ibu kota Republik Indonesia."
+     "text": "Dan Yogyakarta pun jadi ibu kota Republik Indonesia."
     },
     {
      "id": "k16_02",
@@ -552,7 +552,7 @@
     },
     {
      "id": "k16_03",
-     "text": "Gedung itu menjadi istana kepresidenan, sekaligus tempat pemerintahan dijalankan."
+     "text": "Gedung itu jadi istana kepresidenan, sekaligus tempat pemerintahan dijalankan."
     }
    ]
   },
@@ -565,12 +565,12 @@
    "clips": [
     {
      "id": "k17_01",
-     "text": "Tapi tidak semua pemimpin ikut pindah."
+     "text": "Tapi, nggak semua pemimpin ikut pindah."
     },
     {
      "id": "k17_02",
-     "text": "Perdana Menteri Sutan Sjahrir tetap tinggal di Jakarta, supaya perundingan dengan Belanda lebih mudah dijalankan.",
-     "say": "Perdana Menteri Sutan Syahrir tetap tinggal di Jakarta, supaya perundingan dengan Belanda lebih mudah dijalankan."
+     "text": "Perdana Menteri Sutan Sjahrir tetap tinggal di Jakarta, supaya perundingan dengan Belanda lebih gampang dijalankan.",
+     "say": "Perdana Menteri Sutan Syahrir tetap tinggal di Jakarta, supaya perundingan dengan Belanda lebih gampang dijalankan."
     },
     {
      "id": "k17_03",
@@ -579,7 +579,7 @@
     },
     {
      "id": "k17_04",
-     "text": "Pemerintahan berjalan dari Yogyakarta, dan diplomasi dilanjutkan dari Jakarta."
+     "text": "Pemerintahan jalan dari Yogyakarta, dan diplomasi tetap berlanjut dari Jakarta."
     }
    ]
   },
@@ -592,15 +592,15 @@
    "clips": [
     {
      "id": "k18_01",
-     "text": "Oke, sekarang kita kembali ke balok es di gerbong istimewa tadi."
+     "text": "Oke, sekarang kita balik ke balok es di gerbong istimewa tadi."
     },
     {
      "id": "k18_02",
-     "text": "Masih ingat pendingin ruangan yang cara kerjanya berbeda?"
+     "text": "Masih ingat pendingin ruangan yang cara kerjanya beda itu?"
     },
     {
      "id": "k18_03",
-     "text": "Ternyata, balok-balok es itulah pendinginnya."
+     "text": "Ternyata, ya balok-balok es itulah pendinginnya."
     }
    ]
   },
@@ -625,12 +625,12 @@
     },
     {
      "id": "k19_04",
-     "text": "Kalau mau gampangnya, bayangkan kipas angin yang meniup udara melewati wadah berisi es.",
+     "text": "Gampangnya, bayangin kipas angin yang meniup udara lewat wadah berisi es.",
      "para": true
     },
     {
      "id": "k19_05",
-     "text": "Tentu saja, esnya lama-lama mencair."
+     "text": "Tentu saja, lama-lama esnya mencair."
     },
     {
      "id": "k19_06",
@@ -652,8 +652,8 @@
    "clips": [
     {
      "id": "k20_01",
-     "text": "Dan kalau kamu penasaran seperti apa wujud kedua gerbong itu, kabar baiknya, IL-7 dan IL-8 masih ada.",
-     "say": "Dan kalau kamu penasaran seperti apa wujud kedua gerbong itu, kabar baiknya, i-el tujuh dan i-el delapan masih ada."
+     "text": "Dan kalau kamu penasaran seperti apa wujud kedua gerbong itu, kabar baiknya, IL-7 dan IL-8 masih ada sampai sekarang.",
+     "say": "Dan kalau kamu penasaran seperti apa wujud kedua gerbong itu, kabar baiknya, i-el tujuh dan i-el delapan masih ada sampai sekarang."
     },
     {
      "id": "k20_02",
@@ -661,12 +661,12 @@
     },
     {
      "id": "k20_03",
-     "text": "Gerbong yang dulu membawa para pemimpin Republik keluar dari Jakarta secara diam-diam itu sekarang jadi koleksi museum.",
+     "text": "Gerbong yang dulu diam-diam membawa para pemimpin Republik keluar dari Jakarta itu sekarang jadi koleksi museum.",
      "para": true
     },
     {
      "id": "k20_04",
-     "text": "Siapa tahu, suatu hari kamu bisa melihatnya langsung."
+     "text": "Siapa tahu, suatu hari kamu bisa lihat langsung."
     }
    ]
   },
@@ -683,11 +683,11 @@
     },
     {
      "id": "k21_02",
-     "text": "Ia bilang, perjalanan kereta itu telah menyelamatkan Presiden, sekaligus menyelamatkan negara."
+     "text": "Katanya, perjalanan kereta itu telah menyelamatkan Presiden, sekaligus menyelamatkan negara."
     },
     {
      "id": "k21_03",
-     "text": "Ia juga punya istilah sendiri untuk malam itu.",
+     "text": "Ia juga punya sebutan sendiri buat malam itu.",
      "para": true
     },
     {
@@ -696,7 +696,7 @@
     },
     {
      "id": "k21_05",
-     "text": "Istilah itu pas sekali."
+     "text": "Dan istilah itu pas banget."
     },
     {
      "id": "k21_06",
@@ -713,7 +713,7 @@
    "clips": [
     {
      "id": "k22_01",
-     "text": "Kalau membaca sejarah, biasanya yang kita ingat adalah nama para pemimpinnya."
+     "text": "Kalau baca sejarah, biasanya yang kita ingat cuma nama para pemimpinnya."
     },
     {
      "id": "k22_02",
@@ -742,12 +742,12 @@
     },
     {
      "id": "k22_08",
-     "text": "Tapi keputusan itu bisa terlaksana karena kerja banyak orang yang namanya jarang kita dengar."
+     "text": "Tapi keputusan itu bisa terlaksana berkat kerja banyak orang yang namanya jarang kita dengar."
     },
     {
      "id": "k22_09",
      "text": "Sapi'ie salah satunya.",
-     "say": "sa-pi-i-e salah satunya.",
+     "say": "sa-pi-i salah satunya.",
      "pre": 0.6
     }
    ]
@@ -765,8 +765,8 @@
     },
     {
      "id": "k23_02",
-     "text": "Presiden yang pergi diam-diam dengan kereta tanpa lampu, atau AC kereta yang pakai balok es?",
-     "say": "Presiden yang pergi diam-diam dengan kereta tanpa lampu, atau a-se kereta yang pakai balok es?"
+     "text": "Presiden yang pergi diam-diam naik kereta tanpa lampu, atau AC kereta yang pakai balok es?",
+     "say": "Presiden yang pergi diam-diam naik kereta tanpa lampu, atau a-se kereta yang pakai balok es?"
     },
     {
      "id": "k23_03",
@@ -774,8 +774,8 @@
     },
     {
      "id": "k23_04",
-     "text": "Kalau kamu suka cerita sejarah seperti ini, subscribe Suhuf Pengetahuan.",
-     "say": "Kalau kamu suka cerita sejarah seperti ini, subscribe Suhuff Pengetahuan.",
+     "text": "Kalau kamu suka cerita sejarah seperti ini, jangan lupa subscribe Suhuf Pengetahuan.",
+     "say": "Kalau kamu suka cerita sejarah seperti ini, jangan lupa subscribe Suhuff Pengetahuan.",
      "para": true
     },
     {

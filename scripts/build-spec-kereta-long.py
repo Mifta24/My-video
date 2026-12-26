@@ -2,7 +2,8 @@
 """Parse narasi Long #04 "Kereta Rahasia 1946" (14-L, V3) -> src/suhuf-kereta-mati-lampu/long/vo/spec-long.json.
 
 Sumber: salinan identik naskah V3 Don (long/Suhuf-Pengetahuan-04-Kereta-Rahasia-1946-long-script-v3.md, cek `cmp`).
-Narasi TIDAK diubah: tiap kalimat = satu klip VO (`text` = subtitle, ejaan asli).
+V4 (draf 2): narasi santai dari naskah v4 (fakta sama dengan V3), tempo -5%.
+Narasi TIDAK diubah dari md: tiap kalimat = satu klip VO (`text` = subtitle, ejaan asli).
 `say` hanya ejaan baca TTS (Panduan baca naskah + ejaan lafal nama), tidak tampil di layar.
 `para` = kalimat pertama paragraf (jeda sedikit lebih panjang). `pre`/`post` = jeda ekstra (detik) di empat titik naskah.
 Dicek: gabungan `text` == long-v3-narasi-voiceover.txt kata per kata.
@@ -14,8 +15,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 here = root / "src/suhuf-kereta-mati-lampu/long"
-md = (here / "Suhuf-Pengetahuan-04-Kereta-Rahasia-1946-long-script-v3.md").read_text()
-vo_txt = (here / "long-v3-narasi-voiceover.txt").read_text()
+md = (here / "Suhuf-Pengetahuan-04-Kereta-Rahasia-1946-long-script-v4.md").read_text()
+vo_txt = (here / "long-v4-narasi-voiceover.txt").read_text()
 
 # Ejaan baca TTS (urutan penting). Teks layar tetap ejaan asli.
 SAY = [
@@ -71,9 +72,9 @@ for m in re.finditer(r"^### V3-(\d+) \| [^|]+\| (.+?) \| \d+ kata\n\n\*\*NARASI:
     scenes.append({"id": sid, "code": f"V3-{n:02d}", "title": m.group(2).strip(), "bab": bab[1], "babTitle": bab[2], "clips": clips})
 
 assert len(scenes) == 23, len(scenes)
-out = {"voice": "id-ID-ArdiNeural", "rate": "-2%", "scenes": scenes}
+out = {"voice": "id-ID-ArdiNeural", "rate": "-5%", "scenes": scenes}
 (here / "vo/spec-long.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 joined = " ".join(c["text"] for s in scenes for c in s["clips"])
-assert joined.split() == vo_txt.split(), "narasi spec != long-v3-narasi-voiceover.txt"
+assert joined.split() == vo_txt.split(), "narasi spec != long-v4-narasi-voiceover.txt"
 n_pause = sum(1 for s in scenes for c in s["clips"] if "pre" in c or "post" in c)
 print(len(scenes), "segmen", sum(len(s["clips"]) for s in scenes), "klip", len(joined.split()), "kata (identik dengan narasi VO)", n_pause, "titik jeda")

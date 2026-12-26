@@ -182,22 +182,22 @@ const IceBoxSchema: React.FC<{ readonly t: number; readonly air: number; readonl
       <rect x={180} y={300} width={1560} height={560} rx={40} fill="#FFFDF6" stroke={INK} strokeWidth={8} />
       <rect x={200} y={320} width={1520} height={30} rx={12} fill={CREAM_L} />
       {/* kotak es */}
-      <rect x={300} y={420} width={420} height={360} rx={22} fill="#E6F6FF" stroke={INK} strokeWidth={7} />
+      <rect x={340} y={420} width={400} height={360} rx={22} fill="#E6F6FF" stroke={INK} strokeWidth={7} />
       {ice > 0
         ? [
-            [400, 700, -4],
-            [560, 704, 5],
-            [480, 600, -6],
-            [620, 590, 4],
+            [440, 700, -4],
+            [600, 704, 5],
+            [520, 600, -6],
+            [660, 590, 4],
           ].map(([x, y, r], i) => <IceCube key={i} x={x} y={y + (1 - k) * 60} s={1.0 * k} rot={r} op={ice} />)
         : null}
-      {melt > 0 ? <rect x={316} y={760 - 30 * melt} width={388} height={14 + 30 * melt} rx={6} fill="#8CC7EE" opacity={0.8} /> : null}
-      <text x={510} y={466} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={36} fill={INK}>
+      {melt > 0 ? <rect x={356} y={760 - 30 * melt} width={368} height={14 + 30 * melt} rx={6} fill="#8CC7EE" opacity={0.8} /> : null}
+      <text x={540} y={474} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={46} fill={INK}>
         kotak es
       </text>
       {/* kipas penghembus */}
-      <g transform="translate(240 600)">
-        <circle r={56} fill="#fff" stroke={INK} strokeWidth={6} />
+      <g transform="translate(262 600)">
+        <circle r={52} fill="#fff" stroke={INK} strokeWidth={6} />
         <g transform={`rotate(${t * 400 * Math.min(1, air * 2)})`}>
           {[0, 120, 240].map((a) => (
             <path key={a} d="M0,0 Q30,-14 40,-40 Q10,-36 0,0" fill={toon.blue} stroke={INK} strokeWidth={4} transform={`rotate(${a})`} />
@@ -205,14 +205,14 @@ const IceBoxSchema: React.FC<{ readonly t: number; readonly air: number; readonl
         </g>
       </g>
       {/* aliran udara: hangat masuk -> sejuk keluar ke ruangan */}
-      <Wind d="M120,600 L300,600" t={t} color={toon.orange} w={12} op={air} />
-      <Wind d="M720,520 C900,520 980,460 1160,460 L1640,460" t={t} color={ICE_DARK} w={14} op={air} />
-      <Wind d="M720,640 C900,640 980,620 1160,620 L1640,620" t={t} color={ICE_DARK} w={14} phase={2} op={air} />
-      <Wind d="M720,760 C900,760 980,760 1160,760 L1640,760" t={t} color={ICE_DARK} w={14} phase={4} op={air} />
-      <text x={1300} y={420} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={38} fill={toon.blueDark} opacity={air}>
+      <Wind d="M110,600 L320,600" t={t} color={toon.orange} w={12} op={air} />
+      <Wind d="M740,520 C900,520 980,460 1160,460 L1640,460" t={t} color={ICE_DARK} w={14} op={air} />
+      <Wind d="M740,640 C900,640 980,620 1160,620 L1640,620" t={t} color={ICE_DARK} w={14} phase={2} op={air} />
+      <Wind d="M740,760 C900,760 980,760 1160,760 L1640,760" t={t} color={ICE_DARK} w={14} phase={4} op={air} />
+      <text x={1300} y={420} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={46} fill={toon.blueDark} opacity={air}>
         udara lebih sejuk
       </text>
-      <text x={1300} y={820} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={36} fill={toon.inkSoft} opacity={air}>
+      <text x={1300} y={820} textAnchor="middle" fontFamily={toonFont()} fontWeight={700} fontSize={44} fill={toon.inkSoft} opacity={air}>
         ruangan gerbong
       </text>
     </g>
@@ -301,14 +301,16 @@ const K19: React.FC<V> = ({ t }) => {
           <>
             <Sky top="#FFE2B8" bottom="#FFF4DE" />
             <Canvas>
+              <Cam s={1.1} x={960} y={512}>
               <Station t={lt} day={1} trainX={-120} lamp={0} />
               <Worker t={lt} x={lerp(1800, 1100, ease(lt, 0.2, 2.2))} y={900} s={0.62} coat="#5B8BD0" tool="none" walking={lt < 2.4} flip />
               <g transform={`translate(${lerp(1800, 1100, ease(lt, 0.2, 2.2)) - 70} 820)`}>
                 <IceCube x={0} y={0} s={0.7} />
               </g>
               <Worker t={lt} x={lerp(2000, 1350, ease(lt, 0.6, 2.2))} y={900} s={0.62} coat="#E98A54" tool="none" walking={lt < 2.8} flip phase={1} />
+              </Cam>
             </Canvas>
-            <Chip raw text="menurut beberapa catatan" t={lt} at={0.2} cx={960} y={300} size={36} />
+            <Chip raw text="menurut beberapa catatan" t={lt} at={0.2} cx={400} y={74} size={36} />
             <Big text="ES BARU DIMASUKKAN" t={lt} at={0.3} color={toon.orange} />
           </>
         ),
@@ -410,7 +412,9 @@ const K20: React.FC<V> = ({ t }) => {
           <>
             <Sky top={NIGHT_TOP} bottom={NIGHT_BOTTOM} />
             <Canvas>
-              <RunScape t={lt} speed={200} lamp={0} trainX={200} cars={3} labels={["IL.8", "IL.7", ""]} seed="k20d" />
+              <Cam s={1.4} x={760} y={650}>
+                <RunScape t={lt} speed={200} lamp={0} trainX={200} cars={3} labels={["IL.8", "IL.7", ""]} seed="k20d" />
+              </Cam>
             </Canvas>
             <Chip text="dulu: diam-diam keluar Jakarta" t={lt} at={0.3} cx={960} y={300} size={40} dark />
           </>
@@ -447,8 +451,8 @@ const K20: React.FC<V> = ({ t }) => {
 const Podium: React.FC<{ readonly t: number; readonly listeners?: number }> = ({ t, listeners = 1 }) => (
   <g>
     <rect x={-800} y={-400} width={3520} height={1900} fill="#F2D9B0" />
-    <rect x={560} y={160} width={800} height={150} rx={20} fill={toon.red} stroke={INK} strokeWidth={7} />
-    <rect x={560} y={235} width={800} height={75} rx={0} fill="#fff" stroke={INK} strokeWidth={7} />
+    <rect x={560} y={110} width={800} height={140} rx={20} fill={toon.red} stroke={INK} strokeWidth={7} />
+    <rect x={560} y={180} width={800} height={70} rx={0} fill="#fff" stroke={INK} strokeWidth={7} />
     <rect x={-800} y={560} width={3520} height={940} fill="#C98A52" />
     <path d="M-800,562 L2720,562" stroke={INK} strokeWidth={6} />
     <Fig t={t} x={960} y={600} s={0.78} hat="peci" coat={COAT_SK} pants="#E2D8C3" armR={50 + 15 * Math.sin(t * 2.5)} />
@@ -485,7 +489,7 @@ const K21: React.FC<V> = ({ t }) => {
           <>
             <Sky top="#F2D9B0" bottom="#F2D9B0" />
             <Canvas>
-              <Cam s={1.25} x={1300} y={440}>
+              <Cam s={1.25} x={1500} y={440}>
                 <Podium t={lt} listeners={0} />
               </Cam>
             </Canvas>
@@ -495,8 +499,8 @@ const K21: React.FC<V> = ({ t }) => {
                 { text: "menyelamatkan Presiden,", at: cue(id, "menyelamatkan Presiden") - cut(id, 2) },
                 { text: "sekaligus menyelamatkan negara", at: cue(id, "sekaligus") - cut(id, 2), color: toon.red },
               ]}
-              cx={1290}
-              y={330}
+              cx={1360}
+              y={370}
               w={1000}
               size={48}
             />
@@ -506,7 +510,9 @@ const K21: React.FC<V> = ({ t }) => {
           <>
             <Sky top={NIGHT_TOP} bottom={NIGHT_BOTTOM} />
             <Canvas>
-              <RunScape t={lt} speed={240} lamp={0} trainX={240} cars={3} seed="k21c" />
+              <Cam s={0.88} x={960} y={500}>
+                <RunScape t={lt} speed={240} lamp={0} trainX={240} cars={3} seed="k21c" />
+              </Cam>
             </Canvas>
             <Big text="ISTILAHNYA SENDIRI" t={lt} at={0.2} color={toon.yellow} />
           </>
@@ -617,7 +623,9 @@ const K22: React.FC<V> = ({ t }) => {
           <>
             <Sky top={NIGHT_TOP} bottom={NIGHT_BOTTOM} />
             <Canvas>
-              <RunScape t={lt} speed={80} lamp={0} trainX={300} cars={3} seed="k22b" />
+              <Cam s={1.5 - 0.03 * lt} x={1100} y={640}>
+                <RunScape t={lt} speed={80} lamp={0} trainX={300} cars={3} seed="k22b" />
+              </Cam>
             </Canvas>
             <Big text="LIHAT LAGI" t={lt} at={0.2} color={toon.yellow} />
           </>
@@ -663,11 +671,13 @@ const K22: React.FC<V> = ({ t }) => {
           <>
             <Sky top="#1D2566" bottom="#3E428E" />
             <Canvas>
-              <Station t={lt} day={0} trainX={-180} lamp={0} />
-              <Worker t={lt} x={1400} y={900} s={0.62} coat="#5B8BD0" tool="lamp" />
-              <Worker t={lt} x={1640} y={900} s={0.62} coat="#7BBF73" tool="lamp" phase={1} flip />
+              <Cam s={1.14 - 0.025 * lt} x={960} y={230 + 310 / (1.14 - 0.025 * lt)}>
+                <Station t={lt} day={0} trainX={-180} lamp={0} />
+                <Worker t={lt} x={1400} y={900} s={0.62} coat="#5B8BD0" tool="lamp" />
+                <Worker t={lt} x={1640} y={900} s={0.62} coat="#7BBF73" tool="lamp" phase={1} flip />
+              </Cam>
             </Canvas>
-            <Chip text="pengawal sepanjang jalan" t={lt} at={0.2} cx={960} y={300} size={44} dark />
+            <Chip text="pengawal sepanjang jalan" t={lt} at={0.2} cx={960} y={160} size={44} dark />
           </>
         ),
         (lt) => (
@@ -768,7 +778,9 @@ const K23: React.FC<V> = ({ t }) => {
           <>
             <Sky top={NIGHT_TOP} bottom={NIGHT_BOTTOM} />
             <Canvas>
-              <RunScape t={lt} speed={160} lamp={0} trainX={260} cars={3} seed="k23b" />
+              <Cam s={1.3} x={900} y={640}>
+                <RunScape t={lt} speed={160} lamp={0} trainX={260} cars={3} seed="k23b" />
+              </Cam>
             </Canvas>
             <Chip text="kereta tanpa lampu" t={lt} at={0.2} cx={960} y={300} size={46} dark />
           </>

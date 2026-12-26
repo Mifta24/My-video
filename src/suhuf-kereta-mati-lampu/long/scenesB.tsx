@@ -327,7 +327,9 @@ const K11: React.FC<V> = ({ t }) => {
             <>
               <Sky top="#2B3480" bottom="#B07AA0" />
               <Canvas>
-                <BackYard t={lt} train={{ x: tr.x, lamp: 1, dist: tr.dist, speed: tr.speed, cars: 3, k: 0.72 }} house={false} seed="k11a" />
+                <Cam s={0.86} x={960} y={470}>
+                  <BackYard t={lt} train={{ x: tr.x, lamp: 1, dist: tr.dist, speed: tr.speed, cars: 3, k: 0.72 }} house={false} seed="k11a" />
+                </Cam>
               </Canvas>
               <Big text="MENJELANG MALAM" t={lt} at={0.2} color={toon.yellow} />
             </>
@@ -694,9 +696,11 @@ const K14: React.FC<V> = ({ t }) => {
           <>
             <Sky top="#1D2566" bottom="#3E428E" />
             <Canvas>
-              <Station t={lt} day={0} name="STASIUN" trainX={-180} lamp={0} />
-              <Worker t={lt} x={lerp(1900, 1480, ease(lt, 0.2, 2))} y={900} s={0.62} coat="#5B8BD0" tool="lamp" walking={lt < 2.2} flip />
-              <Worker t={lt} x={lerp(1260, 1700, ease(lt, 1.2, 2.2))} y={900} s={0.62} coat="#E98A54" tool="lamp" walking={lt > 1.2 && lt < 3.4} phase={1} />
+              <Cam s={1 + 0.025 * lt} x={960} y={230 + 310 / (1 + 0.025 * lt)}>
+                <Station t={lt} day={0} name="STASIUN" trainX={-180} lamp={0} />
+                <Worker t={lt} x={lerp(1900, 1480, ease(lt, 0.2, 2))} y={900} s={0.62} coat="#5B8BD0" tool="lamp" walking={lt < 2.2} flip />
+                <Worker t={lt} x={lerp(1260, 1700, ease(lt, 1.2, 2.2))} y={900} s={0.62} coat="#E98A54" tool="lamp" walking={lt > 1.2 && lt < 3.4} phase={1} />
+              </Cam>
             </Canvas>
             <Big text="BERGANTIAN MENGAWAL" t={lt} at={0.2} size={84} color={toon.yellow} />
           </>
@@ -720,7 +724,7 @@ const K14: React.FC<V> = ({ t }) => {
               />
             </Canvas>
             <Big text="DISAMBUT HANGAT" t={lt} at={0.2} color={toon.orange} />
-            <Chip raw text="menurut catatan sejarah" t={lt} at={0.4} cx={960} y={300} size={36} dark />
+            <Chip raw text="menurut catatan sejarah" t={lt} at={0.4} cx={400} y={74} size={36} dark />
           </>
         ),
         (lt) => (
@@ -846,16 +850,17 @@ const K15: React.FC<V> = ({ t }) => {
               ))}
               <Fig t={lt} x={700} y={900} s={0.72} hat="peci" coat={COAT_SK} pants="#E2D8C3" />
               <Fig t={lt} x={900} y={900} s={0.72} hat="peci" coat={COAT_HT} pants="#C7CFDF" glassesOn phase={1} />
+              {/* draf 2: label nama menempel di atas tokohnya (dulu chip mengambang) */}
+              <NameTag x={1180} y={618} text="Sri Sultan HB IX" size={28} op={appear(lt, cue(id, "Sri Sultan") - cut(id, 5), 0.25)} />
+              <NameTag x={1480} y={618} text="Sri Paku Alam VIII" size={28} op={appear(lt, cue(id, "Sri Paku") - cut(id, 5), 0.25)} />
             </Canvas>
-            <Chip text="Sri Sultan Hamengku Buwono IX" t={lt} at={cue(id, "Sri Sultan") - cut(id, 5)} cx={1000} y={290} size={34} color={toon.blue} />
-            <Chip text="Sri Paku Alam VIII" t={lt} at={cue(id, "Sri Paku") - cut(id, 5)} cx={1000} y={360} size={34} color={toon.blue} />
           </>
         ),
         (lt) => (
           <>
             <Sky top="#FFE2B8" bottom="#FFF4DE" />
             <Canvas>
-              <Cam s={1.08 - 0.015 * lt} x={960} y={560}>
+              <Cam s={1.6 + 0.03 * lt} x={960} y={420}>
                 <Station t={lt} day={1} name="TUGU" trainX={-120} lamp={0} />
               </Cam>
               <Sparkle x={420} y={300} t={lt} size={60} />
@@ -902,7 +907,7 @@ const K16: React.FC<V> = ({ t }) => {
               <Hall x={960} y={820} w={820} color="#FFF1D6" roof="#7A5A3A" cols={4} />
             </Canvas>
             <Chip text="Pura Pakualaman" t={lt} at={0.2} cx={960} y={300} size={46} color={toon.blue} />
-            <Chip text="tinggal sementara" t={lt} at={0.7} cx={960} y={390} size={36} />
+            <Chip raw text="tinggal sementara" t={lt} at={0.7} cx={960} y={272} size={36} />
           </>
         ),
         (lt) => (

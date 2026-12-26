@@ -402,11 +402,11 @@ export const Interior: React.FC<{ readonly t: number; readonly lamp?: number; re
       </g>
       <rect x={-900} y={760} width={3720} height={740} fill={tint("#B24E2F", sh * 2)} />
       <path d="M-900,762 L2820,762" stroke={INK} strokeWidth={6} />
-      {/* lampu gantung */}
-      <path d="M510,-200 L510,10" stroke={INK} strokeWidth={5} />
-      <path d="M470,50 Q510,-8 550,50 Z" fill="#E8B54F" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      <circle cx={510} cy={62} r={14} fill={interpolateColors(lamp, [0, 1], ["#4B62A8", "#FFF7D1"])} stroke={INK} strokeWidth={4} />
-      {lamp > 0 ? <circle cx={510} cy={62} r={50} fill="#FFF7D1" opacity={0.3 * lamp} /> : null}
+      {/* lampu dinding di antara jendela (draf 2: lampu gantung dihapus, kabelnya menabrak judul) */}
+      <rect x={498} y={262} width={24} height={40} rx={6} fill="#9A6338" stroke={INK} strokeWidth={4} />
+      <path d="M484,262 Q510,214 536,262 Z" fill="#E8B54F" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <circle cx={510} cy={272} r={10} fill={interpolateColors(lamp, [0, 1], ["#4B62A8", "#FFF7D1"])} stroke={INK} strokeWidth={4} />
+      {lamp > 0 ? <circle cx={510} cy={262} r={44} fill="#FFF7D1" opacity={0.3 * lamp} /> : null}
       {children}
       {dark > 0 ? <rect x={-900} y={-400} width={3720} height={1900} fill="#0E1238" opacity={dark * 0.62} /> : null}
     </g>
@@ -577,16 +577,20 @@ export const LivingRoom: React.FC<{ readonly t: number; readonly night?: boolean
         </g>
       ))}
       {/* lukisan/peta di dinding */}
-      <rect x={780} y={270} width={360} height={200} rx={10} fill={tint("#C98A52", sh)} stroke={INK} strokeWidth={7} />
-      <rect x={798} y={288} width={324} height={164} rx={6} fill={tint("#D6E7B0", sh)} stroke={INK} strokeWidth={4} />
-      <path d="M816,400 Q890,355 960,380 Q1030,405 1104,370" fill="none" stroke={tint("#8FD18A", sh)} strokeWidth={36} strokeLinecap="round" />
+      <rect x={810} y={240} width={300} height={150} rx={10} fill={tint("#C98A52", sh)} stroke={INK} strokeWidth={7} />
+      <rect x={826} y={256} width={268} height={118} rx={6} fill={tint("#D6E7B0", sh)} stroke={INK} strokeWidth={4} />
+      <path d="M842,340 Q900,306 960,326 Q1020,346 1078,316" fill="none" stroke={tint("#8FD18A", sh)} strokeWidth={28} strokeLinecap="round" />
       <rect x={-900} y={590} width={3720} height={910} fill={tint("#B9864F", sh)} />
       <path d="M-900,592 L2820,592" stroke={INK} strokeWidth={6} />
-      {/* lampu gantung hangat */}
-      <path d="M960,-200 L960,20" stroke={INK} strokeWidth={5} />
-      <path d="M910,60 Q960,0 1010,60 Z" fill="#E8B54F" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      <circle cx={960} cy={72} r={16} fill="#FFF7D1" stroke={INK} strokeWidth={4} />
-      <circle cx={960} cy={72} r={70} fill="#FFF7D1" opacity={0.25 * lampGlow} />
+      {/* lampu dinding hangat (draf 2: lampu gantung dihapus, menabrak judul) */}
+      {[620, 1300].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={300} r={64} fill="#FFF7D1" opacity={0.25 * lampGlow} />
+          <rect x={x - 10} y={300} width={20} height={36} rx={6} fill="#9A6338" stroke={INK} strokeWidth={4} />
+          <path d={`M${x - 30},302 Q${x},254 ${x + 30},302 Z`} fill="#E8B54F" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <circle cx={x} cy={308} r={11} fill="#FFF7D1" stroke={INK} strokeWidth={4} />
+        </g>
+      ))}
       {children}
     </g>
   );

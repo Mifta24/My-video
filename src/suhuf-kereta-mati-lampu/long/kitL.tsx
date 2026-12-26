@@ -99,7 +99,9 @@ export const Chip: React.FC<{
   readonly dark?: boolean;
   readonly rot?: number;
   readonly raw?: boolean; // true = koordinat layar apa adanya (tidak ikut zona aman Canvas)
-}> = ({ text, t, at = 0, cx: cx0, y: y0, size = 40, color = INK, dark = false, rot = 0, raw = false }) => {
+}> = ({ text, t, at = 0, cx: cx0, y: y0, size: size0 = 40, color = INK, dark = false, rot = 0, raw = false }) => {
+  // draf 2: teks kecil tidak terbaca di HP -> minimal 42 px
+  const size = Math.max(42, size0);
   if (t < at) {
     return null;
   }
@@ -142,7 +144,7 @@ export const QuoteCard: React.FC<{
   readonly w?: number;
   readonly size?: number;
 }> = ({ lines, source, t, cx = CX, y = 300, w = 1300, size = 50 }) => (
-  <div style={{ position: "absolute", left: cx - w / 2, width: w, top: y, transform: `scale(${0.92 + 0.08 * slide(t, 0, 0.5)})`, transformOrigin: "50% 0%" }}>
+  <div style={{ position: "absolute", left: cx - w / 2, width: w, top: y, opacity: appear(t, Math.max(0, Math.min(...lines.map((l) => l.at)) - 0.35), 0.25), transform: `scale(${0.92 + 0.08 * slide(t, 0, 0.5)})`, transformOrigin: "50% 0%" }}>
     <div
       style={{
         background: "#FFFDF6",
@@ -160,7 +162,7 @@ export const QuoteCard: React.FC<{
           {l.text}
         </div>
       ))}
-      {source ? <div style={{ marginTop: 18, fontSize: 32, fontWeight: 600, color: toon.inkSoft }}>{source}</div> : null}
+      {source ? <div style={{ marginTop: 18, fontSize: 42, fontWeight: 700, color: toon.inkSoft }}>{source}</div> : null}
     </div>
   </div>
 );
@@ -224,13 +226,13 @@ export const LongWatermark: React.FC<{ readonly hidden: readonly (readonly [numb
           border: `3px solid ${INK}`,
           fontFamily: toonFont(),
           fontWeight: 700,
-          fontSize: 24,
-          letterSpacing: 5,
+          fontSize: 28,
+          letterSpacing: 4,
           color: INK,
           whiteSpace: "nowrap",
         }}
       >
-        <SuhufLogo size={46} />
+        <SuhufLogo size={52} />
         SUHUF PENGETAHUAN
       </div>
     </div>
@@ -402,10 +404,12 @@ export const Fig: React.FC<
 };
 
 // Label nama kecil (koordinat <svg>; x = tengah, y = tepi bawah).
-export const NameTag: React.FC<{ readonly x: number; readonly y: number; readonly text: string; readonly op?: number; readonly dark?: boolean; readonly size?: number }> = ({ x, y, text, op = 1, dark = false, size = 30 }) => {
+export const NameTag: React.FC<{ readonly x: number; readonly y: number; readonly text: string; readonly op?: number; readonly dark?: boolean; readonly size?: number }> = ({ x, y, text, op = 1, dark = false, size: size0 = 30 }) => {
   if (op <= 0) {
     return null;
   }
+  // draf 2: label nama 1,5x lebih besar agar terbaca di HP
+  const size = Math.round(size0 * 1.5);
   const w = text.length * size * 0.56 + 36;
   return (
     <g transform={`translate(${x} ${y})`} opacity={op}>
