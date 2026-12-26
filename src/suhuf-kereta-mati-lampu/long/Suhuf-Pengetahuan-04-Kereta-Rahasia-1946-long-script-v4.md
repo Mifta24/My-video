@@ -2,6 +2,7 @@
 ## Naskah video YouTube Suhuf Pengetahuan
 
 **ID:** 14-L | **Versi:** V4 (narasi santai) | **Status:** V3 DISETUJUI Miftah (GERBANG 1), 15 Desember 2026. V4 = revisi draf 2 atas permintaan Miftah (26 Des 2026): narasi dibuat lebih lisan/santai tanpa mengubah fakta; label «Ilustrasi AI» dihapus.
+**GERBANG 2: Long draf 2 DISETUJUI Miftah (26 Des 2026).** File final: `out/suhuf-kereta-mati-lampu/suhuf-04-kereta-mati-lampu-long-draf2.mp4` (1920×1080, 9:19, 16.765 frame, −13,8 LUFS; kode `dbe2d96`). Upload pakai master 1080p, bukan `-tg` 480p.
 **Format:** 16:9, 1920 × 1080 | **Bahasa:** Indonesia
 **Durasi estimasi:** 08:57 | **Narasi:** 1162 kata (dihitung otomatis) | **Segmen produksi:** 23
 **Tempo acuan:** 142 kata/menit ≈ 08:11 waktu bicara, plus ±2 detik jeda/transisi per segmen. Durasi final mengikuti rekaman VO.
