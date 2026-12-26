@@ -1,0 +1,788 @@
+{
+ "voice": "id-ID-ArdiNeural",
+ "rate": "-2%",
+ "scenes": [
+  {
+   "id": "k01",
+   "code": "V3-01",
+   "title": "Pembuka — kereta tanpa lampu",
+   "bab": 1,
+   "babTitle": "Malam ketika Presiden meninggalkan Jakarta",
+   "clips": [
+    {
+     "id": "k01_01",
+     "text": "Menjelang malam, 3 Januari 1946."
+    },
+    {
+     "id": "k01_02",
+     "text": "Sebuah kereta berhenti, tapi bukan di stasiun."
+    },
+    {
+     "id": "k01_03",
+     "text": "Kereta itu berhenti di belakang rumah Presiden Soekarno.",
+     "say": "Kereta itu berhenti di belakang rumah Presiden Sukarno."
+    },
+    {
+     "id": "k01_04",
+     "text": "Presiden, Wakil Presiden, dan rombongan mereka naik ke dalamnya.",
+     "para": true
+    },
+    {
+     "id": "k01_05",
+     "text": "Pintu dan jendela ditutup."
+    },
+    {
+     "id": "k01_06",
+     "text": "Lampu dipadamkan."
+    },
+    {
+     "id": "k01_07",
+     "text": "Pelan-pelan, kereta itu meninggalkan Jakarta."
+    },
+    {
+     "id": "k01_08",
+     "text": "Kereta itu sendiri peninggalan pemerintah kolonial Belanda.",
+     "para": true
+    },
+    {
+     "id": "k01_09",
+     "text": "Dan di dua gerbong istimewanya, ada balok-balok es."
+    },
+    {
+     "id": "k01_10",
+     "text": "Buat apa?",
+     "pre": 0.55,
+     "post": 0.9
+    },
+    {
+     "id": "k01_11",
+     "text": "Kita jawab nanti.",
+     "para": true
+    },
+    {
+     "id": "k01_12",
+     "text": "Sebelum itu, ada pertanyaan yang lebih penting."
+    },
+    {
+     "id": "k01_13",
+     "text": "Kenapa seorang presiden sampai harus meninggalkan ibu kotanya sendiri, diam-diam, dalam gelap?",
+     "post": 0.9
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "code": "V3-02",
+   "title": "Identitas kanal",
+   "bab": 1,
+   "babTitle": "Malam ketika Presiden meninggalkan Jakarta",
+   "clips": [
+    {
+     "id": "k02_01",
+     "text": "Peristiwa ini dikenal sebagai perjalanan Kereta Api Luar Biasa."
+    },
+    {
+     "id": "k02_02",
+     "text": "Satu lembar, satu cerita."
+    },
+    {
+     "id": "k02_03",
+     "text": "Selamat datang di Suhuf Pengetahuan.",
+     "say": "Selamat datang di Suhuff Pengetahuan."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "code": "V3-03",
+   "title": "Jakarta setelah kemerdekaan",
+   "bab": 2,
+   "babTitle": "Kenapa harus pindah?",
+   "clips": [
+    {
+     "id": "k03_01",
+     "text": "Waktu itu, Indonesia belum genap lima bulan merdeka."
+    },
+    {
+     "id": "k03_02",
+     "text": "Pemerintahan Republik masih berjalan dari Jakarta."
+    },
+    {
+     "id": "k03_03",
+     "text": "Tapi proklamasi tidak otomatis membuat keadaan jadi tenang."
+    },
+    {
+     "id": "k03_04",
+     "text": "Tentara Sekutu datang, dan bersama mereka ikut NICA, pemerintahan sipil Hindia Belanda.",
+     "say": "Tentara Sekutu datang, dan bersama mereka ikut ni-ka, pemerintahan sipil Hindia Belanda.",
+     "para": true
+    },
+    {
+     "id": "k03_05",
+     "text": "NICA ingin mengembalikan kekuasaan Belanda di Indonesia.",
+     "say": "ni-ka ingin mengembalikan kekuasaan Belanda di Indonesia."
+    },
+    {
+     "id": "k03_06",
+     "text": "Bagi pemerintah Republik, Jakarta jadi tempat yang makin sulit."
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "code": "V3-04",
+   "title": "Jakarta mulai tidak aman",
+   "bab": 2,
+   "babTitle": "Kenapa harus pindah?",
+   "clips": [
+    {
+     "id": "k04_01",
+     "text": "Dalam memoarnya, Bung Hatta menulis bahwa Jakarta sudah mulai tidak aman."
+    },
+    {
+     "id": "k04_02",
+     "text": "Dan yang dipertaruhkan saat itu lebih dari keselamatan para pemimpin."
+    },
+    {
+     "id": "k04_03",
+     "text": "Republik yang masih muda ini juga butuh pemerintahan yang tetap bisa bekerja."
+    },
+    {
+     "id": "k04_04",
+     "text": "Akhirnya diambil keputusan.",
+     "para": true
+    },
+    {
+     "id": "k04_05",
+     "text": "Pusat pemerintahan dipindahkan ke Yogyakarta."
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "code": "V3-05",
+   "title": "Keputusan yang harus dirahasiakan",
+   "bab": 2,
+   "babTitle": "Kenapa harus pindah?",
+   "clips": [
+    {
+     "id": "k05_01",
+     "text": "Keputusan itu dibahas dalam perundingan di rumah Presiden."
+    },
+    {
+     "id": "k05_02",
+     "text": "Ada beberapa pilihan kendaraan, dan kereta api dinilai lebih aman dibanding yang lain."
+    },
+    {
+     "id": "k05_03",
+     "text": "Pimpinan kereta api lalu dipanggil."
+    },
+    {
+     "id": "k05_04",
+     "text": "Pesannya jelas: semua persiapan harus dirahasiakan."
+    },
+    {
+     "id": "k05_05",
+     "text": "Bung Karno juga punya pesan untuk rombongannya.",
+     "para": true
+    },
+    {
+     "id": "k05_06",
+     "text": "Seperti yang ia ceritakan kepada penulis Cindy Adams, \"Tidak ada seorang pun dari saudara boleh membawa harta benda."
+    },
+    {
+     "id": "k05_07",
+     "text": "Aku juga tidak.\"",
+     "pre": 0.75,
+     "post": 0.6
+    },
+    {
+     "id": "k05_08",
+     "text": "Jadi ini jelas bukan pindahan biasa.",
+     "para": true
+    },
+    {
+     "id": "k05_09",
+     "text": "Yang harus sampai dengan selamat adalah orang-orangnya."
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "code": "V3-06",
+   "title": "Para pekerja kereta api",
+   "bab": 3,
+   "babTitle": "Persiapan di balik layar",
+   "clips": [
+    {
+     "id": "k06_01",
+     "text": "Rencana sebesar ini butuh orang yang mengerjakannya."
+    },
+    {
+     "id": "k06_02",
+     "text": "Dan dalam kisah ini, mereka adalah para pekerja kereta api."
+    },
+    {
+     "id": "k06_03",
+     "text": "Di bengkel kereta Manggarai, mereka memeriksa dan memperbaiki satu rangkaian kereta.",
+     "para": true
+    },
+    {
+     "id": "k06_04",
+     "text": "Menurut beberapa catatan, rangkaian itu terdiri dari delapan gerbong."
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "code": "V3-07",
+   "title": "Dua gerbong istimewa",
+   "bab": 3,
+   "babTitle": "Persiapan di balik layar",
+   "clips": [
+    {
+     "id": "k07_01",
+     "text": "Dua di antaranya istimewa."
+    },
+    {
+     "id": "k07_02",
+     "text": "Keduanya kereta inspeksi buatan bengkel di Bandung, yang dulu dibuat untuk Gubernur Jenderal Hindia Belanda."
+    },
+    {
+     "id": "k07_03",
+     "text": "Gerbong berkode IL-8 disiapkan untuk Presiden.",
+     "say": "Gerbong berkode i-el delapan disiapkan untuk Presiden."
+    },
+    {
+     "id": "k07_04",
+     "text": "IL-7 untuk Wakil Presiden.",
+     "say": "i-el tujuh untuk Wakil Presiden."
+    },
+    {
+     "id": "k07_05",
+     "text": "Coba pikirkan ironinya.",
+     "para": true
+    },
+    {
+     "id": "k07_06",
+     "text": "Kereta yang dibuat untuk penguasa kolonial, sekarang dipakai untuk membawa pemimpin negara yang baru saja merdeka dari kekuasaan itu."
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "code": "V3-08",
+   "title": "Isi gerbong",
+   "bab": 3,
+   "babTitle": "Persiapan di balik layar",
+   "clips": [
+    {
+     "id": "k08_01",
+     "text": "Isinya juga tidak main-main."
+    },
+    {
+     "id": "k08_02",
+     "text": "Ada meja, kursi, tempat tidur, sampai kamar mandi dengan bak berendam."
+    },
+    {
+     "id": "k08_03",
+     "text": "Bahkan ada pendingin ruangan, walaupun cara kerjanya jauh berbeda dengan AC yang kita kenal sekarang.",
+     "say": "Bahkan ada pendingin ruangan, walaupun cara kerjanya jauh berbeda dengan a-se yang kita kenal sekarang."
+    },
+    {
+     "id": "k08_04",
+     "text": "Tapi kemewahan bukan urusan utama malam itu.",
+     "para": true
+    },
+    {
+     "id": "k08_05",
+     "text": "Masalah terbesarnya, bagaimana membawa kereta sepanjang itu keluar dari Jakarta tanpa ada yang curiga?"
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "code": "V3-09",
+   "title": "Kereta tidak bisa sembunyi",
+   "bab": 4,
+   "babTitle": "Menyembunyikan kereta",
+   "clips": [
+    {
+     "id": "k09_01",
+     "text": "Masalahnya, kereta tidak bisa bersembunyi."
+    },
+    {
+     "id": "k09_02",
+     "text": "Ia tidak bisa tiba-tiba belok ke gang kecil seperti mobil."
+    },
+    {
+     "id": "k09_03",
+     "text": "Ia hanya bisa bergerak di atas rel."
+    },
+    {
+     "id": "k09_04",
+     "text": "Ukurannya besar, dan gampang dilihat orang."
+    },
+    {
+     "id": "k09_05",
+     "text": "Untungnya, ada satu hal yang berpihak pada para pekerja kereta api.",
+     "para": true
+    },
+    {
+     "id": "k09_06",
+     "text": "Waktu itu, menggeser gerbong dari Manggarai ke Pegangsaan sudah jadi pekerjaan sehari-hari."
+    },
+    {
+     "id": "k09_07",
+     "text": "Gerbong yang lewat di jalur itu bukan pemandangan aneh."
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "code": "V3-10",
+   "title": "Persiapan di rel",
+   "bab": 4,
+   "babTitle": "Menyembunyikan kereta",
+   "clips": [
+    {
+     "id": "k10_01",
+     "text": "Sejak siang, gerbong-gerbong dipindah-pindahkan."
+    },
+    {
+     "id": "k10_02",
+     "text": "Beberapa gerbong kosong sengaja ditempatkan untuk menghalangi pandangan, supaya persiapan keberangkatan tidak terlihat oleh tentara Belanda."
+    },
+    {
+     "id": "k10_03",
+     "text": "Dari luar, mungkin semuanya tampak seperti hari kerja biasa di rel.",
+     "para": true
+    },
+    {
+     "id": "k10_04",
+     "text": "Padahal hari itu, pekerjaan rutin mereka sedang membantu pemerintah Republik pindah ke tempat yang lebih aman."
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "code": "V3-11",
+   "title": "Di belakang rumah Pegangsaan",
+   "bab": 5,
+   "babTitle": "Malam keberangkatan",
+   "clips": [
+    {
+     "id": "k11_01",
+     "text": "Menjelang malam, rangkaian dari Manggarai itu sampai di belakang rumah Bung Karno, di Pegangsaan Timur."
+    },
+    {
+     "id": "k11_02",
+     "text": "Rumah itu memang hanya beberapa meter dari rel kereta."
+    },
+    {
+     "id": "k11_03",
+     "text": "Di dalam rumah, Bung Hatta dan para pemimpin lain sudah berkumpul.",
+     "para": true
+    },
+    {
+     "id": "k11_04",
+     "text": "Persiapannya sudah selesai."
+    },
+    {
+     "id": "k11_05",
+     "text": "Sekarang tinggal satu hal: naik ke kereta."
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "code": "V3-12",
+   "title": "Bukan hanya para pemimpin",
+   "bab": 5,
+   "babTitle": "Malam keberangkatan",
+   "clips": [
+    {
+     "id": "k12_01",
+     "text": "Untuk sampai ke kereta, rombongan harus melewati pagar kawat di belakang rumah."
+    },
+    {
+     "id": "k12_02",
+     "text": "Dan yang naik malam itu bukan cuma para pejabat."
+    },
+    {
+     "id": "k12_03",
+     "text": "Keluarga mereka ikut."
+    },
+    {
+     "id": "k12_04",
+     "text": "Salah satu catatan menyebut, seorang pelayan kereta bernama Sapi'ie menuntun Ibu Fatmawati, yang sedang menggendong Guntur kecil, menuju kereta.",
+     "say": "Salah satu catatan menyebut, seorang pelayan kereta bernama sa-pi-i-e menuntun Ibu Fatmawati, yang sedang menggendong Guntur kecil, menuju kereta.",
+     "para": true
+    },
+    {
+     "id": "k12_05",
+     "text": "Malam itu, rombongannya terdiri dari Presiden, Wakil Presiden, keluarga mereka, para menteri, staf, dan polisi pengawal.",
+     "para": true
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "code": "V3-13",
+   "title": "Kembali ke adegan pembuka",
+   "bab": 5,
+   "babTitle": "Malam keberangkatan",
+   "clips": [
+    {
+     "id": "k13_01",
+     "text": "Dan sampailah kita di adegan pembuka tadi."
+    },
+    {
+     "id": "k13_02",
+     "text": "Pintu dan jendela ditutup."
+    },
+    {
+     "id": "k13_03",
+     "text": "Lampu-lampu dipadamkan."
+    },
+    {
+     "id": "k13_04",
+     "text": "Menurut kesaksian salah satu pengawal Presiden, di dalam kereta itu gelap sekali.",
+     "post": 1.1
+    },
+    {
+     "id": "k13_05",
+     "text": "Bung Karno kemudian mengenang, orang-orang NICA mengira gerbong itu kosong.",
+     "say": "Bung Karno kemudian mengenang, orang-orang ni-ka mengira gerbong itu kosong.",
+     "para": true
+    },
+    {
+     "id": "k13_06",
+     "text": "Padahal, di dalamnya ada rombongan pemerintah Republik."
+    },
+    {
+     "id": "k13_07",
+     "text": "Kereta mulai bergerak, pelan.",
+     "para": true
+    },
+    {
+     "id": "k13_08",
+     "text": "Perjalanan ke Yogyakarta dimulai."
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "code": "V3-14",
+   "title": "Perjalanan semalam",
+   "bab": 6,
+   "babTitle": "Perjalanan dan ibu kota baru",
+   "clips": [
+    {
+     "id": "k14_01",
+     "text": "Setelah cukup jauh dari kota, kereta mulai dipacu lebih cepat."
+    },
+    {
+     "id": "k14_02",
+     "text": "Di sepanjang jalan, kereta singgah di beberapa stasiun, termasuk Cikampek dan Purwokerto."
+    },
+    {
+     "id": "k14_03",
+     "text": "Para pekerja kereta api bergantian mengawal, dan menurut catatan sejarah, warga di stasiun persinggahan menyambut rombongan dengan hangat."
+    },
+    {
+     "id": "k14_04",
+     "text": "Sementara itu, di dua gerbong istimewa, balok-balok es tadi ikut menempuh perjalanan panjang ini.",
+     "para": true
+    },
+    {
+     "id": "k14_05",
+     "text": "Soal fungsinya, sebentar lagi kita bahas."
+    }
+   ]
+  },
+  {
+   "id": "k15",
+   "code": "V3-15",
+   "title": "Tiba di Stasiun Tugu",
+   "bab": 6,
+   "babTitle": "Perjalanan dan ibu kota baru",
+   "clips": [
+    {
+     "id": "k15_01",
+     "text": "Keesokan harinya, 4 Januari 1946, kereta tiba di Stasiun Tugu, Yogyakarta."
+    },
+    {
+     "id": "k15_02",
+     "text": "Soal jamnya, sumber-sumber berbeda."
+    },
+    {
+     "id": "k15_03",
+     "text": "Ada yang menulis menjelang subuh, ada yang menulis pagi hari."
+    },
+    {
+     "id": "k15_04",
+     "text": "Tapi soal tanggal, sumber-sumber itu sepakat."
+    },
+    {
+     "id": "k15_05",
+     "text": "Di stasiun, Sri Sultan Hamengku Buwono Kesembilan dan Sri Paku Alam Kedelapan menyambut rombongan.",
+     "para": true
+    },
+    {
+     "id": "k15_06",
+     "text": "Setelah perjalanan semalaman, kereta rahasia itu sampai di tujuan."
+    }
+   ]
+  },
+  {
+   "id": "k16",
+   "code": "V3-16",
+   "title": "Yogyakarta menjadi ibu kota",
+   "bab": 6,
+   "babTitle": "Perjalanan dan ibu kota baru",
+   "clips": [
+    {
+     "id": "k16_01",
+     "text": "Yogyakarta pun menjadi ibu kota Republik Indonesia."
+    },
+    {
+     "id": "k16_02",
+     "text": "Bung Karno sempat tinggal sementara di Pura Pakualaman, lalu pindah ke Gedung Agung."
+    },
+    {
+     "id": "k16_03",
+     "text": "Gedung itu menjadi istana kepresidenan, sekaligus tempat pemerintahan dijalankan."
+    }
+   ]
+  },
+  {
+   "id": "k17",
+   "code": "V3-17",
+   "title": "Sjahrir tetap di Jakarta",
+   "bab": 6,
+   "babTitle": "Perjalanan dan ibu kota baru",
+   "clips": [
+    {
+     "id": "k17_01",
+     "text": "Tapi tidak semua pemimpin ikut pindah."
+    },
+    {
+     "id": "k17_02",
+     "text": "Perdana Menteri Sutan Sjahrir tetap tinggal di Jakarta, supaya perundingan dengan Belanda lebih mudah dijalankan.",
+     "say": "Perdana Menteri Sutan Syahrir tetap tinggal di Jakarta, supaya perundingan dengan Belanda lebih mudah dijalankan."
+    },
+    {
+     "id": "k17_03",
+     "text": "Jadi sejak saat itu, Republik berjuang dari dua kota.",
+     "para": true
+    },
+    {
+     "id": "k17_04",
+     "text": "Pemerintahan berjalan dari Yogyakarta, dan diplomasi dilanjutkan dari Jakarta."
+    }
+   ]
+  },
+  {
+   "id": "k18",
+   "code": "V3-18",
+   "title": "Kembali ke balok es",
+   "bab": 7,
+   "babTitle": "Misteri balok es",
+   "clips": [
+    {
+     "id": "k18_01",
+     "text": "Oke, sekarang kita kembali ke balok es di gerbong istimewa tadi."
+    },
+    {
+     "id": "k18_02",
+     "text": "Masih ingat pendingin ruangan yang cara kerjanya berbeda?"
+    },
+    {
+     "id": "k18_03",
+     "text": "Ternyata, balok-balok es itulah pendinginnya."
+    }
+   ]
+  },
+  {
+   "id": "k19",
+   "code": "V3-19",
+   "title": "Cara kerjanya",
+   "bab": 7,
+   "babTitle": "Misteri balok es",
+   "clips": [
+    {
+     "id": "k19_01",
+     "text": "Cara kerjanya kira-kira begini."
+    },
+    {
+     "id": "k19_02",
+     "text": "Balok es disimpan di dalam kotak khusus."
+    },
+    {
+     "id": "k19_03",
+     "text": "Udara dihembuskan melewati es itu sampai jadi lebih sejuk, lalu dialirkan ke ruangan di dalam gerbong."
+    },
+    {
+     "id": "k19_04",
+     "text": "Kalau mau gampangnya, bayangkan kipas angin yang meniup udara melewati wadah berisi es.",
+     "para": true
+    },
+    {
+     "id": "k19_05",
+     "text": "Tentu saja, esnya lama-lama mencair."
+    },
+    {
+     "id": "k19_06",
+     "text": "Menurut beberapa catatan, balok es yang baru dimasukkan saat kereta singgah di stasiun-stasiun tertentu."
+    },
+    {
+     "id": "k19_07",
+     "text": "Sederhana, tapi masuk akal untuk zamannya.",
+     "para": true
+    }
+   ]
+  },
+  {
+   "id": "k20",
+   "code": "V3-20",
+   "title": "Gerbongnya masih ada",
+   "bab": 7,
+   "babTitle": "Misteri balok es",
+   "clips": [
+    {
+     "id": "k20_01",
+     "text": "Dan kalau kamu penasaran seperti apa wujud kedua gerbong itu, kabar baiknya, IL-7 dan IL-8 masih ada.",
+     "say": "Dan kalau kamu penasaran seperti apa wujud kedua gerbong itu, kabar baiknya, i-el tujuh dan i-el delapan masih ada."
+    },
+    {
+     "id": "k20_02",
+     "text": "Keduanya tercatat sebagai koleksi Museum Transportasi di Taman Mini Indonesia Indah, Jakarta."
+    },
+    {
+     "id": "k20_03",
+     "text": "Gerbong yang dulu membawa para pemimpin Republik keluar dari Jakarta secara diam-diam itu sekarang jadi koleksi museum.",
+     "para": true
+    },
+    {
+     "id": "k20_04",
+     "text": "Siapa tahu, suatu hari kamu bisa melihatnya langsung."
+    }
+   ]
+  },
+  {
+   "id": "k21",
+   "code": "V3-21",
+   "title": "Bayi Republik",
+   "bab": 8,
+   "babTitle": "Orang-orang di balik sejarah",
+   "clips": [
+    {
+     "id": "k21_01",
+     "text": "Bertahun-tahun kemudian, Bung Karno berpidato di depan para pegawai kereta api."
+    },
+    {
+     "id": "k21_02",
+     "text": "Ia bilang, perjalanan kereta itu telah menyelamatkan Presiden, sekaligus menyelamatkan negara."
+    },
+    {
+     "id": "k21_03",
+     "text": "Ia juga punya istilah sendiri untuk malam itu.",
+     "para": true
+    },
+    {
+     "id": "k21_04",
+     "text": "Kepada Cindy Adams, Bung Karno bercerita bahwa mereka sedang membawa \"bayi Republik Indonesia\" ke ibu kotanya yang baru."
+    },
+    {
+     "id": "k21_05",
+     "text": "Istilah itu pas sekali."
+    },
+    {
+     "id": "k21_06",
+     "text": "Republik ini memang baru berumur beberapa bulan."
+    }
+   ]
+  },
+  {
+   "id": "k22",
+   "code": "V3-22",
+   "title": "Penutup — nama-nama yang jarang kita dengar",
+   "bab": 8,
+   "babTitle": "Orang-orang di balik sejarah",
+   "clips": [
+    {
+     "id": "k22_01",
+     "text": "Kalau membaca sejarah, biasanya yang kita ingat adalah nama para pemimpinnya."
+    },
+    {
+     "id": "k22_02",
+     "text": "Tapi coba lihat lagi malam itu."
+    },
+    {
+     "id": "k22_03",
+     "text": "Ada pekerja bengkel yang menyiapkan gerbong."
+    },
+    {
+     "id": "k22_04",
+     "text": "Ada petugas yang menggeser rangkaian dan menghalangi pandangan."
+    },
+    {
+     "id": "k22_05",
+     "text": "Ada pelayan kereta yang menuntun seorang ibu dan bayinya naik ke kereta."
+    },
+    {
+     "id": "k22_06",
+     "text": "Ada pekerja yang bergantian mengawal sepanjang jalan."
+    },
+    {
+     "id": "k22_07",
+     "text": "Keputusannya memang diambil para pemimpin.",
+     "para": true
+    },
+    {
+     "id": "k22_08",
+     "text": "Tapi keputusan itu bisa terlaksana karena kerja banyak orang yang namanya jarang kita dengar."
+    },
+    {
+     "id": "k22_09",
+     "text": "Sapi'ie salah satunya.",
+     "say": "sa-pi-i-e salah satunya.",
+     "pre": 0.6
+    }
+   ]
+  },
+  {
+   "id": "k23",
+   "code": "V3-23",
+   "title": "CTA dan outro",
+   "bab": 8,
+   "babTitle": "Orang-orang di balik sejarah",
+   "clips": [
+    {
+     "id": "k23_01",
+     "text": "Nah, dari kisah ini, mana yang paling bikin kamu kaget?"
+    },
+    {
+     "id": "k23_02",
+     "text": "Presiden yang pergi diam-diam dengan kereta tanpa lampu, atau AC kereta yang pakai balok es?",
+     "say": "Presiden yang pergi diam-diam dengan kereta tanpa lampu, atau a-se kereta yang pakai balok es?"
+    },
+    {
+     "id": "k23_03",
+     "text": "Tulis di kolom komentar, ya."
+    },
+    {
+     "id": "k23_04",
+     "text": "Kalau kamu suka cerita sejarah seperti ini, subscribe Suhuf Pengetahuan.",
+     "say": "Kalau kamu suka cerita sejarah seperti ini, subscribe Suhuff Pengetahuan.",
+     "para": true
+    },
+    {
+     "id": "k23_05",
+     "text": "Sampai jumpa di lembar berikutnya."
+    }
+   ]
+  }
+ ]
+}
