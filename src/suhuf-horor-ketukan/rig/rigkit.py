@@ -45,19 +45,22 @@ def ik2(root, target, l1, l2, bend=1):
 
 _cid = [0]
 
-def capsule(p0, p1, w0, w1, fill, shade=0.14, extra=''):
-    """Anggota badan: trapesium + ujung bulat (path poligon), plus cel-shadow sisi kanan/bawah."""
+def capsule(p0, p1, w0, w1, fill, shade=0.14, extra='', cap0=False):
+    """Anggota badan: trapesium + ujung bulat, plus cel-shadow sisi kanan/bawah.
+    Outline TERBUKA: sisi + ujung p1 saja (cap0=False) supaya sambungan bahu/siku/lutut tidak terlihat seperti engsel."""
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(dx, dy) or 1
     ux, uy = dx / L, dy / L; nx, ny = -uy, ux
-    pts = []
+    a_pts, b_pts = [], []
     for i in range(9):
         t = math.pi * i / 8
-        pts.append((p0[0] + (w0 / 2) * (-nx * math.cos(t) - ux * math.sin(t)), p0[1] + (w0 / 2) * (-ny * math.cos(t) - uy * math.sin(t))))
+        a_pts.append((p0[0] + (w0 / 2) * (-nx * math.cos(t) - ux * math.sin(t)), p0[1] + (w0 / 2) * (-ny * math.cos(t) - uy * math.sin(t))))
     for i in range(9):
         t = math.pi * i / 8
-        pts.append((p1[0] + (w1 / 2) * (nx * math.cos(t) + ux * math.sin(t)), p1[1] + (w1 / 2) * (ny * math.cos(t) + uy * math.sin(t))))
+        b_pts.append((p1[0] + (w1 / 2) * (nx * math.cos(t) + ux * math.sin(t)), p1[1] + (w1 / 2) * (ny * math.cos(t) + uy * math.sin(t))))
+    pts = a_pts + b_pts
     d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + ' Z'
-    out = f'<path d="{d}" fill="{fill}" stroke="#07090c" stroke-opacity="0.45" stroke-width="{max(1.2, (w0+w1)*0.03):.1f}" stroke-linejoin="round" {extra}/>'
+    sw_ = max(1.2, (w0 + w1) * 0.03)
+    out = f'<path d="{d}" fill="{fill}" {extra}/>'
     if shade:
         sx, sy = (nx, ny) if (nx > 0.2 or (abs(nx) <= 0.2 and ny > 0)) else (-nx, -ny)
         _cid[0] += 1; cid = f'cap{_cid[0]}'
@@ -67,6 +70,12 @@ def capsule(p0, p1, w0, w1, fill, shade=0.14, extra=''):
         dq = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in q) + ' Z'
         out += (f'<clipPath id="{cid}"><path d="{d}"/></clipPath>'
                 f'<path d="{dq}" fill="#000" opacity="{shade}" clip-path="url(#{cid})"/>')
+    # hanya dua sisi panjang (tanpa lingkar ujung) -> sambungan bahu/siku/lutut tidak terbaca sebagai cincin engsel
+    if cap0:
+        sides = f'M{b_pts[-1][0]:.1f},{b_pts[-1][1]:.1f} L{a_pts[0][0]:.1f},{a_pts[0][1]:.1f} M{a_pts[-1][0]:.1f},{a_pts[-1][1]:.1f} L' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in b_pts)
+    else:
+        sides = f'M{a_pts[-1][0]:.1f},{a_pts[-1][1]:.1f} L{b_pts[0][0]:.1f},{b_pts[0][1]:.1f} M{b_pts[-1][0]:.1f},{b_pts[-1][1]:.1f} L{a_pts[0][0]:.1f},{a_pts[0][1]:.1f}'
+    out += f'<path d="{sides}" fill="none" stroke="#07090c" stroke-opacity="0.4" stroke-width="{sw_:.1f}" stroke-linecap="round"/>'
     return out
 
 # ---------------------------------------------------------------- tangan (koordinat lokal: asal = pergelangan, +y = arah jari, +x = sisi ibu jari)
@@ -143,12 +152,12 @@ def head(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), rim=True, gid=N
             out.append(f'<ellipse cx="{cx+(97-abs(turn)*10)*s*sx + fx*0.3}" cy="{cy+2*s}" rx="{14*s}" ry="{24*s}" fill="{skin}"/>')
     fcx = cx + fx * 0.35
     face = (f'M{fcx},{cy-150*s} C{fcx+72*s},{cy-150*s} {fcx+95*s},{cy-92*s} {fcx+95*s},{cy-18*s} '
-            f'C{fcx+95*s},{cy+48*s} {fcx+60*s},{cy+106*s} {fcx+fx*0.4},{cy+150*s} '
-            f'C{fcx-60*s},{cy+106*s} {fcx-95*s},{cy+48*s} {fcx-95*s},{cy-18*s} '
+            f'C{fcx+95*s},{cy+64*s} {fcx+58*s},{cy+146*s} {fcx+fx*0.4},{cy+150*s} '
+            f'C{fcx-58*s},{cy+146*s} {fcx-95*s},{cy+64*s} {fcx-95*s},{cy-18*s} '
             f'C{fcx-95*s},{cy-92*s} {fcx-72*s},{cy-150*s} {fcx},{cy-150*s} Z')
     out.append(f'<path d="{face}" fill="{skin}"/>')
     out.append(f'<path d="M{fcx+30*s},{cy-146*s} C{fcx+86*s},{cy-128*s} {fcx+95*s},{cy-60*s} {fcx+95*s},{cy-18*s} '
-               f'C{fcx+95*s},{cy+48*s} {fcx+60*s},{cy+106*s} {fcx+fx*0.4},{cy+150*s} '
+               f'C{fcx+95*s},{cy+64*s} {fcx+58*s},{cy+146*s} {fcx+fx*0.4},{cy+150*s} '
                f'C{fcx+26*s},{cy+92*s} {fcx+48*s},{cy+10*s} {fcx+30*s},{cy-146*s} Z" '
                f'fill="#000" opacity="{0.10 if ch.get("soft") else 0.18}"/>')
     # mata
@@ -226,28 +235,47 @@ def head(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), rim=True, gid=N
         out.append(f'<path d="M{cx+88*s},{cy-40*s} q{9*s},{16*s} 0,{24*s} q{-10*s},{-8*s} 0,{-24*s} Z" fill="#9fc3e8" opacity="0.85"/>')
         out.append(f'<path d="M{cx-58*s},{cy+44*s} l{10*s},{-5*s} M{cx-44*s},{cy+52*s} l{10*s},{-5*s}" stroke="{sh}" stroke-width="{3*s}" opacity="0.7"/>')
     out.append(_hair(cx + turn * 6 * s, cy, s, ch))
-    if rim and not ch.get('soft'):
-        out.append(f'<path d="M{fcx-95*s},{cy-18*s} C{fcx-95*s},{cy+48*s} {fcx-60*s},{cy+106*s} {fcx+fx*0.4},{cy+150*s}" '
-                   f'stroke="{PAL["steel"]}" stroke-width="{5*s}" fill="none" opacity="0.8"/>')
+    if rim and not ch.get('soft'):  # rim-light tipis (dulu 5px opasitas 0.8 -> terbaca seperti garis rahang sebelah)
+        out.append(f'<path d="M{fcx-95*s},{cy-18*s} C{fcx-95*s},{cy+64*s} {fcx-58*s},{cy+146*s} {fcx+fx*0.4},{cy+150*s}" '
+                   f'stroke="{PAL["steel"]}" stroke-width="{3*s}" fill="none" opacity="0.35"/>')
     px, py = pivot if pivot else (cx, cy + 128 * s)
     idattr = f' id="{gid}"' if gid else ''
     return (f'<g{idattr} data-part="head" data-pivot="{px:.1f},{py:.1f}" data-expr="{ekey}" '
             f'transform="rotate({tilt:.1f} {px:.1f} {py:.1f})">{"".join(out)}</g>')
 
-def neck(cx, top_y, s, ch, h=56):
-    return rr(cx - 19 * s, top_y, 38 * s, h * s, 14 * s, ch['skin'])
+def neck(cx, top_y, s, ch, h=56, w=46):
+    """Leher tebal (≈45% lebar wajah) yang melebar ke otot trapezius + bayangan dagu. Dulu 38px tegak -> kepala terlihat ditempel."""
+    skin, sh = ch['skin'], ch['skin_sh']
+    hw, bw, b = w / 2 * s, w * 0.80 * s, top_y + h * s
+    d = (f'M{cx-hw:.1f},{top_y:.1f} L{cx+hw:.1f},{top_y:.1f} L{cx+hw*1.02:.1f},{b-h*0.42*s:.1f} '
+         f'Q{cx+hw*1.1:.1f},{b-6*s:.1f} {cx+bw:.1f},{b:.1f} L{cx-bw:.1f},{b:.1f} Q{cx-hw*1.1:.1f},{b-6*s:.1f} {cx-hw*1.02:.1f},{b-h*0.42*s:.1f} Z')
+    return (f'<path d="{d}" fill="{skin}"/>'
+            f'<path d="M{cx+hw*0.15:.1f},{top_y:.1f} L{cx+hw:.1f},{top_y:.1f} L{cx+hw*1.02:.1f},{b-h*0.42*s:.1f} Q{cx+hw*1.1:.1f},{b-6*s:.1f} {cx+bw:.1f},{b:.1f} L{cx+hw*0.3:.1f},{b:.1f} Z" fill="#000" opacity="0.12"/>'
+            f'<ellipse cx="{cx:.1f}" cy="{top_y+2*s:.1f}" rx="{hw*0.95:.1f}" ry="{h*0.16*s:.1f}" fill="{sh}" opacity="0.38"/>')
 
-def bust(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0)):
-    """Kepala + bahu untuk lembar ekspresi (pengganti horrorkit.bust)."""
+def bust(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), shoulders=True, neck_h=None):
+    """Kepala + leher + bahu untuk close-up. Bahu ±212*s (≈2.2x lebar kepala), garis trapezius dari leher ke bahu."""
     ch = CHARS[ckey]
     topc = ch.get('jacket', ch['top']) if ch['outfit'] == 'kaos_jaket' else ch['top']
-    out = [f'<path d="M{cx-150*s},{cy+265*s} C{cx-140*s},{cy+170*s} {cx-70*s},{cy+138*s} '
-           f'{cx},{cy+138*s} C{cx+70*s},{cy+138*s} {cx+140*s},{cy+170*s} {cx+150*s},{cy+265*s} Z" fill="{topc}"/>']
-    if ch['outfit'] == 'kaos_jaket':
-        out.append(f'<path d="M{cx-52*s},{cy+142*s} L{cx},{cy+265*s} L{cx+52*s},{cy+142*s} Q{cx},{cy+132*s} {cx-52*s},{cy+142*s} Z" fill="{ch["top"]}"/>')
-    if ch['outfit'] == 'daster':
-        out.append(f'<path d="M{cx-40*s},{cy+140*s} q{40*s},{36*s} {80*s},0" fill="{ch["skin"]}"/>')
-    out.append(neck(cx, cy + 100 * s, s, ch))
+    topd = ch.get('jacket_d', ch['top_d']) if ch['outfit'] == 'kaos_jaket' else ch['top_d']
+    out = []
+    if shoulders:
+        y0 = cy + 196 * s
+        out.append(f'<path d="M{cx-212*s},{cy+700*s} C{cx-214*s},{cy+282*s} {cx-190*s},{cy+242*s} {cx-130*s},{cy+230*s} '
+                   f'C{cx-80*s},{cy+220*s} {cx-58*s},{y0:.1f} {cx},{y0:.1f} C{cx+58*s},{y0:.1f} {cx+80*s},{cy+220*s} {cx+130*s},{cy+230*s} '
+                   f'C{cx+190*s},{cy+242*s} {cx+214*s},{cy+282*s} {cx+212*s},{cy+700*s} Z" fill="{topc}" stroke="#07090c" stroke-opacity="0.35" stroke-width="{2.5*s}"/>')
+        out.append(f'<path d="M{cx+60*s},{cy+216*s} C{cx+100*s},{cy+226*s} {cx+190*s},{cy+238*s} {cx+212*s},{cy+700*s} L{cx+120*s},{cy+700*s} Z" fill="#000" opacity="0.12"/>')
+        for sx in (-1, 1):  # lipatan lengan di bahu
+            out.append(f'<path d="M{cx+150*sx*s},{cy+260*s} q{14*sx*s},{40*s} {10*sx*s},{86*s}" stroke="{topd}" stroke-width="{4*s}" fill="none" opacity="0.8"/>')
+        if ch['outfit'] == 'kaos_jaket':
+            out.append(f'<path d="M{cx-62*s},{cy+206*s} L{cx},{cy+700*s} L{cx+62*s},{cy+206*s} Q{cx},{cy+196*s} {cx-62*s},{cy+206*s} Z" fill="{ch["top"]}"/>')
+            out.append(f'<path d="M{cx-62*s},{cy+206*s} L{cx-34*s},{cy+700*s} M{cx+62*s},{cy+206*s} L{cx+34*s},{cy+700*s}" stroke="{topd}" stroke-width="{8*s}"/>')
+        elif ch['outfit'] == 'kemeja':
+            out.append(f'<path d="M{cx-50*s},{cy+202*s} L{cx},{cy+260*s} L{cx+50*s},{cy+202*s} L{cx+34*s},{cy+196*s} L{cx},{cy+238*s} L{cx-34*s},{cy+196*s} Z" fill="{topd}"/>')
+        elif ch['outfit'] == 'daster':
+            out.append(f'<path d="M{cx-52*s},{cy+204*s} q{52*s},{50*s} {104*s},0" fill="{ch["skin"]}" stroke="{topd}" stroke-width="{3*s}"/>')
+    nh = neck_h if neck_h is not None else 112
+    out.append(neck(cx, cy + 96 * s, s, ch, h=nh, w=84))
     out.append(head(cx, cy, s, ckey, ekey, turn, tilt, gaze))
     return ''.join(out)
 
@@ -256,7 +284,7 @@ DEF_POSE = dict(hip_dx=0, torso_ang=0, head_tilt=0, head_turn=0, gaze=(0, 0), sh
                 legL=(0, 0), legR=(0, 0), footL='front', footR='front',
                 armL=(-8, -11), armR=(8, 12), wristL=None, wristR=None, bendL=1, bendR=-1,
                 handL='relaxed', handR='relaxed', hand_angL=None, hand_angR=None, hand_syL=1.0, hand_syR=1.0,
-                hideHandL=False, hideHandR=False, hideLegs=False, seat_y=None, expr='netral', skirt_sway=0, thigh_len=1.0, shin_len=1.0, hand_scale=1.12, order=None, hip_tilt=0, neck_h=58, head_dy=0, armlenL=(1.0, 1.0), armlenR=(1.0, 1.0))
+                hideHandL=False, hideHandR=False, hideLegs=False, seat_y=None, expr='netral', skirt_sway=0, thigh_len=1.0, shin_len=1.0, hand_scale=1.3, order=None, hip_tilt=0, neck_h=58, head_dy=0, head_k=0.56, contact=True, armlenL=(1.0, 1.0), armlenR=(1.0, 1.0))
 
 def _outfit_colors(ch):
     o = ch['outfit']
@@ -270,7 +298,7 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
     Setiap part adalah <g id="{pfx}-{part}" data-pivot="x,y">. Kepala tinggi 150*s (≈5 kepala)."""
     P = dict(DEF_POSE); P.update(pose)
     ch = CHARS[ckey]; pfx = pfx or ckey
-    s = hgt / 770.0; hs = 0.5 * s
+    s = hgt / 770.0; hs = P['head_k'] * s   # kepala 0.56 (≈4.6 kepala) — dulu 0.5 (kepala kecil)
     skin, sh = ch['skin'], ch['skin_sh']
     oc = _outfit_colors(ch); dress = ch['outfit'] in ('daster', 'gamis'); fem = ch.get('tua') or dress
     sw = (90 if fem else 100) * s
@@ -284,7 +312,7 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
     SL, SR = rot(SL0, H, ta), rot(SR0, H, ta)
     arms = {}
     for side, S, a, wr, bend in (('L', SL, P['armL'], P['wristL'], P['bendL']), ('R', SR, P['armR'], P['wristR'], P['bendR'])):
-        L1, L2 = 150 * s * P['armlen' + side][0], 130 * s * P['armlen' + side][1]
+        L1, L2 = 140 * s * P['armlen' + side][0], 120 * s * P['armlen' + side][1]   # dulu 150/130: lengan terlalu panjang
         if wr is not None:
             E, Wr = ik2(S, wr, L1, L2, bend)
         else:
@@ -305,6 +333,10 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
     # ---- bayangan lantai
     if shadow and not P['seat_y']:
         parts['shadow'] = g('shadow', (cx, fy), f'<ellipse cx="{cx}" cy="{fy}" rx="{150*s}" ry="{20*s}" fill="#000" opacity="0.4" filter="url(#b14)"/>')
+    # ---- bayangan kontak per telapak (kaki tidak melayang)
+    if P['contact'] and not P['hideLegs']:
+        cs = ''.join(f'<ellipse cx="{legs[sd][2][0]:.1f}" cy="{legs[sd][2][1]+21*s:.1f}" rx="{44*s:.1f}" ry="{9*s:.1f}" fill="#000" opacity="0.55"/>' for sd in ('L', 'R'))
+        parts['contact'] = g('contact', (cx, fy), cs)
     # ---- kaki
     bottom = ch['bottom'] if not dress else ch['top']
     for side in ('L', 'R'):
@@ -314,11 +346,11 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
             continue
         thigh = capsule(HJ, K, 70 * s if not fem else 64 * s, 56 * s, bottom if not dress else ch['top_d'], 0.12)
         shin_col = bottom if not dress else (skin if ch['outfit'] == 'daster' else ch['top_d'])
-        shin = capsule(K, A, 56 * s if not dress else 44 * s, 40 * s if not dress else 34 * s, shin_col, 0.12)
+        shin = capsule(K, A, 58 * s if not dress else 50 * s, 44 * s if not dress else 38 * s, shin_col, 0.12)
         if dress:
             if fdir == 'front':
-                foot = (f'<ellipse cx="{A[0]:.1f}" cy="{A[1]+10*s:.1f}" rx="{30*s}" ry="{12*s}" fill="{skin}"/>'
-                        f'<ellipse cx="{A[0]:.1f}" cy="{A[1]+18*s:.1f}" rx="{32*s}" ry="{8*s}" fill="#2a241d"/>'
+                foot = (f'<ellipse cx="{A[0]:.1f}" cy="{A[1]+10*s:.1f}" rx="{36*s}" ry="{13*s}" fill="{skin}"/>'
+                        f'<ellipse cx="{A[0]:.1f}" cy="{A[1]+19*s:.1f}" rx="{40*s}" ry="{9*s}" fill="#2a241d"/>'
                         f'<path d="M{A[0]-10*s:.1f},{A[1]+16*s:.1f} L{A[0]:.1f},{A[1]+4*s:.1f} L{A[0]+10*s:.1f},{A[1]+16*s:.1f}" stroke="#4a3b2b" stroke-width="{3*s}" fill="none"/>')
             else:
                 d = 1 if fdir == 'right' else -1
@@ -336,6 +368,19 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
                         f'L{A[0]-24*d*s:.1f},{A[1]+16*s:.1f} Z" fill="#15171c"/>'
                         f'<path d="M{A[0]-24*d*s:.1f},{A[1]+13*s:.1f} L{A[0]+62*d*s:.1f},{A[1]+13*s:.1f} L{A[0]+62*d*s:.1f},{A[1]+19*s:.1f} L{A[0]-24*d*s:.1f},{A[1]+19*s:.1f} Z" fill="#0a0b0e"/>')
         parts['leg-' + side] = g('leg-' + side, HJ, thigh + g('shin-' + side, K, shin + g('foot-' + side, A, foot)))
+    # ---- pangkuan (duduk menghadap kamera): paha terlihat memendek, jembatan panggul->lutut supaya kaki tidak lepas
+    if P['seat_y'] and not P['hideLegs'] and not dress:
+        kL, kR = legs['L'][1], legs['R'][1]
+        top = H[1] - 30 * s; kb = max(kL[1], kR[1]) + 26 * s
+        lap = (f'<path d="M{H[0]-64*s:.1f},{top:.1f} L{H[0]+64*s:.1f},{top:.1f} '
+               f'C{H[0]+74*s:.1f},{top+20*s:.1f} {kR[0]+34*s:.1f},{kR[1]-30*s:.1f} {kR[0]+30*s:.1f},{kR[1]:.1f} '
+               f'Q{kR[0]+26*s:.1f},{kb:.1f} {kR[0]:.1f},{kb:.1f} Q{kR[0]-24*s:.1f},{kb:.1f} {kR[0]-28*s:.1f},{kR[1]:.1f} '
+               f'L{H[0]+2*s:.1f},{top+50*s:.1f} L{H[0]-2*s:.1f},{top+50*s:.1f} L{kL[0]+28*s:.1f},{kL[1]:.1f} '
+               f'Q{kL[0]+24*s:.1f},{kb:.1f} {kL[0]:.1f},{kb:.1f} Q{kL[0]-26*s:.1f},{kb:.1f} {kL[0]-30*s:.1f},{kL[1]:.1f} '
+               f'C{kL[0]-34*s:.1f},{kL[1]-30*s:.1f} {H[0]-74*s:.1f},{top+20*s:.1f} {H[0]-64*s:.1f},{top:.1f} Z" fill="{ch["bottom"]}" stroke="#07090c" stroke-opacity="0.45" stroke-width="{2.5*s:.1f}"/>'
+               f'<path d="M{H[0]:.1f},{top+8*s:.1f} L{H[0]:.1f},{top+48*s:.1f}" stroke="#000" stroke-width="{3*s:.1f}" opacity="0.35"/>'
+               f'<path d="M{kR[0]-18*s:.1f},{kR[1]-6*s:.1f} q{18*s:.1f},{-10*s:.1f} {36*s:.1f},0 M{kL[0]-18*s:.1f},{kL[1]-6*s:.1f} q{18*s:.1f},{-10*s:.1f} {36*s:.1f},0" stroke="#000" stroke-width="{2.5*s:.1f}" fill="none" opacity="0.18"/>')
+        parts['lap'] = g('lap', H, lap)
     # ---- panggul / rok
     if dress:
         hem_y = (fy - 112 * s) if ch['outfit'] == 'daster' else (fy - 18 * s)
@@ -350,6 +395,14 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
         for fx_, op_ in ((-0.55, 0.9), (-0.12, 0.7), (0.38, 0.8)):
             x0 = H[0] + fx_ * wx; x1 = H[0] + fx_ * hw * 0.92 + sway
             skirt += f'<path d="M{x0:.1f},{H[1]+40*s:.1f} C{x0-4*s:.1f},{H[1]+180*s:.1f} {x1+6*s:.1f},{hem_y-120*s:.1f} {x1:.1f},{hem_y-4*s:.1f}" stroke="{ch["top_d"]}" stroke-width="{4*s}" fill="none" opacity="{op_}" stroke-linecap="round"/>'
+        if P['seat_y']:  # duduk: rok membentuk pangkuan (bidang paha terang + tonjolan lutut + bayangan di bawah lutut)
+            kL, kR = legs['L'][1], legs['R'][1]
+            ky = max(kL[1], kR[1])
+            skirt += (f'<path d="M{H[0]-wx:.1f},{H[1]-10*s:.1f} L{H[0]+wx:.1f},{H[1]-10*s:.1f} Q{kR[0]+40*s:.1f},{ky-30*s:.1f} {kR[0]+36*s:.1f},{ky:.1f} '
+                      f'Q{H[0]:.1f},{ky+10*s:.1f} {kL[0]-36*s:.1f},{ky:.1f} Q{kL[0]-40*s:.1f},{ky-30*s:.1f} {H[0]-wx:.1f},{H[1]-10*s:.1f} Z" fill="#fff" opacity="0.07"/>'
+                      f'<path d="M{kL[0]-38*s:.1f},{ky+4*s:.1f} Q{kL[0]:.1f},{ky-22*s:.1f} {kL[0]+36*s:.1f},{ky+2*s:.1f} M{kR[0]-36*s:.1f},{ky+2*s:.1f} Q{kR[0]:.1f},{ky-22*s:.1f} {kR[0]+38*s:.1f},{ky+4*s:.1f}" '
+                      f'stroke="#07090c" stroke-opacity="0.45" stroke-width="{3*s:.1f}" fill="none"/>'
+                      f'<path d="M{H[0]-hw+sway:.1f},{ky+12*s:.1f} Q{H[0]:.1f},{ky+30*s:.1f} {H[0]+hw+sway:.1f},{ky+12*s:.1f} L{H[0]+hw+sway:.1f},{hem_y:.1f} L{H[0]-hw+sway:.1f},{hem_y:.1f} Z" fill="#000" opacity="0.22"/>')
         if ch['outfit'] == 'daster':  # motif: garis halus putus-putus + titik kecil
             _cid[0] += 1; cid = f'sk{_cid[0]}'
             skirt_d = re.search(r'<path d="([^"]+)"', skirt).group(1)
@@ -370,7 +423,7 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
         parts['pelvis'] = g('pelvis', H, pel, f' transform="rotate({P["hip_tilt"]*0.6:.1f} {H[0]:.1f} {H[1]:.1f})"')
     # ---- badan (digambar tegak lalu diputar sekitar panggul)
     tb = []
-    tb.append(neck(T0[0], T0[1] - 34 * s, s, ch, P['neck_h']))
+    tb.append(neck(T0[0], T0[1] - 40 * s, s, ch, P['neck_h'] + 6, w=50))
     sy_ = T0[1]  # garis bahu
     hipw = 64 * s if not dress else 68 * s
     body = (f'M{T0[0]-sw:.1f},{sy_+14*s:.1f} Q{T0[0]-sw:.1f},{sy_-6*s:.1f} {T0[0]-sw+34*s:.1f},{sy_-10*s:.1f} '
@@ -421,14 +474,14 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
         S, E, Wr = arms[side]
         flip = 1 if side == 'L' else -1
         if oc['short']:  # lengan pendek (daster): kulit penuh, lalu lengan baju sampai 60% lengan atas (menggembung)
-            up = capsule(S, E, 40 * s, 34 * s, skin, 0.14)
+            up = capsule(S, E, 44 * s, 38 * s, skin, 0.14)
             Ee = (S[0] + (E[0] - S[0]) * 0.6, S[1] + (E[1] - S[1]) * 0.6)
             up += capsule(S, Ee, 54 * s, 50 * s, oc['sleeve'], 0.12)
             Ec = (S[0] + (E[0] - S[0]) * 0.52, S[1] + (E[1] - S[1]) * 0.52)
             up += capsule(Ec, Ee, 50 * s, 46 * s, oc['sleeve_d'], 0)  # manset/karet lengan pendek
-            fore = capsule(E, Wr, 32 * s, 24 * s, skin, 0.14)
+            fore = capsule(E, Wr, 36 * s, 28 * s, skin, 0.14)
         else:
-            wU = (46 if not fem else 40) * s; wF = (36 if not fem else 32) * s
+            wU = (50 if not fem else 46) * s; wF = (40 if not fem else 37) * s
             up = capsule(S, E, wU, wU * 0.84, oc['sleeve'], 0.14)
             fore = capsule(E, Wr, wF, wF * 0.78, oc['sleeve'], 0.14)
             # manset / pergelangan
@@ -447,7 +500,7 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
     hc = rot(hc, H, ta)
     parts['head'] = head(hc[0], hc[1], hs, ckey, P['expr'], P['head_turn'], ta + P['head_tilt'], P['gaze'], gid=f'{pfx}-head', pivot=T)
     J['head'] = hc
-    order = P['order'] or ['shadow', 'leg-L', 'leg-R', 'pelvis', 'skirt', 'torso', 'arm-L', 'arm-R', 'head']
+    order = P['order'] or ['shadow', 'contact', 'leg-L', 'leg-R', 'pelvis', 'lap', 'skirt', 'torso', 'arm-L', 'arm-R', 'head']
     return parts, J, [k for k in order if k in parts]
 
 def compose(parts, order, before=None, after=None, insert=None):

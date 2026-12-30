@@ -32,13 +32,23 @@ while [ $a -lt $TOTAL ]; do
   b=$((a+STEP-1)); [ $b -ge $TOTAL ] && b=$((TOTAL-1))
   f=$PARTS/v_$(printf %05d $a).mp4
   tries=0
-  while [ ! -s $f ] && [ $tries -lt 3 ]; do
+  while [ ! -s $f ] && [ $tries -lt 6 ]; do
     tries=$((tries+1))
     # percobaan ulang pakai concurrency lebih kecil (render paralel swangle kadang macet saat mesin sibuk)
     # percobaan pertama dibatasi FIRST_TIMEOUT (potongan normal 40-80 dtk) supaya macet cepat terdeteksi
-    c=${CONC:-4}; tmo=${FIRST_TIMEOUT:-180}; [ $tries -gt 1 ] && { c=2; tmo=${CHUNK_TIMEOUT:-2700}; }
+    c=${CONC:-2}; tmo=${FIRST_TIMEOUT:-300}; [ $tries -gt 3 ] && { c=1; tmo=${CHUNK_TIMEOUT:-2700}; }
     echo "[$(date +%T)] video $a-$b (coba $tries, conc $c)"
-    timeout -k 15 $tmo npx remotion render $SRC $COMP $f --frames=$a-$b --muted --codec=h264 --crf=18 --gl=swangle --concurrency=$c --browser-executable=$EXE --timeout=120000 > $PARTS/log_$a.txt 2>&1 || { echo "GAGAL/timeout $a"; rm -f $f; sleep 3; }
+    timeout -k 15 $tmo npx remotion render $SRC $COMP $f --frames=$a-$b --muted --codec=h264 --crf=18 --gl=swangle --concurrency=$c --browser-executable=$EXE --timeout=120000 > $PARTS/log_$a.txt 2>&1 &
+    rp=$!; last=""; stale=0
+    # stall-detector: tab Chrome swangle kadang hang acak; bila "Rendered N" tidak berubah STALL dtk, bunuh dan ulang
+    while kill -0 $rp 2>/dev/null; do
+      sleep 5
+      cur=$(grep -o "Rendered [0-9]*/" $PARTS/log_$a.txt 2>/dev/null | tail -1)
+      if [ "$cur" = "$last" ]; then stale=$((stale+5)); else stale=0; last=$cur; fi
+      if [ $stale -ge ${STALL:-75} ]; then echo "[$(date +%T)] MACET $a di $cur (${stale}s tanpa kemajuan), bunuh"; pkill -P $rp 2>/dev/null; kill $rp 2>/dev/null; sleep 2; pkill -u $USER -f "chrome-linux64/chrome --" 2>/dev/null; break; fi
+    done
+    wait $rp 2>/dev/null; rc=$?
+    [ $rc -eq 0 ] && [ -s $f ] || { echo "GAGAL/timeout $a (rc $rc)"; rm -f $f; sleep 3; }
   done
   [ -s $f ] || { prog "RENDER MENYERAH di potongan $a (lihat $PARTS/log_$a.txt)"; exit 1; }
   echo "file '$(basename $f)'" >> "$PARTS/list.txt"

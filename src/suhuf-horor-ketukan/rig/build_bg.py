@@ -23,7 +23,7 @@ import build_inserts as I  # noqa: E402
 import build_poses as P  # noqa: E402
 from horrorkit import (CHARS, COMMON_DEFS, H, PAL, W, bust, clip_g, darkmask, glow, label, oswald, rain, rr,  # noqa: E402
                        seated, seg_clock)
-from rigkit import compose, figure, helm  # noqa: E402
+from rigkit import bust as rig_bust, compose, figure, helm  # noqa: E402
 
 FONTS_LINK = os.path.join(HERE, 'fonts')  # horrorkit membaca fonts/ relatif; arahkan ke public/.../fonts
 if not os.path.exists(FONTS_LINK):
@@ -340,86 +340,100 @@ def char_layer(ckey, cx, fy, hgt, pose, pfx=None, extra=''):
 
 
 def pose_rian_helm():
-    """Scene 3 pagi: Rian berdiri memegang helm basah, ekspresi bingung. Bidang lorong (kanan)."""
+    """Scene 3 pagi: Rian berdiri memegang helm basah, ekspresi bingung. Bidang lorong (kanan).
+    Helm digambar DI BELAKANG tangan (jari melingkar di tepi helm); lengan kiri menggantung rileks dengan siku sedikit menekuk."""
     cx, fy, hgt = 1300, 1000, 700
     s = hgt / 770
-    pose = dict(hip_dx=6, sh_tilt=2, legL=(-8, -2), legR=(10, 3), footL='front', footR='front',
-                wristR=(cx + 150 * s, fy - 330 * s), bendR=-1, handR='grip', hand_angR=-100,
-                wristL=(cx - 120 * s, fy - 300 * s), bendL=1, handL='relaxed', hand_angL=-60,
+    pose = dict(hip_dx=6, sh_tilt=2, legL=(-6, -2), legR=(8, 3), footL='front', footR='front',
+                wristR=(cx + 104 * s, fy - 360 * s), bendR=-1, handR='grip', hand_angR=-6,
+                wristL=(cx - 112 * s, fy - 360 * s), bendL=1, handL='relaxed',
                 head_turn=-0.5, head_tilt=-4, gaze=(-0.3, 0), expr='bingung')
     parts, J, order = figure(cx, fy, hgt, 'rian', pose)
     hx, hy = J['wrR']
-    extra = f'<g transform="translate({hx:.0f} {hy+40*s:.0f}) scale({1.5*s:.2f})">{helm(0, 0, 1.0)}</g>'
-    # tetesan air di helm (basah)
-    for dx in (-20, 10, 34):
-        extra += f'<line x1="{hx+dx*s:.0f}" y1="{hy+66*s:.0f}" x2="{hx+dx*s:.0f}" y2="{hy+86*s:.0f}" stroke="#9fc3e8" stroke-width="3" opacity="0.7"/>'
-    return svg_doc_t(compose(parts, order) + extra)
+    # helm digantung dari tali dagu yang digenggam (helm di bawah kepalan, di belakang tangan)
+    hel = (f'<path d="M{hx:.0f},{hy+50*s:.0f} L{hx-6*s:.0f},{hy+92*s:.0f}" stroke="#141a22" stroke-width="{5*s:.1f}"/>'
+           f'<g transform="translate({hx-4*s:.0f} {hy+150*s:.0f}) rotate(-8) scale({2.2*s:.2f})">{helm(0, 0, 1.0)}</g>')
+    for dx, dy in ((-40, 10), (26, -14)):  # kilap air (basah) DI permukaan helm
+        hel += f'<circle cx="{hx+dx*s:.0f}" cy="{hy+150*s+dy*s:.0f}" r="{4*s:.1f}" fill="#9fc3e8" opacity="0.75"/>'
+    return svg_doc_t(compose(parts, order, insert={'arm-R': hel}))
 
 
 def pose_dimas_berdiri_lorong():
-    """Scene 3 pagi: Dimas berdiri (kiri), bertanya ke Rian."""
+    """Scene 3 pagi: Dimas berdiri (kiri), bertanya ke Rian. Tangan kanan di pinggang, tangan kiri menggantung rileks."""
     cx, fy, hgt = 620, 1000, 700
     s = hgt / 770
     pose = dict(hip_dx=-4, legL=(-6, -2), legR=(8, 2), footL='front', footR='front',
-                wristL=(cx - 70 * s, fy - 380 * s), bendL=1, handL='relaxed', hand_angL=-120,
-                wristR=(cx + 90 * s, fy - 300 * s), bendR=-1, handR='flat', hand_angR=140,
+                wristL=(cx - 104 * s, fy - 352 * s), bendL=1, handL='relaxed',
+                wristR=(cx + 74 * s, fy - 370 * s), bendR=-1, handR='flat', hand_angR=150, hand_syR=0.8,
                 head_turn=0.6, head_tilt=3, gaze=(0.4, 0), expr='waspada')
     return char_layer('dimas', cx, fy, hgt, pose)
 
 
 def pose_ratna_berdiri():
-    """Scene 2: Bu Ratna berdiri di depan kos menyerahkan kunci (tangan kanan terulur)."""
+    """Scene 2: Bu Ratna berdiri di depan kos menyerahkan kunci.
+    Lengan yang terulur = lengan SISI LAYAR-KIRI (dulu lengan kanan menyilang dada -> lengan terlihat keluar dari bahu yang salah)."""
     cx, fy, hgt = 1180, 1000, 640
     s = hgt / 770
-    pose = dict(legL=(-4, 0), legR=(5, 1), wristR=(cx - 190 * s, fy - 400 * s), bendR=-1, handR='grip', hand_angR=-80,
-                wristL=(cx + 40 * s, fy - 330 * s), bendL=1, handL='relaxed', hand_angL=60,
+    pose = dict(legL=(-4, 0), legR=(5, 1), wristL=(cx - 196 * s, fy - 420 * s), bendL=-1, handL='grip', hand_angL=-96,
+                wristR=(cx + 92 * s, fy - 360 * s), bendR=-1, handR='relaxed',
                 head_turn=-0.6, head_tilt=2, gaze=(-0.4, 0.1), expr='datar')
     parts, J, order = figure(cx, fy, hgt, 'ratna', pose)
-    kx, ky = J['wrR']
+    kx, ky = J['wrL']
     from rigkit import key7
-    extra = f'<g transform="translate({kx-10:.0f} {ky+14:.0f}) scale({1.3*s:.2f})">{key7(0, 0, 1.0)}</g>'
+    extra = f'<g transform="translate({kx-34*s:.0f} {ky+30*s:.0f}) scale({1.5*s:.2f})">{key7(0, 0, 1.0)}</g>'
     return svg_doc_t(compose(parts, order) + extra)
 
 
 def pose_dimas_berdiri_kunci():
-    """Scene 2: Dimas (kiri) menerima kunci."""
+    """Scene 2: Dimas (kiri) menerima kunci: tangan kanan terulur rendah di depan badan (siku turun), tangan kiri menggantung."""
     cx, fy, hgt = 740, 1000, 700
     s = hgt / 770
-    pose = dict(legL=(-6, -2), legR=(6, 2), wristR=(cx + 160 * s, fy - 420 * s), bendR=-1, handR='flat', hand_angR=-60,
-                wristL=(cx - 60 * s, fy - 350 * s), bendL=1, handL='relaxed', hand_angL=-100,
+    pose = dict(legL=(-6, -2), legR=(6, 2), wristR=(cx + 176 * s, fy - 404 * s), bendR=1, handR='flat', hand_angR=-100, hand_syR=0.8,
+                wristL=(cx - 104 * s, fy - 352 * s), bendL=1, handL='relaxed',
                 head_turn=0.6, head_tilt=0, gaze=(0.4, 0), expr='ramah')
     return char_layer('dimas', cx, fy, hgt, pose)
 
 
 def pose_dimas_tas_berjalan():
-    """Scene 7: Dimas berjalan keluar gang membawa tas (siluet gelap, pagi)."""
+    """Scene 7: Dimas berjalan keluar gang menjinjing tas (tangan kanan memegang gagang tas), tangan kiri berayun ke belakang."""
     cx, fy, hgt = 900, 1010, 720
     s = hgt / 770
-    pose = dict(hip_dx=4, torso_ang=4, legL=(-22, 6), legR=(18, -4), footL='left', footR='left',
-                wristR=(cx + 40 * s, fy - 330 * s), bendR=-1, handR='grip', hand_angR=-90,
-                wristL=(cx - 110 * s, fy - 330 * s), bendL=1, handL='relaxed', hand_angL=-150,
-                head_turn=-0.9, head_tilt=4, gaze=(-0.4, 0.2), expr='datar')
+    pose = dict(hip_dx=4, torso_ang=3, legL=(-14, 4), legR=(14, -4), footL='left', footR='right',
+                wristR=(cx + 96 * s, fy - 372 * s), bendR=-1, handR='grip', hand_angR=-4,
+                wristL=(cx - 70 * s, fy - 380 * s), bendL=1, handL='relaxed',
+                head_turn=-0.5, head_tilt=3, gaze=(-0.4, 0.2), expr='datar')
     parts, J, order = figure(cx, fy, hgt, 'dimas', pose)
-    extra = rr(cx + 60 * s, fy - 300 * s, 120 * s, 180 * s, 14 * s, '#4a3b2c') + rr(cx + 80 * s, fy - 280 * s, 80 * s, 30 * s, 8 * s, '#3a2e22')
-    return svg_doc_t(compose(parts, order) + extra)
+    wx, wy = J['wrR']
+    bag = (f'<path d="M{wx-30*s:.0f},{wy+84*s:.0f} Q{wx:.0f},{wy+20*s:.0f} {wx+30*s:.0f},{wy+84*s:.0f}" stroke="#2c2219" stroke-width="{9*s:.1f}" fill="none"/>'
+           + rr(wx - 70 * s, wy + 80 * s, 140 * s, 140 * s, 16 * s, '#4a3b2c', 'stroke="#07090c" stroke-opacity="0.4" stroke-width="3"')
+           + rr(wx - 52 * s, wy + 100 * s, 104 * s, 30 * s, 8 * s, '#3a2e22')
+           + f'<ellipse cx="{wx:.0f}" cy="{fy+8*s:.0f}" rx="{70*s:.0f}" ry="{8*s:.0f}" fill="#000" opacity="0.3"/>')
+    return svg_doc_t(compose(parts, order, insert={'arm-R': bag}))
 
 
 def pose_fajar_duduk():
-    """Scene 5 kilas balik: Fajar duduk di kasur (desaturasi), mulut terbuka tanpa suara."""
-    body = seated(840, 870, 0.78, 'fajar', 'panik')
-    return svg_doc_t(body)
+    """Scene 5 kilas balik: Fajar duduk di tepi kasur latar 'kamar' (desaturasi), mulut terbuka tanpa suara.
+    Rig lengkap (paha, lutut, telapak di lantai) — dulu torso tanpa kaki di atas balok."""
+    cx, seat = 840, 836
+    pose = dict(seat_y=seat, thigh_len=0.34, shin_len=0.62, legL=(-26, -4), legR=(26, 4),
+                wristL=(cx - 44, seat - 6), wristR=(cx + 48, seat - 4), bendL=1, bendR=-1, handL='fist', handR='fist',
+                hand_angL=10, hand_angR=-10, shrug=8, head_tilt=-3, gaze=(0, -0.2), expr='panik')
+    parts, J, order = figure(cx, 1000, 560, 'fajar', pose)
+    dent = (f'<path d="M{cx-150},{seat-6} Q{cx},{seat+22} {cx+150},{seat-6} L{cx+150},{seat+4} Q{cx},{seat+34} {cx-150},{seat+4} Z" fill="#000" opacity="0.28" filter="url(#b14)"/>')
+    return svg_doc_t(dent + compose(parts, order))
 
 
 def pose_ratna_duduk():
-    return svg_doc_t(seated(1540, 800, 0.74, 'ratna', 'serius', floor_y=982))
+    return svg_doc_t(F.rig_seated(1540, 790, 'ratna', 'serius', 610, turn=-0.35))
 
 
 def pose_dimas_duduk_ratna():
-    return svg_doc_t(seated(380, 800, 0.78, 'dimas', 'cemas', floor_y=982))
+    return svg_doc_t(F.rig_seated(380, 790, 'dimas', 'cemas', 640, turn=0.35))
 
 
 def bust_layer(ckey, expr, s=1.1):
-    return svg_doc_t(bust(960, 470, s, ckey, expr))
+    # rigkit.bust: leher tebal + bahu lebar (≈2.2x kepala), dagu membulat
+    return svg_doc_t(rig_bust(960, 450, s, ckey, expr))
 
 
 def dokter_ruang():

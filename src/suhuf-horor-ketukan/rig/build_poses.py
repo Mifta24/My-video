@@ -66,16 +66,23 @@ def kasur(x=540, y=830, w=600):
     return (f'<ellipse cx="{x+w/2}" cy="{y+120}" rx="{w*0.55}" ry="22" fill="#000" opacity="0.5"/>' + rr(x, y, w, 118, 18, '#3e4756') +
             rr(x, y, w, 30, 14, '#4c5666') + rr(x + 30, y - 40, 170, 60, 22, '#58616e'))
 
+def seat_dent(cx, seat):
+    """Kasur melesak di bawah pantat + bayangan di tepi depan kasur -> terbaca DUDUK di tepi kasur (bukan berdiri di depannya)."""
+    return (f'<g id="dimas-seat" data-part="seat">'
+            f'<path d="M{cx-150},{seat-6} Q{cx},{seat+22} {cx+150},{seat-6} L{cx+150},{seat+4} Q{cx},{seat+34} {cx-150},{seat+4} Z" fill="#000" opacity="0.28" filter="url(#b14)"/>'
+            f'<ellipse cx="{cx}" cy="{seat+30}" rx="130" ry="22" fill="#000" opacity="0.30" filter="url(#b14)"/></g>')
+
 # ---------------------------------------------------------------- pose
 def p01_duduk():
     """Dimas duduk di tepi kasur, badan ke kamera, kepala menoleh ke pintu (kanan), tangan mencengkeram tepi kasur."""
     cx, seat = 840, 836
-    P = dict(seat_y=seat, thigh_len=0.42, legL=(-16, -3), legR=(16, 3), footL='front', footR='front',
-             wristL=(cx - 118, seat + 12), wristR=(cx + 124, seat + 8), bendL=1, bendR=-1, handL='flat', handR='flat',
-             hand_angL=-150, hand_angR=150, torso_ang=2, sh_tilt=-3, shrug=6, head_turn=0.75, head_tilt=-4, gaze=(0.3, 0), expr='waspada')
+    P = dict(seat_y=seat, thigh_len=0.34, shin_len=0.62, legL=(-30, -4), legR=(30, 4), footL='front', footR='front',   # paha memendek ke kamera, telapak di garis lantai kasur
+             wristL=(cx - 98, seat - 8), wristR=(cx + 102, seat - 10), bendL=1, bendR=-1, handL='flat', handR='flat',
+             hand_angL=8, hand_angR=-8, hand_syL=0.7, hand_syR=0.7, torso_ang=2, sh_tilt=-3, shrug=6, head_turn=0.75, head_tilt=-4, gaze=(0.3, 0), expr='waspada')
     parts, J, order = figure(cx, 1000, 560, 'dimas', P, pfx='dimas', shadow=False)
     fig = compose(parts, order)
-    bg = kamar_bg() + pintu_celah() + kasur(540, seat - 6, 600) + f'<ellipse cx="{cx+10}" cy="{seat+70}" rx="120" ry="40" fill="#000" opacity="0.35" filter="url(#b14)"/>'
+    fig = seat_dent(cx, seat) + fig
+    bg = kamar_bg() + pintu_celah() + kasur(540, seat - 6, 600)
     scene = bg + fig + darkmask(1000, 640, 80, 1300, op=0.72)
     return 'pose-01-dimas-duduk-kasur', scene, fig, J, ('POSE 01 — DIMAS DUDUK DI TEPI KASUR, MENOLEH KE PINTU', 'Scene 1/4 · bahu naik (tegang), tangan menekan kasur, kepala menoleh 75% · animasi: head turn + napas (torso 1-2px)')
 
@@ -98,65 +105,88 @@ def p02_gagang():
     return 'pose-02-dimas-tangan-gagang', scene, fig, J, ('POSE 02 — DIMAS, TANGAN DI GAGANG PINTU', 'Scene 4/6 · berdiri di bidang pintu, berat di kaki kanan, badan condong; tangan kiri mengepal di dada · animasi: gemetar hand-R 1px/2f')
 
 def p03_berbaring():
-    """Dimas berbaring di kasur (kepala kiri), setengah bangun bertumpu siku kiri. Rig berdiri diputar -90 di layer root (pivot pinggul).
+    """Dimas berbaring di kasur (kepala kiri, di bantal), setengah bangun bertumpu siku kiri. Rig berdiri diputar -90 di layer root (pivot pinggul).
+    Dipasang ke kasur ASLI di latar 'kamar' (x 540..1140, atas 830, bantal 570..740) supaya tidak melayang dan selimut tidak melewati kasur.
     Konversi arah: sudut rig a (0=bawah,+=kanan) -> layar (cos a, -sin a). layar-kanan = a 0, layar-atas = 90, layar-kiri = 180, layar-bawah = -90."""
-    hgt = 600; s = hgt / 770
-    bed_top = 736
-    cx = 900; fy = bed_top - 6 + 346 * s
+    hgt = 520; s = hgt / 770
+    bed_top = 830
+    cx = 880; fy = bed_top - 22 + 346 * s
     H = (cx, fy - 346 * s)
-    P = dict(torso_ang=34, shrug=2, legL=(22, -30), legR=(30, -26), footL='front', footR='front',
-             armL=(-150, 178), handL='flat', hand_angL=175,          # lengan atas ke bawah-kiri (ke kasur), lengan bawah rata ke kiri (ke bantal)
-             armR=(-62, 4), handR='grip', hand_angR=-20,             # lengan atas ke bawah-kanan, lengan bawah ke kanan mencengkeram selimut
-             head_turn=0.0, head_tilt=6, gaze=(0, 0.6), expr='takut', neck_h=30, head_dy=22)
+    # torso_ang 20: punggung terangkat di bantal (setengah bangun) — dulu tergeletak rata & tertutup subtitle
+    P = dict(torso_ang=20, shrug=2, legL=(24, -36), legR=(30, -30), footL='front', footR='front',
+             armL=(-90, 180), handL='flat', hand_angL=172,
+             armR=(-40, -10), handR='grip', hand_angR=-30,                       # lengan kanan terkulai DI ATAS selimut, tangan mencengkeram
+             head_turn=0.0, head_tilt=-8, gaze=(0, 0.6), expr='takut', contact=False)
     parts, J, order = figure(cx, fy, hgt, 'dimas', P, pfx='dimas', shadow=False)
-    inner = compose(parts, order)
+    # kaki di bawah selimut & lengan kiri di belakang badan tidak digambar (dulu menyembul / terlalu panjang)
+    inner = compose(parts, [k for k in order if not k.startswith('leg-') and k not in ('arm-L', 'arm-R')])
     RT = f'rotate(-90 {H[0]:.1f} {H[1]:.1f})'
     fig = f'<g id="dimas-root" data-part="root" data-pivot="{H[0]:.1f},{H[1]:.1f}" transform="{RT}">{inner}</g>'
-    hand_over = f'<g id="dimas-hand-R-over-root" data-part="root" data-pivot="{H[0]:.1f},{H[1]:.1f}" transform="{RT}">{J["hand_svg_R"].replace('id="dimas-hand-R"', 'id="dimas-hand-R-over"')}</g>'  # tangan kanan DI ATAS selimut
+    hand_over = f'<g id="dimas-arm-over-root" data-part="root" data-pivot="{H[0]:.1f},{H[1]:.1f}" transform="{RT}">{parts["arm-R"]}</g>'  # seluruh lengan kanan DI ATAS selimut
     J = {k: (rot(v, H, -90) if isinstance(v, tuple) else v) for k, v in J.items()}
-    bed = (f'<ellipse cx="940" cy="900" rx="560" ry="30" fill="#000" opacity="0.5"/>' + rr(380, bed_top, 1120, 150, 20, '#3e4756') + rr(380, bed_top, 1120, 34, 16, '#4c5666') +
-           rr(520, bed_top - 118, 320, 150, 40, '#58616e') + f'<ellipse cx="{J["head"][0]+10:.0f}" cy="{J["head"][1]+40:.0f}" rx="90" ry="40" fill="#000" opacity="0.25" filter="url(#b14)"/>')
-    # selimut: menutup pinggul ke kaki, tepi kiri miring & berombak, ada gundukan kaki
-    bx = cx - 40
+    head_sh = f'<ellipse cx="{J["head"][0]+14:.0f}" cy="{bed_top-4}" rx="70" ry="16" fill="#000" opacity="0.35" filter="url(#b14)"/>'
+    bed = kasur(540, bed_top, 600)
+    # selimut: dari pinggang sampai ujung kaki, PAS di dalam kasur (x <= 1136), gundukan lutut, menjuntai di tepi depan kasur
+    bx = int(H[0] - 34)
     blanket = (f'<g id="dimas-blanket" data-part="blanket" data-pivot="{bx},{bed_top}">'
-               f'<path d="M{bx},{bed_top+150} C{bx-30},{bed_top+60} {bx+10},{bed_top-40} {bx+60},{bed_top-70} '
-               f'Q{bx+200},{bed_top-130} {bx+360},{bed_top-100} Q{bx+480},{bed_top-80} {bx+600},{bed_top-30} L1500,{bed_top-10} L1500,{bed_top+150} Z" fill="#2a3b4e"/>'
-               f'<path d="M{bx+120},{bed_top-20} q80,-40 170,-30 M{bx+330},{bed_top-40} q90,-20 180,10 M{bx+40},{bed_top+60} q30,-60 60,-100" stroke="#1e2b3a" stroke-width="5" fill="none"/>'
-               f'<path d="M{bx},{bed_top+150} C{bx-30},{bed_top+60} {bx+10},{bed_top-40} {bx+60},{bed_top-70}" stroke="#3a5068" stroke-width="4" fill="none"/></g>')
+               f'<path d="M{bx},{bed_top+92} C{bx-22},{bed_top+40} {bx-8},{bed_top-36} {bx+34},{bed_top-58} '
+               f'Q{bx+110},{bed_top-66} {bx+180},{bed_top-60} Q{bx+236},{bed_top-54} {bx+262},{bed_top-26} L1134,{bed_top-12} '
+               f'Q1146,{bed_top+40} 1138,{bed_top+92} Z" fill="#2a3b4e"/>'
+               f'<path d="M{bx+80},{bed_top-36} q60,-26 120,-22 M{bx+200},{bed_top-34} q40,-4 70,18 M{bx+30},{bed_top+40} q20,-40 36,-66" stroke="#1e2b3a" stroke-width="5" fill="none"/>'
+               f'<path d="M{bx},{bed_top+92} C{bx-22},{bed_top+40} {bx-8},{bed_top-36} {bx+34},{bed_top-58}" stroke="#3a5068" stroke-width="4" fill="none"/></g>')
     bg = kamar_bg() + pintu_celah()
-    scene = bg + bed + fig + blanket + hand_over + darkmask(900, 600, 120, 1400, op=0.72)
-    return 'pose-03-dimas-berbaring-terbangun', scene, fig + blanket + hand_over, J, ('POSE 03 — DIMAS BERBARING, SETENGAH BANGUN', 'Scene 1 · rig diputar -90° di layer root (pivot pinggul), bertumpu siku kiri, tangan kanan mencengkeram selimut · animasi: mata buka 3f, torso angkat 8°')
+    scene = bg + bed + head_sh + fig + blanket + hand_over + darkmask(900, 600, 120, 1400, op=0.72)
+    return 'pose-03-dimas-berbaring-terbangun', scene, head_sh + fig + blanket + hand_over, J, ('POSE 03 — DIMAS BERBARING, SETENGAH BANGUN', 'Scene 1 · rig diputar -90° di layer root (pivot pinggul), pas di kasur latar, bertumpu siku kiri, tangan kanan mencengkeram selimut · animasi: mata buka 3f, torso angkat 8°')
 
 def p04_selimut():
-    """Dimas duduk meringkuk di bawah selimut sampai dagu; hanya kepala + dua tangan mencengkeram tepi selimut."""
+    """Dimas duduk meringkuk, selimut ditarik menutup kepala seperti tudung (sesuai naskah); hanya wajah + dua tangan mencengkeram tepi selimut.
+    Lengan TIDAK digambar (di bawah selimut) -> tidak ada garis lengan menembus selimut. Selimut selebar bahu yang meringkuk, bukan kubah raksasa."""
     cx, seat = 840, 850
-    P = dict(seat_y=seat, hideLegs=True, torso_ang=0, shrug=10, wristL=(cx - 74, seat - 136), wristR=(cx + 76, seat - 132), bendL=1, bendR=-1,
+    P = dict(seat_y=seat, hideLegs=True, torso_ang=0, shrug=10, wristL=(cx - 34, seat - 196), wristR=(cx + 38, seat - 192), bendL=1, bendR=-1,
              handL='fist', handR='fist', hand_angL=162, hand_angR=-162, head_tilt=0, head_turn=0.15, gaze=(0.2, -0.2), expr='panik')
     parts, J, order = figure(cx, 1000, 560, 'dimas', P, pfx='dimas', shadow=False)
+    hx, hy = J['head']; hs = J['hs']   # skala kepala
+    fw, fh = 95 * hs, 150 * hs
     neck_y = J['neck'][1]
+    body = (f'M{cx-205},{seat+84} C{cx-210},{seat-40} {cx-170},{neck_y+30} {cx-110},{neck_y+6} '
+            f'C{hx-fw*1.5:.0f},{hy+fh*0.4:.0f} {hx-fw*1.55:.0f},{hy-fh*1.25:.0f} {hx:.0f},{hy-fh*1.32:.0f} '
+            f'C{hx+fw*1.55:.0f},{hy-fh*1.25:.0f} {hx+fw*1.5:.0f},{hy+fh*0.4:.0f} {cx+110},{neck_y+6} '
+            f'C{cx+170},{neck_y+30} {cx+210},{seat-40} {cx+205},{seat+84} Q{cx+100},{seat+70} {cx},{seat+90} Q{cx-100},{seat+70} {cx-205},{seat+84} Z')
+    hole = (f'M{hx:.0f},{hy-fh*0.78:.0f} C{hx+fw*1.02:.0f},{hy-fh*0.78:.0f} {hx+fw*1.05:.0f},{hy+fh*0.55:.0f} {hx:.0f},{hy+fh*0.98:.0f} '
+            f'C{hx-fw*1.05:.0f},{hy+fh*0.55:.0f} {hx-fw*1.02:.0f},{hy-fh*0.78:.0f} {hx:.0f},{hy-fh*0.78:.0f} Z')
     blanket = (f'<g id="dimas-blanket" data-part="blanket" data-pivot="{cx},{neck_y+20:.0f}">'
-               f'<path d="M{cx-250},{seat+110} C{cx-250},{seat-60} {cx-200},{neck_y-10} {cx-60},{neck_y+8} Q{cx},{neck_y+30} {cx+64},{neck_y+8} '
-               f'C{cx+200},{neck_y-10} {cx+250},{seat-60} {cx+250},{seat+110} Z" fill="#2a3b4e"/>'
-               f'<path d="M{cx-200},{seat-60} q40,-80 60,-180 M{cx+170},{seat-40} q-30,-90 -40,-190 M{cx-40},{seat+40} q10,-120 -10,-220" stroke="#1e2b3a" stroke-width="5" fill="none"/>'
-               f'<path d="M{cx-250},{seat+110} C{cx-250},{seat-60} {cx-200},{neck_y-10} {cx-60},{neck_y+8} Q{cx},{neck_y+30} {cx+64},{neck_y+8} C{cx+200},{neck_y-10} {cx+250},{seat-60} {cx+250},{seat+110}" stroke="#3a5068" stroke-width="4" fill="none"/>'
+               f'<path d="{body} {hole}" fill="#2a3b4e" fill-rule="evenodd"/>'
+               f'<path d="{hole}" fill="none" stroke="#1a2533" stroke-width="10" opacity="0.8"/>'
+               f'<path d="M{cx-150},{seat-40} q30,-70 40,-150 M{cx+140},{seat-30} q-24,-80 -30,-160 M{cx-30},{seat+50} q10,-100 -6,-190 '
+               f'M{hx-fw*1.2:.0f},{hy-fh*0.2:.0f} q-10,{fh*0.6:.0f} {-30},{fh*1.1:.0f} M{hx+fw*1.2:.0f},{hy-fh*0.2:.0f} q10,{fh*0.6:.0f} 30,{fh*1.1:.0f}" stroke="#1e2b3a" stroke-width="5" fill="none"/>'
+               f'<path d="M{hx-fw*1.42:.0f},{hy+fh*0.1:.0f} C{hx-fw*1.55:.0f},{hy-fh*1.25:.0f} {hx-fw*0.4:.0f},{hy-fh*1.34:.0f} {hx:.0f},{hy-fh*1.32:.0f}" stroke="#3a5068" stroke-width="4" fill="none"/>'
                f'</g>')
     over = J['hand_svg_L'].replace('id="dimas-hand-L"', 'id="dimas-hand-L-over"') + J['hand_svg_R'].replace('id="dimas-hand-R"', 'id="dimas-hand-R-over"')
-    fig = compose(parts, [k for k in order if k != 'head']) + blanket + over + parts['head']
+    folds = ''.join(f'<path d="M{w[0]-46:.0f},{w[1]+4:.0f} Q{w[0]:.0f},{w[1]-14:.0f} {w[0]+46:.0f},{w[1]+4:.0f} Q{w[0]+40:.0f},{w[1]+30:.0f} {w[0]:.0f},{w[1]+34:.0f} Q{w[0]-40:.0f},{w[1]+30:.0f} {w[0]-46:.0f},{w[1]+4:.0f} Z" '
+                    f'fill="#2f4258" stroke="#1a2533" stroke-width="4"/>' for w in (J['wrL'], J['wrR']))
+    fig = compose(parts, [k for k in order if k not in ('head', 'arm-L', 'arm-R')]) + parts['head'] + blanket + over + f'<g id="dimas-blanket-folds" data-part="blanket">{folds}</g>'
     bg = kamar_bg() + pintu_celah() + kasur(540, seat - 6, 600)
     scene = bg + fig + darkmask(1000, 640, 80, 1300, op=0.74)
-    return 'pose-04-dimas-bawah-selimut', scene, fig, J, ('POSE 04 — DIMAS DI BAWAH SELIMUT', 'Scene 6 · selimut sampai dagu, dua tangan mengepal di tepi selimut (layer hand di ATAS blanket) · animasi: gemetar 1px, mata melirik ke pintu')
+    return 'pose-04-dimas-bawah-selimut', scene, fig, J, ('POSE 04 — DIMAS DI BAWAH SELIMUT', 'Scene 6 · selimut ditarik menutup kepala (tudung), dua tangan mengepal di tepi selimut (layer hand di ATAS blanket) · animasi: gemetar 1px, mata melirik ke pintu')
 
 def p05_ponsel():
     """Dimas duduk, memegang ponsel dua tangan di dada; cahaya biru dari layar ke wajah."""
     cx, seat = 840, 836
-    P = dict(seat_y=seat, thigh_len=0.42, legL=(-14, -3), legR=(14, 3), wristL=(cx - 36, seat - 96), wristR=(cx + 44, seat - 92), bendL=1, bendR=-1,
-             handL='phone', handR='phone', hand_angL=-30, hand_angR=30, torso_ang=0, shrug=4, head_tilt=6, gaze=(0, 0.7), expr='cemas')
+    P = dict(seat_y=seat, thigh_len=0.34, shin_len=0.62, legL=(-26, -4), legR=(26, 4), wristL=(cx - 30, seat - 104), wristR=(cx + 38, seat - 100), bendL=1, bendR=-1,
+             armlenL=(0.92, 0.5), armlenR=(0.92, 0.5),   # siku turun rapat ke rusuk, lengan bawah naik ke ponsel (dulu siku melebar)
+             handL='phone', handR='phone', hand_angL=155, hand_angR=-155, torso_ang=0, shrug=4, head_tilt=6, gaze=(0, 0.7), expr='cemas')
     parts, J, order = figure(cx, 1000, 560, 'dimas', P, pfx='dimas', shadow=False)
     ph = f'<g id="dimas-prop-phone" data-part="prop" data-pivot="{cx+4},{seat-118}">{phone(cx + 4, seat - 118, 1.25, 4, glow=True)}{glow(cx + 4, seat - 118, 90, "#9fc3e8", 0.35)}</g>'
-    over = J['hand_svg_L'].replace('id="dimas-hand-L"', 'id="dimas-hand-L-over"') + J['hand_svg_R'].replace('id="dimas-hand-R"', 'id="dimas-hand-R-over"')
-    fig = compose(parts, [k for k in order if k not in ('head',)]) + ph + over + parts['head']
+    skin = '#c79b76'
+    # jari di depan tepi ponsel (ibu jari kiri-kanan) -> terbaca menggenggam, bukan ponsel melayang di antara dua telapak
+    thumbs = (f'<g id="dimas-hand-R-over" data-part="hand">'
+              f'<rect x="{cx-26}" y="{seat-126}" width="14" height="34" rx="7" fill="{skin}" transform="rotate(-12 {cx-19} {seat-109})"/>'
+              f'<rect x="{cx+20}" y="{seat-124}" width="14" height="34" rx="7" fill="{skin}" transform="rotate(12 {cx+27} {seat-107})"/>'
+              f'<path d="M{cx-26},{seat-96} q7,6 14,0 M{cx+20},{seat-94} q7,6 14,0" stroke="#96684a" stroke-width="2" fill="none" opacity="0.6"/></g>')
+    fig = compose(parts, [k for k in order if k not in ('head',)]) + ph + thumbs + parts['head']
     # cahaya biru di wajah (overlay lembut)
-    face_glow = glow(J['head'][0], J['head'][1] + 30, 110, '#9fc3e8', 0.22)
+    face_glow = glow(J['head'][0], J['head'][1] + 40, 120, '#9fc3e8', 0.3)
+    fig = seat_dent(cx, seat) + fig
     bg = kamar_bg() + pintu_celah() + kasur(540, seat - 6, 600)
     scene = bg + fig + face_glow + darkmask(cx, seat - 160, 140, 1300, op=0.76)
     return 'pose-05-dimas-memegang-ponsel', scene, fig, J, ('POSE 05 — DIMAS MEMEGANG PONSEL', 'Scene 3/6 · dua tangan, layar menyala biru ke wajah, kepala menunduk · animasi: ibu jari mengetik (hand-R rotate ±4°), flicker layar')
@@ -165,10 +195,11 @@ def p06_ibu_telepon():
     """Ibu memegang telepon (gagang ponsel di telinga), tangan kiri memegang siku; ruang tamu desa."""
     cx, fy = 760, 1000
     hgt = 620; s = hgt / 770
-    P = dict(hip_dx=-6, sh_tilt=3, legL=(-5, 0), legR=(6, 1), armR=(8, -174), armlenR=(0.62, 1.0), handR='grip', hand_angR=-168,
-             wristL=(cx + 22 * s, fy - 376 * s), bendL=1, handL='relaxed', hand_angL=70, head_tilt=5, expr='cemas')
+    # tangan kanan ke telinga lewat IK: siku turun rapat ke badan, lengan bawah naik miring ke pipi (dulu satu tabung lurus vertikal)
+    P = dict(hip_dx=-6, sh_tilt=3, legL=(-5, 0), legR=(6, 1), armR=(20, -176), armlenR=(0.6, 1.2), handR='grip', hand_angR=180,
+             wristL=(cx + 6 * s, fy - 392 * s), bendL=1, handL='relaxed', hand_angL=80, head_tilt=8, expr='cemas')
     parts, J, order = figure(cx, fy, hgt, 'ibu', P, pfx='ibu')
-    ph = f'<g id="ibu-prop-phone" data-part="prop">{in_hand(J["wrR"], J["hand_ang_R"], phone(2, 38 * s, 1.0 * s, 0, glow=False), flip=-1)}</g>'
+    ph = f'<g id="ibu-prop-phone" data-part="prop">{in_hand(J["wrR"], J["hand_ang_R"], phone(-12, 44 * s, 1.15 * s, 0, glow=False), flip=-1)}</g>'
     fig = compose(parts, order) + ph + J['hand_svg_R'].replace('id="ibu-hand-R"', 'id="ibu-hand-R-over"')
     # latar: dinding rumah desa, lampu kuning redup, jendela gelap
     bg = (f'<rect width="{W}" height="760" fill="#3a3326"/>' + f'<rect y="760" width="{W}" height="320" fill="#201c15"/>' +

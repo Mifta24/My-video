@@ -285,21 +285,24 @@ def bust(cx, cy, s, ckey, ekey, rim=True, shoulders=True):
         if ch['outfit'] == 'kaos_jaket':
             out.append(f'<path d="M{cx-52*s},{cy+142*s} L{cx},{cy+265*s} L{cx+52*s},{cy+142*s} Q{cx},{cy+132*s} {cx-52*s},{cy+142*s} Z" fill="{ch["top"]}"/>')
     # leher
-    out.append(rr(cx-24*s, cy+100*s, 48*s, 90*s if not shoulders else 56*s, 14*s, skin))
-    out.append(f'<ellipse cx="{cx}" cy="{cy+128*s}" rx="{30*s}" ry="{16*s}" fill="{sh}" opacity="0.75"/>')
+    # leher tebal melebar ke bahu (dulu 48px: kepala terlihat seperti ditempel)
+    _nb = cy + (190 if not shoulders else 160) * s
+    out.append(f'<path d="M{cx-40*s},{cy+96*s} L{cx+40*s},{cy+96*s} L{cx+42*s},{_nb-30*s} Q{cx+46*s},{_nb-4*s} {cx+70*s},{_nb} '
+               f'L{cx-70*s},{_nb} Q{cx-46*s},{_nb-4*s} {cx-42*s},{_nb-30*s} Z" fill="{skin}"/>')
+    out.append(f'<ellipse cx="{cx}" cy="{cy+110*s}" rx="{38*s}" ry="{12*s}" fill="{sh}" opacity="0.38"/>')
     # telinga (sembunyikan kalau jilbab)
     if ch['hairstyle'] != 'jilbab':
         for sx in (-1, 1):
             out.append(f'<ellipse cx="{cx+97*s*sx}" cy="{cy+2*s}" rx="{14*s}" ry="{24*s}" fill="{skin}"/>')
     # wajah
     face = (f'M{cx},{cy-150*s} C{cx+72*s},{cy-150*s} {cx+95*s},{cy-92*s} {cx+95*s},{cy-18*s} '
-            f'C{cx+95*s},{cy+48*s} {cx+60*s},{cy+106*s} {cx},{cy+150*s} '
-            f'C{cx-60*s},{cy+106*s} {cx-95*s},{cy+48*s} {cx-95*s},{cy-18*s} '
+            f'C{cx+95*s},{cy+64*s} {cx+58*s},{cy+146*s} {cx},{cy+150*s} '
+            f'C{cx-58*s},{cy+146*s} {cx-95*s},{cy+64*s} {cx-95*s},{cy-18*s} '
             f'C{cx-95*s},{cy-92*s} {cx-72*s},{cy-150*s} {cx},{cy-150*s} Z')
     out.append(f'<path d="{face}" fill="{skin}"/>')
     # cel shadow sisi kanan wajah
     out.append(f'<path d="M{cx+30*s},{cy-146*s} C{cx+86*s},{cy-128*s} {cx+95*s},{cy-60*s} {cx+95*s},{cy-18*s} '
-               f'C{cx+95*s},{cy+48*s} {cx+60*s},{cy+106*s} {cx},{cy+150*s} '
+               f'C{cx+95*s},{cy+64*s} {cx+58*s},{cy+146*s} {cx},{cy+150*s} '
                f'C{cx+26*s},{cy+92*s} {cx+48*s},{cy+10*s} {cx+30*s},{cy-146*s} Z" '
                f'fill="#000" opacity="{0.10 if ch.get("soft") else 0.18}"/>')
     # mata
@@ -363,8 +366,8 @@ def bust(cx, cy, s, ckey, ekey, rim=True, shoulders=True):
     out.append(_hair(cx, cy, s, ch))
     # rim light kiri (sinematik)
     if rim and not ch.get('soft'):
-        out.append(f'<path d="M{cx-95*s},{cy-18*s} C{cx-95*s},{cy+48*s} {cx-60*s},{cy+106*s} {cx},{cy+150*s}" '
-                   f'stroke="{PAL["steel"]}" stroke-width="{5*s}" fill="none" opacity="0.8"/>')
+        out.append(f'<path d="M{cx-95*s},{cy-18*s} C{cx-95*s},{cy+64*s} {cx-58*s},{cy+146*s} {cx},{cy+150*s}" '
+                   f'stroke="{PAL["steel"]}" stroke-width="{3*s}" fill="none" opacity="0.35"/>')
     return ''.join(out)
 
 def full_body(cx, fy, hgt, ckey, ekey='netral'):

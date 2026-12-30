@@ -11,6 +11,23 @@ SRC = os.path.join(HERE, 'src')
 os.makedirs(SRC, exist_ok=True)
 
 
+def rig_seated(cx, seat, ckey, expr, hgt, turn=0.0, fy=982):
+    """Tokoh duduk di kursi: rig rigkit (pangkuan, lutut menekuk, tangan bertumpu di paha)."""
+    from rigkit import figure, compose
+    s = hgt / 770
+    # lutut dibuka (paha terlihat memendek ke arah kamera), telapak tangan bertumpu di lutut dengan siku menekuk keluar
+    P = dict(seat_y=seat, thigh_len=0.40, shin_len=0.62, legL=(-38, -6), legR=(38, 6),
+             wristL=(cx - 62 * s, seat + 34 * s), wristR=(cx + 62 * s, seat + 36 * s), bendL=1, bendR=-1,
+             armlenL=(0.9, 0.8), armlenR=(0.9, 0.8),
+             handL='flat', handR='flat', hand_angL=8, hand_angR=-8, hand_syL=0.7, hand_syR=0.7,
+             head_turn=turn, gaze=(turn * 0.6, 0), expr=expr)
+    parts, J, order = figure(cx, fy, hgt, ckey, P)
+    # panjang tulang kering dihitung supaya telapak tepat menapak lantai (dulu kaki menggantung di atas lantai)
+    P['shin_len'] = (fy - 22 * s - J['kneeL'][1]) / (160 * s)
+    parts, J, order = figure(cx, fy, hgt, ckey, P)
+    return compose(parts, order)
+
+
 def caption(judul, sub, x0=60):
     w1 = oswald(0, 0, judul, 32, PAL['bone'], tracking=3)[1]
     w2 = label(0, 0, sub, 21, PAL['fog'])[1]
@@ -377,8 +394,9 @@ def f_ratna():
                 rr(x - 124, 816, 18, 160, 3, '#33281c') + rr(x + 106, 816, 18, 160, 3, '#33281c'))
     b.append(kursi(380)); b.append(kursi(1540))
     b.append(f'<ellipse cx="380" cy="980" rx="170" ry="14" fill="#000" opacity="0.4"/><ellipse cx="1540" cy="980" rx="170" ry="14" fill="#000" opacity="0.4"/>')
-    b.append(seated(380, 800, 0.78, 'dimas', 'cemas', floor_y=982))
-    b.append(seated(1540, 800, 0.74, 'ratna', 'serius', floor_y=982))
+    # duduk pakai rig lengkap (paha, lutut, tangan di pangkuan) — dulu seated() berdiri kaku di depan kursi
+    b.append(rig_seated(380, 790, 'dimas', 'cemas', 640, turn=0.35))
+    b.append(rig_seated(1540, 790, 'ratna', 'serius', 610, turn=-0.35))
     b.append(f'<ellipse cx="960" cy="990" rx="380" ry="16" fill="#000" opacity="0.4"/>')
     b.append(f'<path d="M660,770 L1260,770 L1300,804 L620,804 Z" fill="#5a4632"/>')
     b.append(rr(620, 800, 680, 30, 6, '#4a3a28'))
