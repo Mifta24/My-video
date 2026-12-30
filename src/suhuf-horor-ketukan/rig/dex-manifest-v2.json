@@ -1,0 +1,1284 @@
+{
+  "project": "Jangan Pernah Menjawab Ketukan Pintu Jam 3 Pagi",
+  "channel": "Suhuf Pengetahuan",
+  "version": "karakter-pose-v2",
+  "created": "2026-12-30T07:39:26Z",
+  "basis_v1": "/home/hermes/.hermes/profiles/dex/outputs/horor-ketukan-jam-3",
+  "script": "/home/hermes/.hermes/profiles/don/outputs/Horor-Ketukan-Jam-3-Pagi-V2.md",
+  "style": "ilustrasi vektor sinematik gelap, cel-shading 2 tone, cahaya dari kiri (gaya DIKUNCI, sama dengan V1)",
+  "perubahan_v2": [
+    "rig berlayer: bahu/siku/pergelangan, kaki paha/betis, kontraposto (hip_dx, hip_tilt, sh_tilt)",
+    "tangan vektor 6 bentuk menggantikan bulatan",
+    "daster Ratna: kerah, kancing, lengan pendek, motif di-clip ke rok",
+    "ekspresi baru: ramah/bingung (Rian), datar/serius (Ratna), hangat/cemas (Ibu)",
+    "frame-02-lorong: bidang kering = beton matte terang di lantai basah gelap berkilap + inset detail 2x",
+    "6 pose kunci berlayer SVG untuk Remotion"
+  ],
+  "tetap_dipakai_dari_v1": [
+    "frame-01, 03, 04, 05",
+    "insert-01..05 (termasuk insert-04-lantai-kering untuk adegan lorong)",
+    "style-guide.png"
+  ],
+  "resolution": "1920x1080",
+  "renderer": "SVG -> Chromium headless (template/render.py)",
+  "build": [
+    "template/build_chars.py",
+    "template/build_poses.py",
+    "template/build_frames.py lorong",
+    "template/make_manifest.py"
+  ],
+  "fonts": "Oswald + Inter (OFL), template/fonts/",
+  "thumbnail": "BELUM (menunggu video & Gerbang 3)",
+  "aturan": "makhluk tidak pernah diperlihatkan; tanpa gore; wajah fiktif",
+  "struktur_layer": {
+    "konvensi": "Setiap bagian tubuh = <g id=\"{karakter}-{part}\" data-part=\"{part}\" data-pivot=\"x,y\"> dalam koordinat kanvas 1920x1080 (sama dengan PNG). Putar bagian dengan transform-origin = data-pivot. Sudut rig: derajat, 0 = ke bawah layar, + = searah jarum jam.",
+    "hirarki": [
+      "root (hanya pose berbaring: rotate -90 di pivot pinggul)",
+      "shadow",
+      "leg-L > shin-L > foot-L",
+      "leg-R > shin-R > foot-R",
+      "pelvis",
+      "skirt (daster/gamis)",
+      "torso",
+      "arm-L > forearm-L > hand-L",
+      "arm-R > forearm-R > hand-R",
+      "head (pivot = pangkal leher; berisi wajah+rambut)",
+      "prop (ponsel/kunci/helm) — ditempel ke pergelangan via in_hand(), ikut hand-*",
+      "blanket (pose 03/04) — layer terpisah di atas badan",
+      "hand-R-over (pose 03): duplikat tangan kanan di atas selimut"
+    ],
+    "urutan_gambar_default": [
+      "shadow",
+      "leg-L",
+      "leg-R",
+      "pelvis",
+      "skirt",
+      "torso",
+      "arm-L",
+      "arm-R",
+      "head"
+    ],
+    "sendi_json": "field \"joints\" tiap pose: neck, shL/shR (bahu), elL/elR (siku), wrL/wrR (pergelangan), hip, kneeL/R, ankL/R, head (pusat kepala)",
+    "tangan": "6 bentuk tangan (relaxed, fist, open, grip, pinch, phone, flat) di rigkit.hand_local(); dirender lokal di pergelangan, flip via scale(-1 1)",
+    "file": "svg-layers/pose-*.svg = figur + properti saja (latar transparan), viewBox 0 0 1920 1080",
+    "sumber": "template/rigkit.py (rig), template/build_chars.py (lembar), template/build_poses.py (pose kunci), template/build_frames.py (frame lorong V2)"
+  },
+  "qa": "qa/contact-sheet-640.png",
+  "count": 12,
+  "items": [
+    {
+      "file": "char-dimas.png",
+      "group": "karakter",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 857385
+    },
+    {
+      "file": "char-fajar.png",
+      "group": "karakter",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1032016
+    },
+    {
+      "file": "char-ibu.png",
+      "group": "karakter",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 787817
+    },
+    {
+      "file": "char-ratna.png",
+      "group": "karakter",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 789402
+    },
+    {
+      "file": "char-rian.png",
+      "group": "karakter",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 778948
+    },
+    {
+      "file": "frame-02-lorong.png",
+      "group": "style_frame",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1311560
+    },
+    {
+      "file": "pose-01-dimas-duduk-kasur.png",
+      "group": "pose_kunci",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1330914,
+      "svg_layers": "svg-layers/pose-01-dimas-duduk-kasur.svg",
+      "judul": "POSE 01 — DIMAS DUDUK DI TEPI KASUR, MENOLEH KE PINTU",
+      "catatan_animasi": "Scene 1/4 · bahu naik (tegang), tangan menekan kasur, kepala menoleh 75% · animasi: head turn + napas (torso 1-2px)",
+      "joints": {
+        "neck": [
+          846.2,
+          641.2
+        ],
+        "shL": [
+          787.9,
+          642.8
+        ],
+        "shR": [
+          904.1,
+          651.2
+        ],
+        "elL": [
+          747.9,
+          744.3
+        ],
+        "elR": [
+          948.9,
+          750.7
+        ],
+        "wrL": [
+          725.8,
+          836.2
+        ],
+        "wrR": [
+          964,
+          844
+        ],
+        "hip": [
+          840.0,
+          818.5
+        ],
+        "kneeL": [
+          801.0,
+          871.4
+        ],
+        "kneeR": [
+          879.0,
+          871.4
+        ],
+        "ankL": [
+          794.9,
+          987.6
+        ],
+        "ankR": [
+          885.1,
+          987.6
+        ],
+        "head": [
+          848.9,
+          564.9
+        ]
+      },
+      "layers": [
+        {
+          "id": "dimas-leg-L",
+          "depth": 0,
+          "pivot": [
+            815.3,
+            821.5
+          ]
+        },
+        {
+          "id": "dimas-shin-L",
+          "depth": 1,
+          "pivot": [
+            801.0,
+            871.4
+          ]
+        },
+        {
+          "id": "dimas-foot-L",
+          "depth": 2,
+          "pivot": [
+            794.9,
+            987.6
+          ]
+        },
+        {
+          "id": "dimas-leg-R",
+          "depth": 0,
+          "pivot": [
+            864.7,
+            821.5
+          ]
+        },
+        {
+          "id": "dimas-shin-R",
+          "depth": 1,
+          "pivot": [
+            879.0,
+            871.4
+          ]
+        },
+        {
+          "id": "dimas-foot-R",
+          "depth": 2,
+          "pivot": [
+            885.1,
+            987.6
+          ]
+        },
+        {
+          "id": "dimas-pelvis",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            818.5
+          ]
+        },
+        {
+          "id": "dimas-torso",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            818.5
+          ]
+        },
+        {
+          "id": "dimas-arm-L",
+          "depth": 0,
+          "pivot": [
+            787.9,
+            642.8
+          ]
+        },
+        {
+          "id": "dimas-forearm-L",
+          "depth": 1,
+          "pivot": [
+            747.9,
+            744.3
+          ]
+        },
+        {
+          "id": "dimas-hand-L",
+          "depth": 2,
+          "pivot": [
+            725.8,
+            836.2
+          ]
+        },
+        {
+          "id": "dimas-arm-R",
+          "depth": 0,
+          "pivot": [
+            904.1,
+            651.2
+          ]
+        },
+        {
+          "id": "dimas-forearm-R",
+          "depth": 1,
+          "pivot": [
+            948.9,
+            750.7
+          ]
+        },
+        {
+          "id": "dimas-hand-R",
+          "depth": 2,
+          "pivot": [
+            964.0,
+            844.0
+          ]
+        },
+        {
+          "id": "dimas-head",
+          "depth": 0,
+          "pivot": [
+            846.2,
+            641.2
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pose-02-dimas-tangan-gagang.png",
+      "group": "pose_kunci",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1232429,
+      "svg_layers": "svg-layers/pose-02-dimas-tangan-gagang.svg",
+      "judul": "POSE 02 — DIMAS, TANGAN DI GAGANG PINTU",
+      "catatan_animasi": "Scene 4/6 · berdiri di bidang pintu, berat di kaki kanan, badan condong; tangan kiri mengepal di dada · animasi: gemetar hand-R 1px/2f",
+      "joints": {
+        "neck": [
+          1370.5,
+          413.3
+        ],
+        "shL": [
+          1321.4,
+          412.0
+        ],
+        "shR": [
+          1417.2,
+          431.6
+        ],
+        "elL": [
+          1264.5,
+          483.7
+        ],
+        "elR": [
+          1386.7,
+          517.9
+        ],
+        "wrL": [
+          1342,
+          466.8
+        ],
+        "wrR": [
+          1466.0,
+          514.6
+        ],
+        "hip": [
+          1349.8,
+          560.8
+        ],
+        "kneeL": [
+          1303.9,
+          660.9
+        ],
+        "kneeR": [
+          1381.4,
+          669.5
+        ],
+        "ankL": [
+          1293.7,
+          758.0
+        ],
+        "ankR": [
+          1384.8,
+          767.1
+        ],
+        "head": [
+          1379.4,
+          349.9
+        ]
+      },
+      "layers": [
+        {
+          "id": "dimas-shadow",
+          "depth": 0,
+          "pivot": [
+            1340.0,
+            772.0
+          ]
+        },
+        {
+          "id": "dimas-leg-L",
+          "depth": 0,
+          "pivot": [
+            1329.0,
+            560.2
+          ]
+        },
+        {
+          "id": "dimas-shin-L",
+          "depth": 1,
+          "pivot": [
+            1303.9,
+            660.9
+          ]
+        },
+        {
+          "id": "dimas-foot-L",
+          "depth": 2,
+          "pivot": [
+            1293.7,
+            758.0
+          ]
+        },
+        {
+          "id": "dimas-leg-R",
+          "depth": 0,
+          "pivot": [
+            1370.5,
+            566.3
+          ]
+        },
+        {
+          "id": "dimas-shin-R",
+          "depth": 1,
+          "pivot": [
+            1381.4,
+            669.5
+          ]
+        },
+        {
+          "id": "dimas-foot-R",
+          "depth": 2,
+          "pivot": [
+            1384.8,
+            767.1
+          ]
+        },
+        {
+          "id": "dimas-pelvis",
+          "depth": 0,
+          "pivot": [
+            1349.8,
+            560.8
+          ]
+        },
+        {
+          "id": "dimas-torso",
+          "depth": 0,
+          "pivot": [
+            1349.8,
+            560.8
+          ]
+        },
+        {
+          "id": "dimas-arm-L",
+          "depth": 0,
+          "pivot": [
+            1321.4,
+            412.0
+          ]
+        },
+        {
+          "id": "dimas-forearm-L",
+          "depth": 1,
+          "pivot": [
+            1264.5,
+            483.7
+          ]
+        },
+        {
+          "id": "dimas-hand-L",
+          "depth": 2,
+          "pivot": [
+            1342.0,
+            466.8
+          ]
+        },
+        {
+          "id": "dimas-arm-R",
+          "depth": 0,
+          "pivot": [
+            1417.2,
+            431.6
+          ]
+        },
+        {
+          "id": "dimas-forearm-R",
+          "depth": 1,
+          "pivot": [
+            1386.7,
+            517.9
+          ]
+        },
+        {
+          "id": "dimas-hand-R",
+          "depth": 2,
+          "pivot": [
+            1466.0,
+            514.6
+          ]
+        },
+        {
+          "id": "dimas-head",
+          "depth": 0,
+          "pivot": [
+            1370.5,
+            413.3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pose-03-dimas-berbaring-terbangun.png",
+      "group": "pose_kunci",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1350039,
+      "svg_layers": "svg-layers/pose-03-dimas-berbaring-terbangun.svg",
+      "judul": "POSE 03 — DIMAS BERBARING, SETENGAH BANGUN",
+      "catatan_animasi": "Scene 1 · rig diputar -90° di layer root (pivot pinggul), bertumpu siku kiri, tangan kanan mencengkeram selimut · animasi: mata buka 3f, torso angkat 8°",
+      "joints": {
+        "neck": [
+          742.4,
+          623.7
+        ],
+        "shL": [
+          715.3,
+          680.6
+        ],
+        "shR": [
+          785.0,
+          577.2
+        ],
+        "elL": [
+          614.0,
+          739.0
+        ],
+        "elR": [
+          839.9,
+          680.4
+        ],
+        "wrL": [
+          512.8,
+          735.5
+        ],
+        "wrR": [
+          940.9,
+          673.4
+        ],
+        "hip": [
+          900.0,
+          730.0
+        ],
+        "kneeL": [
+          1025.9,
+          706.9
+        ],
+        "kneeR": [
+          1017.8,
+          637.3
+        ],
+        "ankL": [
+          1133.9,
+          769.2
+        ],
+        "ankR": [
+          1129.9,
+          691.9
+        ],
+        "head": [
+          688.8,
+          587.5
+        ]
+      },
+      "layers": [
+        {
+          "id": "dimas-root",
+          "depth": 0,
+          "pivot": [
+            900.0,
+            730.0
+          ]
+        },
+        {
+          "id": "dimas-leg-L",
+          "depth": 1,
+          "pivot": [
+            873.5,
+            733.1
+          ]
+        },
+        {
+          "id": "dimas-shin-L",
+          "depth": 2,
+          "pivot": [
+            923.1,
+            855.9
+          ]
+        },
+        {
+          "id": "dimas-foot-L",
+          "depth": 3,
+          "pivot": [
+            860.8,
+            963.9
+          ]
+        },
+        {
+          "id": "dimas-leg-R",
+          "depth": 1,
+          "pivot": [
+            926.5,
+            733.1
+          ]
+        },
+        {
+          "id": "dimas-shin-R",
+          "depth": 2,
+          "pivot": [
+            992.7,
+            847.8
+          ]
+        },
+        {
+          "id": "dimas-foot-R",
+          "depth": 3,
+          "pivot": [
+            938.1,
+            959.9
+          ]
+        },
+        {
+          "id": "dimas-pelvis",
+          "depth": 1,
+          "pivot": [
+            900.0,
+            730.0
+          ]
+        },
+        {
+          "id": "dimas-torso",
+          "depth": 1,
+          "pivot": [
+            900.0,
+            730.0
+          ]
+        },
+        {
+          "id": "dimas-arm-L",
+          "depth": 1,
+          "pivot": [
+            949.4,
+            545.3
+          ]
+        },
+        {
+          "id": "dimas-forearm-L",
+          "depth": 2,
+          "pivot": [
+            891.0,
+            444.0
+          ]
+        },
+        {
+          "id": "dimas-hand-L",
+          "depth": 3,
+          "pivot": [
+            894.5,
+            342.8
+          ]
+        },
+        {
+          "id": "dimas-arm-R",
+          "depth": 1,
+          "pivot": [
+            1052.8,
+            615.0
+          ]
+        },
+        {
+          "id": "dimas-forearm-R",
+          "depth": 2,
+          "pivot": [
+            949.6,
+            669.9
+          ]
+        },
+        {
+          "id": "dimas-hand-R",
+          "depth": 3,
+          "pivot": [
+            956.6,
+            770.9
+          ]
+        },
+        {
+          "id": "dimas-head",
+          "depth": 1,
+          "pivot": [
+            1006.3,
+            572.4
+          ]
+        },
+        {
+          "id": "dimas-blanket",
+          "depth": 0,
+          "pivot": [
+            860.0,
+            736.0
+          ]
+        },
+        {
+          "id": "dimas-hand-R-over-root",
+          "depth": 0,
+          "pivot": [
+            900.0,
+            730.0
+          ]
+        },
+        {
+          "id": "dimas-hand-R-over",
+          "depth": 1,
+          "pivot": [
+            956.6,
+            770.9
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pose-04-dimas-bawah-selimut.png",
+      "group": "pose_kunci",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1303573,
+      "svg_layers": "svg-layers/pose-04-dimas-bawah-selimut.svg",
+      "judul": "POSE 04 — DIMAS DI BAWAH SELIMUT",
+      "catatan_animasi": "Scene 6 · selimut sampai dagu, dua tangan mengepal di tepi selimut (layer hand di ATAS blanket) · animasi: gemetar 1px, mata melirik ke pintu",
+      "joints": {
+        "neck": [
+          840.0,
+          655.1
+        ],
+        "shL": [
+          781.8,
+          658.0
+        ],
+        "shR": [
+          898.2,
+          658.0
+        ],
+        "elL": [
+          676.1,
+          684.8
+        ],
+        "elR": [
+          1004.2,
+          683.9
+        ],
+        "wrL": [
+          766,
+          714
+        ],
+        "wrR": [
+          916,
+          718
+        ],
+        "hip": [
+          840.0,
+          832.5
+        ],
+        "kneeL": [
+          815.3,
+          959.1
+        ],
+        "kneeR": [
+          864.7,
+          959.1
+        ],
+        "ankL": [
+          815.3,
+          1075.5
+        ],
+        "ankR": [
+          864.7,
+          1075.5
+        ],
+        "head": [
+          840.0,
+          578.7
+        ]
+      },
+      "layers": [
+        {
+          "id": "dimas-pelvis",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            832.5
+          ]
+        },
+        {
+          "id": "dimas-torso",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            832.5
+          ]
+        },
+        {
+          "id": "dimas-arm-L",
+          "depth": 0,
+          "pivot": [
+            781.8,
+            658.0
+          ]
+        },
+        {
+          "id": "dimas-forearm-L",
+          "depth": 1,
+          "pivot": [
+            676.1,
+            684.8
+          ]
+        },
+        {
+          "id": "dimas-hand-L",
+          "depth": 2,
+          "pivot": [
+            766.0,
+            714.0
+          ]
+        },
+        {
+          "id": "dimas-arm-R",
+          "depth": 0,
+          "pivot": [
+            898.2,
+            658.0
+          ]
+        },
+        {
+          "id": "dimas-forearm-R",
+          "depth": 1,
+          "pivot": [
+            1004.2,
+            683.9
+          ]
+        },
+        {
+          "id": "dimas-hand-R",
+          "depth": 2,
+          "pivot": [
+            916.0,
+            718.0
+          ]
+        },
+        {
+          "id": "dimas-blanket",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            675.0
+          ]
+        },
+        {
+          "id": "dimas-hand-L-over",
+          "depth": 0,
+          "pivot": [
+            766.0,
+            714.0
+          ]
+        },
+        {
+          "id": "dimas-hand-R-over",
+          "depth": 0,
+          "pivot": [
+            916.0,
+            718.0
+          ]
+        },
+        {
+          "id": "dimas-head",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            655.1
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pose-05-dimas-memegang-ponsel.png",
+      "group": "pose_kunci",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1362458,
+      "svg_layers": "svg-layers/pose-05-dimas-memegang-ponsel.svg",
+      "judul": "POSE 05 — DIMAS MEMEGANG PONSEL",
+      "catatan_animasi": "Scene 3/6 · dua tangan, layar menyala biru ke wajah, kepala menunduk · animasi: ibu jari mengetik (hand-R rotate ±4°), flicker layar",
+      "joints": {
+        "neck": [
+          840.0,
+          641.1
+        ],
+        "shL": [
+          781.8,
+          648.4
+        ],
+        "shR": [
+          898.2,
+          648.4
+        ],
+        "elL": [
+          709.9,
+          730.4
+        ],
+        "elR": [
+          976.5,
+          724.3
+        ],
+        "wrL": [
+          804,
+          740
+        ],
+        "wrR": [
+          884,
+          744
+        ],
+        "hip": [
+          840.0,
+          818.5
+        ],
+        "kneeL": [
+          802.7,
+          871.8
+        ],
+        "kneeR": [
+          877.3,
+          871.8
+        ],
+        "ankL": [
+          796.6,
+          988.0
+        ],
+        "ankR": [
+          883.4,
+          988.0
+        ],
+        "head": [
+          840.0,
+          564.7
+        ]
+      },
+      "layers": [
+        {
+          "id": "dimas-leg-L",
+          "depth": 0,
+          "pivot": [
+            815.3,
+            821.5
+          ]
+        },
+        {
+          "id": "dimas-shin-L",
+          "depth": 1,
+          "pivot": [
+            802.7,
+            871.8
+          ]
+        },
+        {
+          "id": "dimas-foot-L",
+          "depth": 2,
+          "pivot": [
+            796.6,
+            988.0
+          ]
+        },
+        {
+          "id": "dimas-leg-R",
+          "depth": 0,
+          "pivot": [
+            864.7,
+            821.5
+          ]
+        },
+        {
+          "id": "dimas-shin-R",
+          "depth": 1,
+          "pivot": [
+            877.3,
+            871.8
+          ]
+        },
+        {
+          "id": "dimas-foot-R",
+          "depth": 2,
+          "pivot": [
+            883.4,
+            988.0
+          ]
+        },
+        {
+          "id": "dimas-pelvis",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            818.5
+          ]
+        },
+        {
+          "id": "dimas-torso",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            818.5
+          ]
+        },
+        {
+          "id": "dimas-arm-L",
+          "depth": 0,
+          "pivot": [
+            781.8,
+            648.4
+          ]
+        },
+        {
+          "id": "dimas-forearm-L",
+          "depth": 1,
+          "pivot": [
+            709.9,
+            730.4
+          ]
+        },
+        {
+          "id": "dimas-hand-L",
+          "depth": 2,
+          "pivot": [
+            804.0,
+            740.0
+          ]
+        },
+        {
+          "id": "dimas-arm-R",
+          "depth": 0,
+          "pivot": [
+            898.2,
+            648.4
+          ]
+        },
+        {
+          "id": "dimas-forearm-R",
+          "depth": 1,
+          "pivot": [
+            976.5,
+            724.3
+          ]
+        },
+        {
+          "id": "dimas-hand-R",
+          "depth": 2,
+          "pivot": [
+            884.0,
+            744.0
+          ]
+        },
+        {
+          "id": "dimas-prop-phone",
+          "depth": 0,
+          "pivot": [
+            844.0,
+            718.0
+          ]
+        },
+        {
+          "id": "dimas-hand-L-over",
+          "depth": 0,
+          "pivot": [
+            804.0,
+            740.0
+          ]
+        },
+        {
+          "id": "dimas-hand-R-over",
+          "depth": 0,
+          "pivot": [
+            884.0,
+            744.0
+          ]
+        },
+        {
+          "id": "dimas-head",
+          "depth": 0,
+          "pivot": [
+            840.0,
+            641.1
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pose-06-ibu-memegang-telepon.png",
+      "group": "pose_kunci",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 1338942,
+      "svg_layers": "svg-layers/pose-06-ibu-memegang-telepon.svg",
+      "judul": "POSE 06 — IBU MEMEGANG TELEPON",
+      "catatan_animasi": "Scene 4 · ponsel di telinga (tampak tepi), siku rapat ke badan, tangan kiri di perut · animasi: kepala miring ±3°, alis naik saat \"Mas?\"",
+      "joints": {
+        "neck": [
+          755.2,
+          524.9
+        ],
+        "shL": [
+          690.8,
+          538.6
+        ],
+        "shR": [
+          819.6,
+          533.8
+        ],
+        "elL": [
+          680.3,
+          658.9
+        ],
+        "elR": [
+          830.0,
+          607.9
+        ],
+        "wrL": [
+          777.7,
+          697.2
+        ],
+        "wrR": [
+          819.1,
+          503.8
+        ],
+        "hip": [
+          755.2,
+          721.4
+        ],
+        "kneeL": [
+          715.9,
+          861.0
+        ],
+        "kneeR": [
+          796.9,
+          860.8
+        ],
+        "ankL": [
+          715.9,
+          989.8
+        ],
+        "ankR": [
+          799.1,
+          989.6
+        ],
+        "head": [
+          755.2,
+          440.4
+        ]
+      },
+      "layers": [
+        {
+          "id": "ibu-shadow",
+          "depth": 0,
+          "pivot": [
+            760.0,
+            1000.0
+          ]
+        },
+        {
+          "id": "ibu-leg-L",
+          "depth": 0,
+          "pivot": [
+            727.8,
+            724.6
+          ]
+        },
+        {
+          "id": "ibu-shin-L",
+          "depth": 1,
+          "pivot": [
+            715.9,
+            861.0
+          ]
+        },
+        {
+          "id": "ibu-foot-L",
+          "depth": 2,
+          "pivot": [
+            715.9,
+            989.8
+          ]
+        },
+        {
+          "id": "ibu-leg-R",
+          "depth": 0,
+          "pivot": [
+            782.5,
+            724.6
+          ]
+        },
+        {
+          "id": "ibu-shin-R",
+          "depth": 1,
+          "pivot": [
+            796.9,
+            860.8
+          ]
+        },
+        {
+          "id": "ibu-foot-R",
+          "depth": 2,
+          "pivot": [
+            799.1,
+            989.6
+          ]
+        },
+        {
+          "id": "ibu-skirt",
+          "depth": 0,
+          "pivot": [
+            755.2,
+            721.4
+          ]
+        },
+        {
+          "id": "ibu-torso",
+          "depth": 0,
+          "pivot": [
+            755.2,
+            721.4
+          ]
+        },
+        {
+          "id": "ibu-arm-L",
+          "depth": 0,
+          "pivot": [
+            690.8,
+            538.6
+          ]
+        },
+        {
+          "id": "ibu-forearm-L",
+          "depth": 1,
+          "pivot": [
+            680.3,
+            658.9
+          ]
+        },
+        {
+          "id": "ibu-hand-L",
+          "depth": 2,
+          "pivot": [
+            777.7,
+            697.2
+          ]
+        },
+        {
+          "id": "ibu-arm-R",
+          "depth": 0,
+          "pivot": [
+            819.6,
+            533.8
+          ]
+        },
+        {
+          "id": "ibu-forearm-R",
+          "depth": 1,
+          "pivot": [
+            830.0,
+            607.9
+          ]
+        },
+        {
+          "id": "ibu-hand-R",
+          "depth": 2,
+          "pivot": [
+            819.1,
+            503.8
+          ]
+        },
+        {
+          "id": "ibu-head",
+          "depth": 0,
+          "pivot": [
+            755.2,
+            524.9
+          ]
+        },
+        {
+          "id": "ibu-hand-R-over",
+          "depth": 0,
+          "pivot": [
+            819.1,
+            503.8
+          ]
+        }
+      ]
+    }
+  ]
+}

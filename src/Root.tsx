@@ -41,6 +41,8 @@ import { longTotalFrames as keretaLongFrames, sceneFrames as keretaLongSceneFram
 import { ShortsTeaser } from "./suhuf-tambora/ShortsTeaser";
 import { shortsTotalFrames } from "./suhuf-tambora/timing";
 import { SpinningCube } from "./three-demo/SpinningCube";
+import { HororScene, HororVideo } from "./suhuf-horor-ketukan/HororVideo";
+import { scenes as hororScenes, sceneFrames as hororSceneFrames, totalFrames as hororTotalFrames } from "./suhuf-horor-ketukan/timing";
 import { LongVideo } from "./suhuf-tambora/long/LongVideo";
 import { longDurationFrames } from "./suhuf-tambora/long/timing";
 
@@ -465,6 +467,14 @@ export const RemotionRoot: React.FC = () => {
               style: { position: "absolute", top: 600, left: 80, right: 80 },
             }}
           />
+        </Folder>
+      </Folder>
+      <Folder name="Suhuf-Horor-Ketukan-Jam-3">
+        <Composition id="HororKetukan-Long" component={HororVideo} durationInFrames={hororTotalFrames} fps={30} width={1920} height={1080} />
+        <Folder name="HororKetukan-Adegan">
+          {hororScenes.map((s) => (
+            <Composition key={s.id} id={`HororKetukan-${s.id}`} component={HororScene} durationInFrames={hororSceneFrames(s.id)} fps={30} width={1920} height={1080} defaultProps={{ scene: s.id }} />
+          ))}
         </Folder>
       </Folder>
       <Composition id="ThreeDemo" component={SpinningCube} durationInFrames={90} fps={30} width={1080} height={1080} />
