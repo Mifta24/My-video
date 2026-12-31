@@ -31,3 +31,11 @@ Ubah tabel `who -> (voice FTS, ...)` di `scripts/gen-vo-horor.py` (sekitar baris
 ## Catatan
 - Subtitle diambil dari `text` di script.json, jadi teks layar selalu sinkron dengan audio apa pun suaranya.
 - Panjang total video ikut durasi suara; tidak ada keheningan yang dipadatkan.
+
+## VO "disutradarai" (draf 4)
+FTS tidak punya kontrol emosi, jadi `scripts/direct-vo-horor.py` memecah tiap klip per frasa (`vo/direction.json`),
+mengambil beberapa take per frasa, memilih take yang STT-nya benar dan intonasinya paling hidup, lalu merangkai dengan jeda
+dramatis + gaya (scream/whisper/shaky/ghost/demon). Pakai python dengan numpy + faster_whisper:
+`HF_HUB_OFFLINE=1 ~/projects/autoshortgenAI/.venv/bin/python scripts/direct-vo-horor.py [--only id,id] [--force]`.
+Take mentah di `out/horor-ketukan/vo-takes/`, laporan STT di `out/horor-ketukan/vo-direct/report.json`.
+SFX hantu CC0: `public/suhuf-horor-ketukan/sfx-cc0/` (sumber + lisensi di CREDITS.txt).

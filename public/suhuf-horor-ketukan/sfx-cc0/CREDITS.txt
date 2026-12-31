@@ -1,0 +1,5 @@
+SFX CC0 1.0 (public domain) dari Freesound, lisensi dicek di halaman masing-masing 31 Des 2026. Dipotong/dinormalisasi.
+- whisper.mp3 <- 194628 "Ghostly Whispering" oleh qubodup  https://freesound.org/people/qubodup/sounds/194628/
+- hit.mp3     <- 222517 "Dramatic Hit" oleh qubodup  https://freesound.org/people/qubodup/sounds/222517/
+- sub.mp3     <- 130982 "Drone of suspense.wav" oleh reacthor  https://freesound.org/people/reacthor/sounds/130982/
+- breath.mp3  <- 353874 "Scary ghost/spirit breathing" oleh 4_and_a_half_Star_Games  https://freesound.org/people/4_and_a_half_Star_Games/sounds/353874/
