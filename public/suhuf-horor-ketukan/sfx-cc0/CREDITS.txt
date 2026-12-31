@@ -3,3 +3,8 @@ SFX CC0 1.0 (public domain) dari Freesound, lisensi dicek di halaman masing-masi
 - hit.mp3     <- 222517 "Dramatic Hit" oleh qubodup  https://freesound.org/people/qubodup/sounds/222517/
 - sub.mp3     <- 130982 "Drone of suspense.wav" oleh reacthor  https://freesound.org/people/reacthor/sounds/130982/
 - breath.mp3  <- 353874 "Scary ghost/spirit breathing" oleh 4_and_a_half_Star_Games  https://freesound.org/people/4_and_a_half_Star_Games/sounds/353874/
+- gasp_m.mp3  <- 112557 "Frightened Breathing.aiff" oleh nickrave  https://freesound.org/people/nickrave/sounds/112557/
+- gasp_m2.mp3 <- 427430 "andyGasp.wav" oleh ecbhappyinc  https://freesound.org/people/ecbhappyinc/sounds/427430/
+- gasp_f.mp3  <- 318078 "Whimper_Gasp_1_Female" oleh Drkvixn91  https://freesound.org/people/Drkvixn91/sounds/318078/
+- gasp_f2.mp3 <- 346213 "Women gasping.wav" oleh FloydP  https://freesound.org/people/FloydP/sounds/346213/
+- breath_scared_m.mp3 <- 554906 "Male_Breath_Scared_Frozen_Loop_Stereo.wav" oleh Nox_Sound  https://freesound.org/people/Nox_Sound/sounds/554906/

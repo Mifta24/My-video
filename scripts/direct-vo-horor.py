@@ -38,7 +38,7 @@ DIRECTION = ROOT / "src/suhuf-horor-ketukan/vo/direction.json"
 TAKES = ROOT / "out/horor-ketukan/vo-takes"
 WORK = ROOT / "out/horor-ketukan/vo-direct"
 SFX = ROOT / "public/suhuf-horor-ketukan/sfx-cc0"
-VERSION = "d1"
+VERSION = "d2"
 
 NAR_WHO = {"nar", "nar_close"}
 DEF_TAKES_CHAR, DEF_TAKES_NAR = 3, 1
@@ -140,9 +140,18 @@ def plan(clip, direction):
     if who in NAR_WHO:
         ov = direction["nar"].get(cid, {})
         phs = []
-        for s, meta in split_sentences(text):
-            phs.append([s, {"t": ov.get("t", 1.0), "p": ov.get("p", 0.0), "takes": ov.get("takes", DEF_TAKES_NAR),
-                            "g": 0.6 if meta["g_ell"] else ov.get("g", DEF_GAP_NAR)}])
+        sents = split_sentences(text)
+        for j, (s, meta) in enumerate(sents):
+            o = {"t": ov.get("t", 1.0), "p": ov.get("p", 0.0), "takes": ov.get("takes", DEF_TAKES_NAR),
+                 "g": 0.6 if meta["g_ell"] else ov.get("g", DEF_GAP_NAR)}
+            # intonasi narasi: tanya naik; kalimat terakhir klip turun (bercerita, bukan membaca daftar)
+            if s.rstrip().endswith("?"):
+                o["c"] = ["rise", 2.0]
+            elif j == len(sents) - 1:
+                o["c"] = ov.get("c", ["fall", -1.2])
+            if ov.get("tr"):
+                o["tr"] = ov["tr"]
+            phs.append([s, o])
         return {"style": "none", "ph": phs}
     d = direction["clips"].get(cid)
     if d is None:
@@ -199,6 +208,42 @@ def demon_chain(ds):
             f"{echo}acompressor=threshold=-20dB:ratio=4:attack=5:release=120")
 
 
+# ---------- kontur intonasi (pitch bergerak di dalam frasa, via asendcmd -> rubberband) ----------
+def contour_st(kind, n, u):
+    """offset semitone pada posisi relatif u (0..1) di frasa."""
+    if kind == "rise":    # tanya / memelas: naik di ujung
+        return 0.0 if u < 0.5 else n * ((u - 0.5) / 0.5) ** 1.4
+    if kind == "fall":    # tegas / final / mengancam: turun di ujung (n negatif)
+        return 0.0 if u < 0.55 else n * ((u - 0.55) / 0.45)
+    if kind == "arc":     # memanggil / ramah / sing-song
+        return n * math.sin(math.pi * u)
+    if kind == "start":   # tekanan di awal (seruan), lalu turun
+        return n * (1 - u) ** 2
+    if kind == "crack":   # suara pecah/hampir menangis: lonjakan singkat + sedikit naik di ujung
+        return (n if 0.62 <= u <= 0.76 else 0.0) + (0.4 * n * (u - 0.5) / 0.5 if u > 0.5 else 0.0)
+    raise ValueError(kind)
+
+
+def contour_cmds(c, dur, base_st, idx, step=0.03):
+    kinds = c if isinstance(c[0], list) else [c]
+    out, t = [], 0.0
+    while t <= dur + step:
+        u = min(1.0, t / max(dur, 0.05))
+        st = base_st + sum(contour_st(k[0], k[1], u) for k in kinds)
+        out.append(f"{t:.2f} rubberband@r{idx} pitch {2 ** (st / 12):.4f}")
+        t += step
+    return ";".join(out)
+
+
+def trimmed(wav):
+    """Take mentah -> versi tanpa hening (cache), supaya waktu kontur = waktu bicara."""
+    dst = TAKES / "trim" / wav.name
+    if not dst.exists() or dst.stat().st_mtime < wav.stat().st_mtime:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        sh(["-i", str(wav), "-af", G.TRIM, "-ar", "24000", "-ac", "1", str(dst)])
+    return dst
+
+
 def offset_for(cid, length, span=34.0):
     return (int(hashlib.sha1(cid.encode()).hexdigest()[:6], 16) % int(span * 10)) / 10.0
 
@@ -210,18 +255,27 @@ def render_clip(clip, pl, chosen, dst, demon_idx=0):
     bp, bt, bf = base_rb(char_fx)
     style = pl.get("style", "none")
     ins, fc, labels = [], [], []
+    breaths = []  # (posisi frasa, file napas) -> disisipkan sebelum frasa
     for i, (wav, o) in enumerate(chosen):
-        ins += ["-i", str(wav)]
+        tw = trimmed(wav)
+        ins += ["-i", str(tw)]
         if style == "demon":
-            pitch = ""  # pitch demon diatur di demon_chain
-            tempo = rb(0, o.get("t", 1.0))
+            p0, t0, f0 = 0.0, o.get("t", 1.0), "preserved"  # pitch demon diatur di demon_chain
         elif "abs" in o:
-            pitch, tempo = "", rb(o["abs"][0], o["abs"][1], bf)
+            p0, t0, f0 = o["abs"][0], o["abs"][1], bf
         else:
-            pitch, tempo = "", rb(bp + o.get("p", 0.0), bt * o.get("t", 1.0), bf)
+            p0, t0, f0 = bp + o.get("p", 0.0), bt * o.get("t", 1.0), bf
         pre = o.get("pre", 0.0)
         gap = o.get("g", 0.0) if i < len(chosen) - 1 else 0.0
-        chain = f"[{i}]{G.TRIM},{tempo}{pitch}"
+        if o.get("c"):
+            cmds = contour_cmds(o["c"], G.duration(tw), p0, i)
+            chain = f"[{i}]asendcmd=c='{cmds}',{rb(p0, t0, f0).replace('rubberband=', f'rubberband@r{i}=')}"
+        else:
+            chain = f"[{i}]{rb(p0, t0, f0)}"
+        if o.get("tr"):  # getar suara (takut/menangis) per frasa
+            chain += f",vibrato=f=6:d={o['tr']},aformat=sample_fmts=s16"  # s16: tanpa ini libmp3lame gagal (ENOMEM) setelah loudnorm
+        if o.get("br"):
+            breaths.append((i, o["br"], o.get("brv", -6)))
         if o.get("v"):
             chain += f",volume={o['v']}dB"
         if pre:
@@ -231,8 +285,13 @@ def render_clip(clip, pl, chosen, dst, demon_idx=0):
         chain += ",aresample=44100,aformat=channel_layouts=mono"
         fc.append(chain + f"[p{i}]")
         labels.append(f"[p{i}]")
-    fc.append("".join(labels) + f"concat=n={len(labels)}:v=0:a=1[cat]")
     n = len(chosen)
+    for j, (i, name, vol) in enumerate(breaths):
+        ins += ["-i", str(SFX / f"{name}.mp3")]
+        fc.append(f"[{n + j}]volume={vol}dB,apad=pad_dur=0.08,aresample=44100,aformat=channel_layouts=mono[br{j}]")
+        labels.insert(labels.index(f"[p{i}]"), f"[br{j}]")
+    n += len(breaths)
+    fc.append("".join(labels) + f"concat=n={len(labels)}:v=0:a=1[cat]")
     if "afade=t=out" in env_fx:  # fade "menjauh" di tabel WHO dirancang untuk klip pendek: geser ke ujung klip
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td) / "cat.wav"
@@ -343,7 +402,8 @@ def main():
                 break
         report[cid] = {"who": c["who"], "style": pl.get("style", "none"), "text": c["text"], "heard": heard,
                        "sim": round(sim, 2), "dur": G.duration(dst), "picks": picks}
-        manifest[cid] = h
+        if out_dir == G.OUT:  # uji ke folder lain tidak boleh menandai klip public sebagai "sudah"
+            manifest[cid] = h
         rep_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
         man_path.write_text(json.dumps(manifest, indent=1) + "\n")
         flag = "" if sim >= 0.7 else "  <-- CEK"
