@@ -27,6 +27,15 @@ def ang(p, q):
 def dist(p, q):
     return math.hypot(q[0] - p[0], q[1] - p[1])
 
+def _mix(c1, c2, t):
+    """Campur dua warna hex (t=0 -> c1)."""
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]; b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#' + ''.join(f'{round(x + (y - x) * t):02x}' for x, y in zip(a, b))
+
+def neck_tone(ch):
+    """Leher satu tone lebih gelap dari wajah (bayangan dagu menyatu) — kolom di grup kepala & sendi di torso memakai warna SAMA -> tanpa garis sambungan."""
+    return _mix(ch['skin'], ch['skin_sh'], 0.45)
+
 def rot(p, c, a):
     """Putar titik p sekitar c sebesar a derajat (searah jarum jam di layar)."""
     r = math.radians(a); dx, dy = p[0] - c[0], p[1] - c[1]
@@ -138,7 +147,7 @@ def hand(wx, wy, a, s, kind, skin, sh, flip=1, sy=1.0, gid=None, pivot=True):
             f'{hand_local(kind, s, skin, sh)}</g>')
 
 # ---------------------------------------------------------------- kepala v2 (turn + tilt + gaze)
-def head(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), rim=True, gid=None, pivot=None):
+def head(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), rim=True, gid=None, pivot=None, neck=None, chin_w=44):
     """Kepala tinggi 300*s, (cx,cy)=pusat kepala. turn -1..1 (menoleh ke kanan layar bila +), tilt derajat (pivot = pangkal leher)."""
     ch = CHARS[ckey]; ex = EXPR[ekey]
     skin, sh = ch['skin'], ch['skin_sh']
@@ -151,6 +160,18 @@ def head(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), rim=True, gid=N
             if abs(turn) > 0.25 and sx != far: continue
             out.append(f'<ellipse cx="{cx+(97-abs(turn)*10)*s*sx + fx*0.3}" cy="{cy+2*s}" rx="{14*s}" ry="{24*s}" fill="{skin}"/>')
     fcx = cx + fx * 0.35
+    if ch['hairstyle'] != 'jilbab':
+        if neck:  # leher IKUT grup kepala; ujung bawahnya busur lingkaran berpusat di PIVOT (pangkal leher) -> berputar tanpa sudut menyembul
+            nw, nr = neck; px_, py_ = pivot
+            yi = py_ - math.sqrt(max(nr * nr - nw * nw, 1))
+            nd = (f'M{cx-nw:.1f},{cy+40*s:.1f} L{cx+nw:.1f},{cy+40*s:.1f} L{px_+nw:.1f},{yi:.1f} '
+                  f'A{nr:.1f},{nr:.1f} 0 0 0 {px_-nw:.1f},{yi:.1f} Z')
+            out.append(f'<path d="{nd}" fill="{neck_tone(ch)}"/>')
+        else:
+            # bayangan jatuh dagu DI leher (bust): pita selebar leher, bawah melengkung lembut
+            w_ = chin_w * s
+            out.append(f'<path d="M{cx-w_:.1f},{cy+110*s:.1f} L{cx+w_:.1f},{cy+110*s:.1f} L{cx+w_:.1f},{cy+166*s:.1f} '
+                       f'Q{cx:.1f},{cy+180*s:.1f} {cx-w_:.1f},{cy+166*s:.1f} Z" fill="{sh}" opacity="0.42"/>')
     face = (f'M{fcx},{cy-150*s} C{fcx+72*s},{cy-150*s} {fcx+95*s},{cy-92*s} {fcx+95*s},{cy-18*s} '
             f'C{fcx+95*s},{cy+64*s} {fcx+58*s},{cy+146*s} {fcx+fx*0.4},{cy+150*s} '
             f'C{fcx-58*s},{cy+146*s} {fcx-95*s},{cy+64*s} {fcx-95*s},{cy-18*s} '
@@ -235,15 +256,15 @@ def head(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), rim=True, gid=N
         out.append(f'<path d="M{cx+88*s},{cy-40*s} q{9*s},{16*s} 0,{24*s} q{-10*s},{-8*s} 0,{-24*s} Z" fill="#9fc3e8" opacity="0.85"/>')
         out.append(f'<path d="M{cx-58*s},{cy+44*s} l{10*s},{-5*s} M{cx-44*s},{cy+52*s} l{10*s},{-5*s}" stroke="{sh}" stroke-width="{3*s}" opacity="0.7"/>')
     out.append(_hair(cx + turn * 6 * s, cy, s, ch))
-    if rim and not ch.get('soft'):  # rim-light tipis (dulu 5px opasitas 0.8 -> terbaca seperti garis rahang sebelah)
-        out.append(f'<path d="M{fcx-95*s},{cy-18*s} C{fcx-95*s},{cy+64*s} {fcx-58*s},{cy+146*s} {fcx+fx*0.4},{cy+150*s}" '
+    if rim and not ch.get('soft'):  # rim-light tipis, berhenti di pipi (dulu sampai dagu -> garis pemisah wajah-leher)
+        out.append(f'<path d="M{fcx-95*s},{cy-18*s} C{fcx-95*s},{cy+20*s} {fcx-93*s},{cy+44*s} {fcx-88*s},{cy+62*s}" '
                    f'stroke="{PAL["steel"]}" stroke-width="{3*s}" fill="none" opacity="0.35"/>')
     px, py = pivot if pivot else (cx, cy + 128 * s)
     idattr = f' id="{gid}"' if gid else ''
     return (f'<g{idattr} data-part="head" data-pivot="{px:.1f},{py:.1f}" data-expr="{ekey}" '
             f'transform="rotate({tilt:.1f} {px:.1f} {py:.1f})">{"".join(out)}</g>')
 
-def neck(cx, top_y, s, ch, h=56, w=46):
+def neck(cx, top_y, s, ch, h=56, w=46, cap=True):
     """Leher tebal (≈45% lebar wajah) yang melebar ke otot trapezius + bayangan dagu. Dulu 38px tegak -> kepala terlihat ditempel."""
     skin, sh = ch['skin'], ch['skin_sh']
     hw, bw, b = w / 2 * s, w * 0.80 * s, top_y + h * s
@@ -251,7 +272,7 @@ def neck(cx, top_y, s, ch, h=56, w=46):
          f'Q{cx+hw*1.1:.1f},{b-6*s:.1f} {cx+bw:.1f},{b:.1f} L{cx-bw:.1f},{b:.1f} Q{cx-hw*1.1:.1f},{b-6*s:.1f} {cx-hw*1.02:.1f},{b-h*0.42*s:.1f} Z')
     return (f'<path d="{d}" fill="{skin}"/>'
             f'<path d="M{cx+hw*0.15:.1f},{top_y:.1f} L{cx+hw:.1f},{top_y:.1f} L{cx+hw*1.02:.1f},{b-h*0.42*s:.1f} Q{cx+hw*1.1:.1f},{b-6*s:.1f} {cx+bw:.1f},{b:.1f} L{cx+hw*0.3:.1f},{b:.1f} Z" fill="#000" opacity="0.12"/>'
-            f'<ellipse cx="{cx:.1f}" cy="{top_y+2*s:.1f}" rx="{hw*0.95:.1f}" ry="{h*0.16*s:.1f}" fill="{sh}" opacity="0.38"/>')
+            + (f'<ellipse cx="{cx:.1f}" cy="{top_y+2*s:.1f}" rx="{hw*0.95:.1f}" ry="{h*0.16*s:.1f}" fill="{sh}" opacity="0.38"/>' if cap else ''))
 
 def bust(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), shoulders=True, neck_h=None):
     """Kepala + leher + bahu untuk close-up. Bahu ±212*s (≈2.2x lebar kepala), garis trapezius dari leher ke bahu."""
@@ -276,7 +297,7 @@ def bust(cx, cy, s, ckey, ekey, turn=0.0, tilt=0.0, gaze=(0, 0), shoulders=True,
             out.append(f'<path d="M{cx-52*s},{cy+204*s} q{52*s},{50*s} {104*s},0" fill="{ch["skin"]}" stroke="{topd}" stroke-width="{3*s}"/>')
     nh = neck_h if neck_h is not None else 112
     out.append(neck(cx, cy + 96 * s, s, ch, h=nh, w=84))
-    out.append(head(cx, cy, s, ckey, ekey, turn, tilt, gaze))
+    out.append(head(cx, cy, s, ckey, ekey, turn, tilt, gaze, chin_w=42))
     return ''.join(out)
 
 # ---------------------------------------------------------------- figur berlayer
@@ -313,6 +334,10 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
     arms = {}
     for side, S, a, wr, bend in (('L', SL, P['armL'], P['wristL'], P['bendL']), ('R', SR, P['armR'], P['wristR'], P['bendR'])):
         L1, L2 = 140 * s * P['armlen' + side][0], 120 * s * P['armlen' + side][1]   # dulu 150/130: lengan terlalu panjang
+        rc = P.get('reach' + side)
+        if rc is not None:  # (dx keluar dalam unit s, ext 0..1): lengan menggantung dari bahu, siku sedikit keluar — bukan "sayap"
+            dx_, ext_ = rc; xo = dx_ * s * (-1 if side == 'L' else 1); dd = ext_ * (L1 + L2)
+            wr = (S[0] + xo, S[1] + math.sqrt(max(dd * dd - xo * xo, 1)))
         if wr is not None:
             E, Wr = ik2(S, wr, L1, L2, bend)
         else:
@@ -423,7 +448,10 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
         parts['pelvis'] = g('pelvis', H, pel, f' transform="rotate({P["hip_tilt"]*0.6:.1f} {H[0]:.1f} {H[1]:.1f})"')
     # ---- badan (digambar tegak lalu diputar sekitar panggul)
     tb = []
-    tb.append(neck(T0[0], T0[1] - 40 * s, s, ch, P['neck_h'] + 6, w=50))
+    # sendi leher: cakram berpusat di pangkal leher (= pivot kepala). Kolom leher ada di grup kepala dan berakhir di busur cakram yang sama,
+    # jadi saat kepala miring/menoleh tidak ada celah atau sudut leher menyembul (dulu kolom kotak statis -> kepala terlihat ditempel)
+    NR, NW = 26.5 * s, 25 * s
+    tb.append(f'<circle cx="{T0[0]:.1f}" cy="{T0[1]:.1f}" r="{NR:.1f}" fill="{neck_tone(ch) if ch["hairstyle"] != "jilbab" else skin}"/>')
     sy_ = T0[1]  # garis bahu
     hipw = 64 * s if not dress else 68 * s
     body = (f'M{T0[0]-sw:.1f},{sy_+14*s:.1f} Q{T0[0]-sw:.1f},{sy_-6*s:.1f} {T0[0]-sw+34*s:.1f},{sy_-10*s:.1f} '
@@ -434,7 +462,7 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
     o = ch['outfit']
     if o == 'kemeja':
         tb.append(f'<path d="M{T0[0]-28*s:.1f},{sy_-14*s:.1f} L{T0[0]:.1f},{sy_+30*s:.1f} L{T0[0]+28*s:.1f},{sy_-14*s:.1f} L{T0[0]+16*s:.1f},{sy_-18*s:.1f} L{T0[0]:.1f},{sy_+8*s:.1f} L{T0[0]-16*s:.1f},{sy_-18*s:.1f} Z" fill="{ch["top_d"]}"/>')
-        tb.append(f'<path d="M{T0[0]-13*s:.1f},{sy_-24*s:.1f} L{T0[0]:.1f},{sy_+2*s:.1f} L{T0[0]+13*s:.1f},{sy_-24*s:.1f} Z" fill="{oc["sleeve_d"]}" opacity="0.9"/>')
+        tb.append(f'<path d="M{T0[0]-13*s:.1f},{sy_-24*s:.1f} L{T0[0]:.1f},{sy_+2*s:.1f} L{T0[0]+13*s:.1f},{sy_-24*s:.1f} Z" fill="{oc["sleeve_d"]}"/>')
         tb.append(f'<line x1="{T0[0]:.1f}" y1="{sy_+30*s:.1f}" x2="{T0[0]:.1f}" y2="{H[1]-12*s:.1f}" stroke="{ch["top_d"]}" stroke-width="{3*s}"/>')
         for i in range(4):
             tb.append(f'<circle cx="{T0[0]:.1f}" cy="{sy_+(58+i*48)*s:.1f}" r="{4*s}" fill="{ch["top_d"]}"/>')
@@ -496,10 +524,12 @@ def figure(cx, fy, hgt, ckey, pose, pfx=None, shadow=True):
         J['hand_svg_' + side] = hd; J['hand_ang_' + side] = ha
         parts['arm-' + side] = g('arm-' + side, S, up + g('forearm-' + side, E, fore + hd))
     # ---- kepala
-    hc = (T0[0], T0[1] - 40 * s - 150 * hs + 10 * s + P['head_dy'] * s)
-    hc = rot(hc, H, ta)
-    parts['head'] = head(hc[0], hc[1], hs, ckey, P['expr'], P['head_turn'], ta + P['head_tilt'], P['gaze'], gid=f'{pfx}-head', pivot=T)
-    J['head'] = hc
+    # kepala digambar tegak di atas pivot T lalu grup diputar (ta+tilt) di T. Dulu titik pusat sudah diputar (ta) di pinggul lalu diputar LAGI
+    # di T -> pada badan condong kepala bergeser ke samping dari leher (p03 ta=20: ~39px, p02 ta=8: ~16px)
+    hc = (T[0], T[1] - 40 * s - 150 * hs + 10 * s + P['head_dy'] * s)
+    parts['head'] = head(hc[0], hc[1], hs, ckey, P['expr'], P['head_turn'], ta + P['head_tilt'], P['gaze'], gid=f'{pfx}-head', pivot=T,
+                         neck=(25 * s, 25.3 * s))   # busur bawah leher DI DALAM cakram sendi (26.5) -> tepi anti-alias jatuh di warna sama, tanpa garis
+    J['head'] = rot(hc, T, ta)
     order = P['order'] or ['shadow', 'contact', 'leg-L', 'leg-R', 'pelvis', 'lap', 'skirt', 'torso', 'arm-L', 'arm-R', 'head']
     return parts, J, [k for k in order if k in parts]
 

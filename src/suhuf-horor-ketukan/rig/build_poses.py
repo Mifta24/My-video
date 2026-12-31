@@ -77,7 +77,7 @@ def p01_duduk():
     """Dimas duduk di tepi kasur, badan ke kamera, kepala menoleh ke pintu (kanan), tangan mencengkeram tepi kasur."""
     cx, seat = 840, 836
     P = dict(seat_y=seat, thigh_len=0.34, shin_len=0.62, legL=(-30, -4), legR=(30, 4), footL='front', footR='front',   # paha memendek ke kamera, telapak di garis lantai kasur
-             wristL=(cx - 98, seat - 8), wristR=(cx + 102, seat - 10), bendL=1, bendR=-1, handL='flat', handR='flat',
+             reachL=(14, 0.96), reachR=(14, 0.96), bendL=1, bendR=-1, handL='flat', handR='flat',   # simetris, siku sedikit keluar (dulu kiri lurus kaku, kanan 'sayap')
              hand_angL=8, hand_angR=-8, hand_syL=0.7, hand_syR=0.7, torso_ang=2, sh_tilt=-3, shrug=6, head_turn=0.75, head_tilt=-4, gaze=(0.3, 0), expr='waspada')
     parts, J, order = figure(cx, 1000, 560, 'dimas', P, pfx='dimas', shadow=False)
     fig = compose(parts, order)

@@ -17,8 +17,8 @@ def rig_seated(cx, seat, ckey, expr, hgt, turn=0.0, fy=982):
     s = hgt / 770
     # lutut dibuka (paha terlihat memendek ke arah kamera), telapak tangan bertumpu di lutut dengan siku menekuk keluar
     P = dict(seat_y=seat, thigh_len=0.40, shin_len=0.62, legL=(-38, -6), legR=(38, 6),
-             wristL=(cx - 62 * s, seat + 34 * s), wristR=(cx + 62 * s, seat + 36 * s), bendL=1, bendR=-1,
-             armlenL=(0.9, 0.8), armlenR=(0.9, 0.8),
+             wristL=(cx - 80 * s, seat + 1 * s), wristR=(cx + 80 * s, seat + 3 * s), bendL=1, bendR=-1,   # telapak di paha atas, siku sedikit menekuk (dulu di lutut: di luar jangkauan -> lengan lurus kaku)
+             armlenL=(1.0, 1.0), armlenR=(1.0, 1.0),
              handL='flat', handR='flat', hand_angL=8, hand_angR=-8, hand_syL=0.7, hand_syR=0.7,
              head_turn=turn, gaze=(turn * 0.6, 0), expr=expr)
     parts, J, order = figure(cx, fy, hgt, ckey, P)
@@ -283,7 +283,7 @@ def f_lorong():
 
 
 # ================================================================ 03 GANG BANJIR
-def f_gang():
+def f_gang(with_dimas=True):
     b = []
     b.append(f'<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1420"/>'
              f'<stop offset="0.75" stop-color="#1b2a3e"/><stop offset="1" stop-color="#4a4630"/></linearGradient></defs>')
@@ -333,7 +333,8 @@ def f_gang():
     d.append(f'<path d="M868,590 Q920,600 990,566" stroke="{ch["top"]}" stroke-width="30" stroke-linecap="round" fill="none"/>')
     d.append(f'<ellipse cx="928" cy="570" rx="17" ry="13" fill="{ch["skin"]}"/><ellipse cx="992" cy="564" rx="17" ry="13" fill="{ch["skin"]}"/>')
     d.append(bust(960, 384, 0.42, 'dimas', 'waspada', shoulders=False))
-    b.append(''.join(d))
+    if with_dimas:  # latar video: tokoh dipasang sebagai layer rig terpisah (sosok bawaan = Dimas dobel di scene 7)
+        b.append(''.join(d))
     b.append(f'<defs><linearGradient id="water3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a37" stop-opacity="0.93"/>'
              f'<stop offset="1" stop-color="#20291f" stop-opacity="0.98"/></linearGradient></defs>')
     b.append(f'<path d="M0,650 L1920,650 L1920,1080 L0,1080 Z" fill="url(#water3)"/>')
@@ -343,8 +344,9 @@ def f_gang():
         xx = rng.uniform(0, W); yy = rng.uniform(664, 1060); t = (yy - 650) / 430
         wl = 30 + 90 * t
         b.append(f'<path d="M{xx:.0f},{yy:.0f} q{wl/2:.0f},-{3+5*t:.0f} {wl:.0f},0 q{wl/2:.0f},{3+5*t:.0f} {wl:.0f},0" stroke="#5d6e55" stroke-width="{2+2*t:.1f}" fill="none" opacity="{rng.uniform(0.15,0.35):.2f}"/>')
-    b.append(f'<ellipse cx="960" cy="656" rx="120" ry="14" fill="none" stroke="#7d8d70" stroke-width="5" opacity="0.8"/>')
-    b.append(f'<ellipse cx="960" cy="662" rx="180" ry="22" fill="none" stroke="#5d6e55" stroke-width="3" opacity="0.5"/>')
+    if with_dimas:
+        b.append(f'<ellipse cx="960" cy="656" rx="120" ry="14" fill="none" stroke="#7d8d70" stroke-width="5" opacity="0.8"/>')
+        b.append(f'<ellipse cx="960" cy="662" rx="180" ry="22" fill="none" stroke="#5d6e55" stroke-width="3" opacity="0.5"/>')
     b.append(f'<path d="M320,652 q80,-10 160,0 q80,10 170,0" stroke="#7d8d70" stroke-width="4" fill="none" opacity="0.6"/>')
     b.append(f'<path d="M1300,652 q30,-8 56,0" stroke="#7d8d70" stroke-width="4" fill="none" opacity="0.6"/>')
     b.append(darkmask(960, 480, 120, 1300, op=0.6))

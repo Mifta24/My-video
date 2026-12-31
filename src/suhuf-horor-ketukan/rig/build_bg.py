@@ -278,7 +278,7 @@ def strip_dex(svg, cut_from_marker, darkmask_args):
 
 def bg_gang():
     # buang bagian dari darkmask Dex (langsung sebelum grain)
-    svg = F.f_gang()
+    svg = F.f_gang(with_dimas=False)
     body = svg.split('</defs>', 1)[1].rsplit('</svg>', 1)[0]
     g = body.find('<rect width="1920" height="1080" filter="url(#grainF)"')
     assert g > 0
@@ -345,16 +345,19 @@ def pose_rian_helm():
     cx, fy, hgt = 1300, 1000, 700
     s = hgt / 770
     pose = dict(hip_dx=6, sh_tilt=2, legL=(-6, -2), legR=(8, 3), footL='front', footR='front',
-                wristR=(cx + 104 * s, fy - 360 * s), bendR=-1, handR='grip', hand_angR=-6,
-                wristL=(cx - 112 * s, fy - 360 * s), bendL=1, handL='relaxed',
+                reachR=(8, 0.96), bendR=-1, handR='fist', hand_angR=-6,     # lengan lurus menggantung membawa helm (dulu siku melebar)
+                reachL=(6, 0.98), bendL=1, handL='relaxed',
                 head_turn=-0.5, head_tilt=-4, gaze=(-0.3, 0), expr='bingung')
     parts, J, order = figure(cx, fy, hgt, 'rian', pose)
     hx, hy = J['wrR']
     # helm digantung dari tali dagu yang digenggam (helm di bawah kepalan, di belakang tangan)
-    hel = (f'<path d="M{hx:.0f},{hy+50*s:.0f} L{hx-6*s:.0f},{hy+92*s:.0f}" stroke="#141a22" stroke-width="{5*s:.1f}"/>'
-           f'<g transform="translate({hx-4*s:.0f} {hy+150*s:.0f}) rotate(-8) scale({2.2*s:.2f})">{helm(0, 0, 1.0)}</g>')
-    for dx, dy in ((-40, 10), (26, -14)):  # kilap air (basah) DI permukaan helm
-        hel += f'<circle cx="{hx+dx*s:.0f}" cy="{hy+150*s+dy*s:.0f}" r="{4*s:.1f}" fill="#9fc3e8" opacity="0.75"/>'
+    # helm tergantung dari DUA tali dagu yang masuk ke kepalan (tali di depan helm, puncak tali tertutup jari)
+    gy = hy + 170 * s
+    hel = f'<g transform="translate({hx:.0f} {gy:.0f}) rotate(-6) scale({2.1*s:.2f})">{helm(0, 0, 1.0)}</g>'
+    for dx, dy in ((-36, -20), (24, -34)):  # kilap air (basah) DI permukaan helm
+        hel += f'<circle cx="{hx+dx*s:.0f}" cy="{gy+dy*s:.0f}" r="{4*s:.1f}" fill="#9fc3e8" opacity="0.75"/>'
+    hel += (f'<path d="M{hx-78*s:.0f},{gy+40*s:.0f} Q{hx-40*s:.0f},{gy-40*s:.0f} {hx-4*s:.0f},{hy+30*s:.0f} '
+            f'M{hx+82*s:.0f},{gy+36*s:.0f} Q{hx+40*s:.0f},{gy-44*s:.0f} {hx+6*s:.0f},{hy+30*s:.0f}" stroke="#10151c" stroke-width="{5*s:.1f}" fill="none" stroke-linecap="round"/>')
     return svg_doc_t(compose(parts, order, insert={'arm-R': hel}))
 
 
@@ -363,7 +366,7 @@ def pose_dimas_berdiri_lorong():
     cx, fy, hgt = 620, 1000, 700
     s = hgt / 770
     pose = dict(hip_dx=-4, legL=(-6, -2), legR=(8, 2), footL='front', footR='front',
-                wristL=(cx - 104 * s, fy - 352 * s), bendL=1, handL='relaxed',
+                reachL=(6, 0.98), bendL=1, handL='relaxed',
                 wristR=(cx + 74 * s, fy - 370 * s), bendR=-1, handR='flat', hand_angR=150, hand_syR=0.8,
                 head_turn=0.6, head_tilt=3, gaze=(0.4, 0), expr='waspada')
     return char_layer('dimas', cx, fy, hgt, pose)
@@ -375,7 +378,7 @@ def pose_ratna_berdiri():
     cx, fy, hgt = 1180, 1000, 640
     s = hgt / 770
     pose = dict(legL=(-4, 0), legR=(5, 1), wristL=(cx - 196 * s, fy - 420 * s), bendL=-1, handL='grip', hand_angL=-96,
-                wristR=(cx + 92 * s, fy - 360 * s), bendR=-1, handR='relaxed',
+                reachR=(6, 0.98), bendR=-1, handR='relaxed',
                 head_turn=-0.6, head_tilt=2, gaze=(-0.4, 0.1), expr='datar')
     parts, J, order = figure(cx, fy, hgt, 'ratna', pose)
     kx, ky = J['wrL']
@@ -388,8 +391,8 @@ def pose_dimas_berdiri_kunci():
     """Scene 2: Dimas (kiri) menerima kunci: tangan kanan terulur rendah di depan badan (siku turun), tangan kiri menggantung."""
     cx, fy, hgt = 740, 1000, 700
     s = hgt / 770
-    pose = dict(legL=(-6, -2), legR=(6, 2), wristR=(cx + 176 * s, fy - 404 * s), bendR=1, handR='flat', hand_angR=-100, hand_syR=0.8,
-                wristL=(cx - 104 * s, fy - 352 * s), bendL=1, handL='relaxed',
+    pose = dict(legL=(-6, -2), legR=(6, 2), wristR=(cx + 200 * s, fy - 398 * s), bendR=1, handR='flat', hand_angR=-100, hand_syR=0.8,   # telapak tepat di bawah kunci
+                reachL=(6, 0.98), bendL=1, handL='relaxed',
                 head_turn=0.6, head_tilt=0, gaze=(0.4, 0), expr='ramah')
     return char_layer('dimas', cx, fy, hgt, pose)
 
@@ -399,14 +402,15 @@ def pose_dimas_tas_berjalan():
     cx, fy, hgt = 900, 1010, 720
     s = hgt / 770
     pose = dict(hip_dx=4, torso_ang=3, legL=(-14, 4), legR=(14, -4), footL='left', footR='right',
-                wristR=(cx + 96 * s, fy - 372 * s), bendR=-1, handR='grip', hand_angR=-4,
-                wristL=(cx - 70 * s, fy - 380 * s), bendL=1, handL='relaxed',
+                reachR=(8, 0.97), bendR=-1, handR='fist', hand_angR=-4,      # tas dijinjing di sisi badan, lengan lurus (dulu siku keluar, tangan di depan selangkangan)
+                reachL=(4, 0.95), bendL=1, handL='relaxed', armlenL=(1.0, 0.95),
                 head_turn=-0.5, head_tilt=3, gaze=(-0.4, 0.2), expr='datar')
     parts, J, order = figure(cx, fy, hgt, 'dimas', pose)
     wx, wy = J['wrR']
-    bag = (f'<path d="M{wx-30*s:.0f},{wy+84*s:.0f} Q{wx:.0f},{wy+20*s:.0f} {wx+30*s:.0f},{wy+84*s:.0f}" stroke="#2c2219" stroke-width="{9*s:.1f}" fill="none"/>'
-           + rr(wx - 70 * s, wy + 80 * s, 140 * s, 140 * s, 16 * s, '#4a3b2c', 'stroke="#07090c" stroke-opacity="0.4" stroke-width="3"')
-           + rr(wx - 52 * s, wy + 100 * s, 104 * s, 30 * s, 8 * s, '#3a2e22')
+    # gagang melengkung MASUK ke kepalan (puncak lengkung di balik jari) -> terbaca digenggam, bukan menempel di ujung jari
+    bag = (f'<path d="M{wx-26*s:.0f},{wy+80*s:.0f} Q{wx:.0f},{wy-4*s:.0f} {wx+26*s:.0f},{wy+80*s:.0f}" stroke="#2c2219" stroke-width="{9*s:.1f}" fill="none"/>'
+           + rr(wx - 70 * s, wy + 76 * s, 140 * s, 140 * s, 16 * s, '#4a3b2c', 'stroke="#07090c" stroke-opacity="0.4" stroke-width="3"')
+           + rr(wx - 52 * s, wy + 96 * s, 104 * s, 30 * s, 8 * s, '#3a2e22')
            + f'<ellipse cx="{wx:.0f}" cy="{fy+8*s:.0f}" rx="{70*s:.0f}" ry="{8*s:.0f}" fill="#000" opacity="0.3"/>')
     return svg_doc_t(compose(parts, order, insert={'arm-R': bag}))
 
@@ -416,7 +420,7 @@ def pose_fajar_duduk():
     Rig lengkap (paha, lutut, telapak di lantai) — dulu torso tanpa kaki di atas balok."""
     cx, seat = 840, 836
     pose = dict(seat_y=seat, thigh_len=0.34, shin_len=0.62, legL=(-26, -4), legR=(26, 4),
-                wristL=(cx - 44, seat - 6), wristR=(cx + 48, seat - 4), bendL=1, bendR=-1, handL='fist', handR='fist',
+                reachL=(8, 0.985), reachR=(8, 0.985), bendL=1, bendR=-1, handL='fist', handR='fist',
                 hand_angL=10, hand_angR=-10, shrug=8, head_tilt=-3, gaze=(0, -0.2), expr='panik')
     parts, J, order = figure(cx, 1000, 560, 'fajar', pose)
     dent = (f'<path d="M{cx-150},{seat-6} Q{cx},{seat+22} {cx+150},{seat-6} L{cx+150},{seat+4} Q{cx},{seat+34} {cx-150},{seat+4} Z" fill="#000" opacity="0.28" filter="url(#b14)"/>')
